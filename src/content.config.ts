@@ -18,7 +18,7 @@ const commun = {
   sous_titre: z.string(),
   minutes: z.number().int().positive(),
   mot_cle: z.string(),
-  video: z.object({duree: z.string(), decor: z.enum(['matin', 'jour', 'soir', 'nuit'])}),
+  video: z.object({duree: z.string().default(''), decor: z.enum(['matin', 'jour', 'soir', 'nuit']).default('jour'), youtube: z.string().optional()}),
   chapo: z.string(),
   resume: z.array(z.tuple([z.string(), z.string()])).min(1),
   chat_intro: z.string(),
@@ -39,9 +39,9 @@ const immo = z.object({
     source: z.object({site: z.string(), vendeur: z.string().optional(), url: z.string().url()}),
     verifiee: z.string(),
     statut: z.enum(['en_ligne', 'partie'])
-  })).length(3),
+  })).min(1),
   conseil,
-  checklist: z.object({titre: z.string(), items: z.array(z.string()).min(1)}),
+  checklist: z.object({titre: z.string(), items: z.array(z.string()).min(1)}).optional(),
   avertissement: z.string()
 });
 

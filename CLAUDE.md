@@ -19,7 +19,8 @@ Site public d'« Un café avec le chat », vitrine du vibe coding de l'auteur. L
 
 ## Organisation
 - `src/content/articles/*.json` : un article par post, écrit par l'usine. Le schéma est dans `src/content.config.ts` : un champ manquant bloque la construction.
-- `src/data/calendrier.ts` : extrait du calendrier Jro (posts, séries, filtres).
+- `src/data/calendrier.json` : le calendrier du site, **réécrit par Jro Productions** à chaque publication et une fois par jour (champ `maj`), ce qui reconstruit le site chaque jour. `calendrier.ts` le lit et définit les séries.
+- `src/content/articles/*.json` : envoyés par Jro quand le post est publié (article écrit par `usine/article.py` pour l'immo, ou en session puis rangé avec `jro.mjs modifier N --article fichier.json`). Jro complète `id`, `date`, `suivant` et `video.youtube`. Une page d'article et son lien court n'existent qu'à partir de sa date.
 - `src/data/jour.ts` : le jour de référence, fixé à la construction. Avant le 23/11/2026, la démo fait comme si on était le 27/11 (`JOUR_DEMO` pour forcer).
 - `src/pages/` : l'accueil, `articles/[slug]`, les liens courts `t/[id]` pour les DM, et la page 404.
 - `src/scripts/` : `commun.ts`, `accueil.ts`, `article.ts`, `poussiere.ts` (Three.js chargé à la demande, sur grand écran seulement).

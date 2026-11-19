@@ -5,9 +5,11 @@ import Base from '../../layouts/Base.astro';
 import '../../styles/article.css';
 import {SERIES, POSTS, lienPost} from '../../data/calendrier';
 import {fr, dateCourte} from '../../lib/texte';
+import {JOUR} from '../../data/jour';
 
 export async function getStaticPaths() {
-  const articles = await getCollection('articles');
+  /* une page n'existe qu'à partir du jour de sortie de son épisode */
+  const articles = (await getCollection('articles')).filter(a => a.data.date <= JOUR);
   return articles.map(a => ({params: {slug: a.data.slug}, props: {article: a}}));
 }
 interface Props { article: CollectionEntry<'articles'> }
@@ -22,7 +24,7 @@ const P = (n: string) => `/images/perso/${A.serie}_${n}.webp`;
 const TASSE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#C4561C" d="M3 8h14v5a6 6 0 0 1-6 6H9a6 6 0 0 1-6-6V8Zm14 1h1.5a3 3 0 0 1 0 6H17v-2h1.5a1 1 0 0 0 0-2H17V9Z"/></svg>';
 const tasses = (n: number) => `<span class="tasses" aria-label="Niveau ${n} tasse${n > 1 ? 's' : ''} sur 3">${[1, 2, 3].map(i => TASSE.replace('<svg', `<svg class="${i > n ? 'vide' : ''}"`)).join('')}</span>`;
 const sections: [string, string][] =
-  A.serie === 'immo' ? [['s-pepites', 'Les 3 pépites'], ['s-conseil', 'Le conseil du jour'], ['s-liste', A.checklist.titre]]
+  A.serie === 'immo' ? ([['s-pepites', A.pepites.length > 1 ? `Les ${A.pepites.length} pépites` : 'La pépite'], ['s-conseil', 'Le conseil du jour'], ...(A.checklist ? [['s-liste', A.checklist.titre]] : [])] as [string, string][])
   : A.serie === 'ia' ? [['s-probleme', 'Le problème'], ['s-methode', 'La méthode en 3 temps'], ['s-prompt', 'Le prompt à copier'], ['s-tests', 'Testé pour toi'], ['s-conseil', 'Le conseil du jour']]
   : [['s-infos', 'Les 3 infos du jour'], ['s-sources', 'Les sources']];
 const titreDe = (id: string) => fr(sections.find(s => s[0] === id)![1]);
@@ -91,7 +93,7 @@ const dmTexte = A.mot_cle ? `Tu as commenté « ${A.mot_cle} » ? Bien joué. Vo
       <div class="encadre encadre--conseil"><div><span class="surligne">{fr(A.conseil.titre)}</span>{A.conseil.texte.map(t => <p>{fr(t)}</p>)}<p><em>{fr(A.conseil.chat)}</em></p>
         <p class="source">Source : <a href={A.conseil.source.url} target="_blank" rel="noopener noreferrer nofollow">{A.conseil.source.nom} <span aria-hidden="true">↗</span></a></p></div><img src={P(POSE.conseil)} alt="" loading="lazy"></div></section>}
 
-    {A.serie === 'immo' && <section aria-labelledby="s-liste"><h2 class="t" id="s-liste">{titreDe('s-liste')}</h2>
+    {A.serie === 'immo' && A.checklist && <section aria-labelledby="s-liste"><h2 class="t" id="s-liste">{titreDe('s-liste')}</h2>
       <ul class="coches" id="coches">{A.checklist.items.map((it, i) => <li><label><input type="checkbox" data-i={i}>{fr(it)}</label></li>)}</ul><p class="coches-compte" id="coches-compte" aria-live="polite"></p></section>}
 
     {A.serie === 'histoire' && <>
@@ -110,7 +112,7 @@ const dmTexte = A.mot_cle ? `Tu as commenté « ${A.mot_cle} » ? Bien joué. Vo
     </div>
   </div>
   <aside class="a-cote" aria-label="La vidéo et le sommaire">
-    <button class="video-a" type="button" style={`--decor:url('/images/decor/terrasse_${A.video.decor}_paysage.webp')`} aria-label={`Voir la vidéo (${A.video.duree})`} data-toast={fr('Ici, la vidéo se lancera au clic, sans cookie.')}><img src={S.img} alt=""><span class="play"><svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z"/></svg></span><span class="lib">La vidéo · {A.video.duree}</span></button>
+    <button class="video-a" type="button" style={`--decor:url('/images/decor/terrasse_${A.video.decor}_paysage.webp')`} aria-label={A.video.duree ? `Voir la vidéo (${A.video.duree})` : 'Voir la vidéo'} data-toast={fr('Ici, la vidéo se lancera au clic, sans cookie.')}><img src={S.img} alt=""><span class="play"><svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z"/></svg></span><span class="lib">La vidéo{A.video.duree ? ` · ${A.video.duree}` : ''}</span></button>
     <nav class="sommaire" aria-label="Sommaire"><h2>Au menu</h2><ol>{sections.map(([i, t]) => <li><a href={'#' + i}>{fr(t)}</a></li>)}</ol></nav>
   </aside>
 </div>
@@ -122,7 +124,7 @@ const dmTexte = A.mot_cle ? `Tu as commenté « ${A.mot_cle} » ? Bien joué. Vo
     <path d="M8 13h20v9a10 10 0 0 1-10 10h0A10 10 0 0 1 8 22z" fill="none" stroke="#2A1A12" stroke-width="2.4"/></svg>
   <span id="tasse-txt">Tasse pleine</span>
 </div>
-<script type="application/json" id="donnees-article" set:html={JSON.stringify({id: A.id, titre: A.titre, prompt: A.serie === 'ia' ? A.prompt : '', items: A.serie === 'immo' ? A.checklist.items.length : 0})}></script>
+<script type="application/json" id="donnees-article" set:html={JSON.stringify({id: A.id, titre: A.titre, prompt: A.serie === 'ia' ? A.prompt : '', items: A.serie === 'immo' && A.checklist ? A.checklist.items.length : 0})}></script>
 </main>
 <script>import '../../scripts/article';</script>
 </Base>
