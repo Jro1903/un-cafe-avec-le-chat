@@ -4,11 +4,13 @@ import {glob} from 'astro/loaders';
 import {z} from 'astro/zod';
 
 const lien = z.object({nom: z.string(), url: z.string().url()});
+/* la source d'un conseil peut être sans lien (« conseil de bon sens ») */
+const source = z.object({nom: z.string(), url: z.string().url().optional()});
 const conseil = z.object({
   titre: z.string(),
   texte: z.array(z.string()).min(1),
   chat: z.string(),
-  source: lien
+  source
 });
 const commun = {
   slug: z.string(),
@@ -51,11 +53,13 @@ const ia = z.object({
   niveau: z.union([z.literal(1), z.literal(2), z.literal(3)]),
   probleme: z.string(),
   etapes: z.array(z.object({titre: z.string(), texte: z.string()})).min(1),
-  prompt: z.string(),
+  prompt: z.string().optional(),
+  outils: z.string().optional(),
+  depot: z.object({nom: z.string(), url: z.string().url(), licence: z.string(), verifie: z.string()}).optional(),
   tests: z.object({
     date: z.string(), cas: z.string(),
     resultats: z.array(z.object({outil: z.string(), verdict: z.enum(['ok', 'non_teste', 'ko']), note: z.string()}))
-  }),
+  }).optional(),
   conseil
 });
 

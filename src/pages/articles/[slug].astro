@@ -25,11 +25,11 @@ const TASSE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#C4561C" 
 const tasses = (n: number) => `<span class="tasses" aria-label="Niveau ${n} tasse${n > 1 ? 's' : ''} sur 3">${[1, 2, 3].map(i => TASSE.replace('<svg', `<svg class="${i > n ? 'vide' : ''}"`)).join('')}</span>`;
 const sections: [string, string][] =
   A.serie === 'immo' ? ([['s-pepites', A.pepites.length > 1 ? `Les ${A.pepites.length} pépites` : 'La pépite'], ['s-conseil', 'Le conseil du jour'], ...(A.checklist ? [['s-liste', A.checklist.titre]] : [])] as [string, string][])
-  : A.serie === 'ia' ? [['s-probleme', 'Le problème'], ['s-methode', 'La méthode en 3 temps'], ['s-prompt', 'Le prompt à copier'], ['s-tests', 'Testé pour toi'], ['s-conseil', 'Le conseil du jour']]
+  : A.serie === 'ia' ? ([['s-probleme', 'Le problème'], ['s-methode', `La méthode en ${A.etapes.length} temps`], ...(A.prompt ? [['s-prompt', A.prompt && A.tests?.resultats.every(r => r.verdict !== 'ok') ? 'La consigne à copier' : 'Le prompt à copier']] : []), ...(A.depot ? [['s-depot', 'Le projet à installer']] : []), ...(A.outils ? [['s-outils', 'Gratuit ou payant ?']] : []), ...(A.tests ? [['s-tests', 'Testé pour toi']] : []), ['s-conseil', 'Le conseil du jour']] as [string, string][])
   : [['s-infos', 'Les 3 infos du jour'], ['s-sources', 'Les sources']];
 const titreDe = (id: string) => fr(sections.find(s => s[0] === id)![1]);
 const suivant = POSTS.find(p => p.id === A.suivant);
-const promptHTML = A.serie === 'ia' ? A.prompt.replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]!)).replace(/\[([^\]]+)\]/g, '<mark>[$1]</mark>') : '';
+const promptHTML = A.serie === 'ia' && A.prompt ? A.prompt.replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]!)).replace(/\[([^\]]+)\]/g, '<mark>[$1]</mark>') : '';
 const motFin = A.serie === 'immo' ? 'Une pépite te plaît ? Partage l’article à quelqu’un qui cherche. Et viens raconter ta visite au Comptoir Forum.'
   : A.serie === 'ia' ? 'Tu as testé le prompt ? Raconte-moi au Comptoir Forum ce que ton IA a répondu.'
   : 'Tu connais une info de 1901 plus folle ? Le Comptoir Forum t’attend, sources à l’appui.';
@@ -80,18 +80,21 @@ const dmTexte = A.mot_cle ? `Tu as commenté « ${A.mot_cle} » ? Bien joué. Vo
       <section aria-labelledby="s-probleme"><h2 class="t" id="s-probleme">{titreDe('s-probleme')}</h2><div class="encadre"><p>{fr(A.probleme)}</p></div></section>
       <section aria-labelledby="s-methode"><h2 class="t" id="s-methode">{titreDe('s-methode')}</h2>
         <ol class="etapes">{A.etapes.map(e => <li><div><h3>{fr(e.titre)}</h3><p>{fr(e.texte)}</p></div></li>)}</ol></section>
-      <section aria-labelledby="s-prompt"><h2 class="t" id="s-prompt">{titreDe('s-prompt')}</h2>
+      {A.prompt && <section aria-labelledby="s-prompt"><h2 class="t" id="s-prompt">{titreDe('s-prompt')}</h2>
         <div class="prompt"><div class="prompt-tete"><span>Remplace les passages entre crochets</span><button class="copier" type="button" id="copier">Copier le prompt</button></div><pre id="prompt-texte" set:html={promptHTML}></pre></div>
-        <div class="mot-chat"><img src={P(POSE.a)} alt="" loading="lazy"><p>{fr('Copie, colle, remplis les crochets. Et si l’IA te répond « à vérifier », c’est bon signe : elle n’invente pas.')}</p></div></section>
-      <section aria-labelledby="s-tests"><h2 class="t" id="s-tests">{titreDe('s-tests')}</h2>
-        <p>{fr(`Testé le ${dateCourte(A.tests.date)} avec ${A.tests.cas}.`)}</p>
+        <div class="mot-chat"><img src={P(POSE.a)} alt="" loading="lazy"><p>{fr('Copie, colle, remplis les crochets. Et si l’IA te répond « à vérifier », c’est bon signe : elle n’invente pas.')}</p></div></section>}
+      {A.depot && <section aria-labelledby="s-depot"><h2 class="t" id="s-depot">{titreDe('s-depot')}</h2>
+        <div class="encadre"><p><b>{A.depot.nom}</b> · <a href={A.depot.url} target="_blank" rel="noopener noreferrer nofollow">voir le dépôt GitHub <span aria-hidden="true">↗</span></a></p><p><b>Licence :</b> {fr(A.depot.licence)}</p><p class="source">Vérifié le {dateCourte(A.depot.verifie)} {A.depot.verifie.slice(0, 4)}.</p></div></section>}
+      {A.outils && <section aria-labelledby="s-outils"><h2 class="t" id="s-outils">{titreDe('s-outils')}</h2><div class="encadre"><p>{fr(A.outils)}</p></div></section>}
+      {A.tests && <section aria-labelledby="s-tests"><h2 class="t" id="s-tests">{titreDe('s-tests')}</h2>
+        <p>{A.tests.resultats.some(r => r.verdict !== 'non_teste') ? fr(`Testé le ${dateCourte(A.tests.date)} avec ${A.tests.cas}.`) : fr('Pas encore testé en conditions réelles : on te le dira ici dès que c’est fait.')}</p>
         <table class="tests"><tbody>{A.tests.resultats.map(r => <tr><td>{fr(r.outil)}</td><td><span class={`verdict v-${r.verdict}`}>{r.verdict === 'ok' ? 'Ça marche' : r.verdict === 'ko' ? 'Ça coince' : 'Pas encore testé'}</span><br>{fr(r.note)}</td></tr>)}</tbody></table>
-        <div class="mot-chat"><img src={P(POSE.b)} alt="" loading="lazy"><p>{fr('J’ai tout relu. Personne n’a acheté d’aspirateur pendant les tests.')}</p></div></section>
+        {A.tests.resultats.some(r => r.verdict === 'ok') && <div class="mot-chat"><img src={P(POSE.b)} alt="" loading="lazy"><p>{fr('J’ai tout relu. Rien d’inventé, juré sur ma gamelle.')}</p></div>}</section>}
     </>}
 
     {A.serie !== 'histoire' && <section aria-labelledby="s-conseil"><h2 class="t" id="s-conseil">{titreDe('s-conseil')}</h2>
       <div class="encadre encadre--conseil"><div><span class="surligne">{fr(A.conseil.titre)}</span>{A.conseil.texte.map(t => <p>{fr(t)}</p>)}<p><em>{fr(A.conseil.chat)}</em></p>
-        <p class="source">Source : <a href={A.conseil.source.url} target="_blank" rel="noopener noreferrer nofollow">{A.conseil.source.nom} <span aria-hidden="true">↗</span></a></p></div><img src={P(POSE.conseil)} alt="" loading="lazy"></div></section>}
+        <p class="source">Source : {A.conseil.source.url ? <a href={A.conseil.source.url} target="_blank" rel="noopener noreferrer nofollow">{A.conseil.source.nom} <span aria-hidden="true">↗</span></a> : A.conseil.source.nom}</p></div><img src={P(POSE.conseil)} alt="" loading="lazy"></div></section>}
 
     {A.serie === 'immo' && A.checklist && <section aria-labelledby="s-liste"><h2 class="t" id="s-liste">{titreDe('s-liste')}</h2>
       <ul class="coches" id="coches">{A.checklist.items.map((it, i) => <li><label><input type="checkbox" data-i={i}>{fr(it)}</label></li>)}</ul><p class="coches-compte" id="coches-compte" aria-live="polite"></p></section>}
