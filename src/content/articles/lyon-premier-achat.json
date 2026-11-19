@@ -1,0 +1,171 @@
+{
+  "slug": "lyon-premier-achat",
+  "id": 62,
+  "serie": "immo",
+  "date": "2026-11-27",
+  "titre": "Lyon, spécial premier achat",
+  "sous_titre": "3 pépites à moins de 250 000 €",
+  "minutes": 6,
+  "mot_cle": "pépite",
+  "video": {
+    "duree": "1:04",
+    "decor": "jour"
+  },
+  "chapo": "Premier achat à Lyon avec moins de 250 000 € ? Oui, c’est possible. Voici les trois pépites de la vidéo, avec tous les détails et le lien vers chaque annonce.",
+  "resume": [
+    [
+      "Ville",
+      "Lyon"
+    ],
+    [
+      "Pour qui",
+      "Premier achat"
+    ],
+    [
+      "Budget",
+      "moins de 250 000 €"
+    ]
+  ],
+  "chat_intro": "La plus belle est à la fin. Évidemment, sinon tu partirais.",
+  "pepites": [
+    {
+      "type": "Appartement T2",
+      "surface": "30 m²",
+      "prix": "169 000 €",
+      "lieu": "Lyon 7e",
+      "details": [
+        [
+          "Pièces",
+          "2"
+        ],
+        [
+          "Chambre",
+          "1"
+        ]
+      ],
+      "atouts": [
+        "Gare Jean Macé à 8 min à pied",
+        "Métro à 10 min à pied"
+      ],
+      "chat": "La gare est à huit minutes : pratique pour tes parents. Moins pratique pour toi. Je compatis.",
+      "source": {
+        "site": "Laforêt",
+        "url": "https://www.laforet.com/agence-immobiliere/01chatillon/acheter/lyon-07/appartement-2-pieces-22478444"
+      },
+      "verifiee": "2026-11-15",
+      "statut": "en_ligne"
+    },
+    {
+      "type": "Appartement T1",
+      "surface": "38 m²",
+      "prix": "199 000 €",
+      "lieu": "Pentes de la Croix-Rousse, Lyon 1er",
+      "details": [
+        [
+          "Étage",
+          "2e"
+        ],
+        [
+          "État",
+          "entièrement rénové"
+        ],
+        [
+          "Construit en",
+          "1948"
+        ],
+        [
+          "Chauffage",
+          "électrique"
+        ],
+        [
+          "Charges",
+          "60 € / mois"
+        ],
+        [
+          "Exposition",
+          "Sud / Nord"
+        ]
+      ],
+      "dpe": "E",
+      "ges": "B",
+      "atouts": [
+        "Mezzanine pour le coin nuit",
+        "Proche du métro C, des Terreaux et de la place de la Croix-Rousse"
+      ],
+      "chat": "Les Pentes tous les jours : dans six mois, tu as des mollets de légende.",
+      "source": {
+        "site": "iad France",
+        "url": "https://www.iadfrance.fr/annonce/appartement-vente-1-piece-lyon-38m2/r2156842"
+      },
+      "verifiee": "2026-11-15",
+      "statut": "en_ligne"
+    },
+    {
+      "type": "Appartement T2",
+      "surface": "36 m²",
+      "prix": "220 000 €",
+      "lieu": "Vieux-Lyon, Lyon 5e",
+      "details": [
+        [
+          "Étage",
+          "1er sur 3"
+        ],
+        [
+          "Pièces",
+          "salon, cuisine, chambre, salle d’eau, WC séparés"
+        ],
+        [
+          "État",
+          "bon état"
+        ],
+        [
+          "Chauffage",
+          "individuel électrique"
+        ],
+        [
+          "Énergie",
+          "173 kWh/m²/an"
+        ]
+      ],
+      "dpe": "C",
+      "ges": "A",
+      "atouts": [
+        "Cheminée en marbre foncé",
+        "Transports et commerces tout proches"
+      ],
+      "chat": "Regarde cette cheminée, quel cachet ! Moi, je reste loin du feu : je suis en pâte à modeler.",
+      "source": {
+        "site": "Orpi",
+        "vendeur": "Immo Du Quai Gestion",
+        "url": "https://www.orpi.com/annonce-vente-appartement-t2-lyon-5-69005-e76afcfb-e671-4e21-95a3-eaf78c2dbfc9/"
+      },
+      "verifiee": "2026-11-15",
+      "statut": "en_ligne"
+    }
+  ],
+  "conseil": {
+    "titre": "Vérifie bien la copropriété",
+    "texte": [
+      "En appartement, les gros travaux de l’immeuble se paient à plusieurs : toiture, façade, ascenseur.",
+      "Avant de signer ta promesse de vente, demande les procès-verbaux d’assemblée générale et le carnet d’entretien. Tu y verras les travaux votés, ceux qui se préparent, et l’ambiance entre voisins."
+    ],
+    "chat": "Lire des procès-verbaux, ce n’est pas glamour. Payer un ravalement surprise, encore moins.",
+    "source": {
+      "nom": "Service-public.fr",
+      "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F37190"
+    }
+  },
+  "checklist": {
+    "titre": "À demander avant de signer",
+    "items": [
+      "Les procès-verbaux des trois dernières assemblées générales",
+      "Le carnet d’entretien de l’immeuble",
+      "Le montant des charges de l’année passée",
+      "Les travaux déjà votés, et qui les paie",
+      "Le diagnostic de performance énergétique (DPE)"
+    ]
+  },
+  "phrase": "À Lyon, un premier achat sous 250 000 € existe bel et bien : regarde le 7e, les Pentes et le Vieux-Lyon, et lis les PV d’assemblée générale avant de signer.",
+  "avertissement": "Prix et détails relevés sur les annonces le 15 novembre 2026. Ils peuvent changer : l’annonce d’origine fait foi.",
+  "suivant": 27
+}

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /t/
+Disallow: /fait-avec-claude-code/

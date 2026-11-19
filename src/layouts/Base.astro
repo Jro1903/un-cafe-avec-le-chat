@@ -1,0 +1,47 @@
+---
+/* La mise en page commune : polices locales, filtres craie, barre, pied de page, toast. */
+import '../styles/global.css';
+import FiltresCraie from '../components/FiltresCraie.astro';
+import Barre from '../components/Barre.astro';
+
+interface Props { titre: string; description: string; accueil?: boolean; courant?: string; evite?: string }
+const {titre, description, accueil = false, courant, evite = '#contenu'} = Astro.props;
+/* L'adresse canonique apparaît dès que le domaine est renseigné dans astro.config.mjs (champ site). */
+const canon = Astro.site ? new URL(Astro.url.pathname, Astro.site) : null;
+---
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{titre}</title>
+  <meta name="description" content={description}>
+  {canon && <link rel="canonical" href={canon.href}>}
+  <meta property="og:title" content={titre}>
+  <meta property="og:description" content={description}>
+  <meta property="og:locale" content="fr_FR">
+  <meta name="theme-color" content="#23292B">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/LilitaOne-Regular.ttf" as="font" type="font/ttf" crossorigin>
+  <slot name="head" />
+</head>
+<body>
+  <FiltresCraie />
+  <a class="skip" href={evite}>Aller au contenu</a>
+  <Barre accueil={accueil} courant={courant} />
+  <slot />
+  <footer class="pied" id="pied">
+    <div class="pied-in">
+      <p class="pied-logo">Un café <span>avec le chat</span></p>
+      <ul>
+        <li><a href="/mentions/" data-toast="Mentions légales : à venir.">Mentions légales</a></li>
+        <li><a href="/fait-avec-claude-code/" aria-label="Fait avec Claude Code, page privée" data-toast="Page privée : le chat garde la clé sous son coussin."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10V7a6 6 0 1 1 12 0v3h1a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V11a1 1 0 0 1 1-1h1Zm2 0h8V7a4 4 0 1 0-8 0v3Z"/></svg>Fait avec Claude Code</a></li>
+        <li><a href="/">@uncafeaveclechat</a></li>
+      </ul>
+    </div>
+    <div class="pied-bas"><span>0 €, 0 cookie, 0 traceur. 100 % pâte à modeler.</span><span>Contenus tirés du calendrier de publication</span></div>
+  </footer>
+  <p class="toast" id="toast" role="status" aria-live="polite"></p>
+  <script>import '../scripts/commun';</script>
+</body>
+</html>

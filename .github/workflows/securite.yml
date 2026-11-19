@@ -1,0 +1,44 @@
+# À chaque envoi et à chaque demande de fusion : recherche de secrets, analyse du code, construction du site.
+# Tout est gratuit pour un dépôt public. Aucune clé n'est nécessaire.
+name: Sécurité et construction
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  secrets:
+    name: Aucun secret dans le dépôt (gitleaks)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  analyse:
+    name: Analyse du code (semgrep)
+    runs-on: ubuntu-latest
+    container:
+      image: semgrep/semgrep
+    steps:
+      - uses: actions/checkout@v4
+      - run: semgrep scan --config p/default --config p/javascript --config p/typescript --error --metrics=off
+
+  construction:
+    name: Le site se construit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run build

@@ -1,0 +1,31 @@
+---
+/* La barre du haut. Sur l'accueil, elle se cache tant qu'on est sur l'ardoise. */
+interface Props { accueil?: boolean; courant?: string }
+const {accueil = false, courant} = Astro.props;
+const h = (id: string) => (accueil ? '#' : '/#') + id;
+const liens = [
+  {id: 'articles', nom: 'Articles', sous: 'Immo, IA, Histoire'},
+  {id: 'videos', nom: 'Vidéos', sous: '1 minute chacune'},
+  {id: 'jeu', nom: 'Le jeu', sous: 'Grand Sieste Auto VI'},
+  {id: 'comptoir', nom: 'Le Comptoir Forum', sous: '4 tables, dont une générale'}
+];
+---
+<header class:list={['barre', {cachee: accueil}]} id="barre">
+  <div class="barre-in">
+    <a class="logo" href={accueil ? '#accueil' : '/'}>Un café <span>avec le chat</span></a>
+    <nav aria-label="Menu principal">
+      <ul class="barre-liens">
+        {liens.map(l => <li><a href={h(l.id)} aria-current={courant === l.id ? 'true' : undefined}>{l.nom}</a></li>)}
+        <li><a class="btn-news" href={h('habitues')}>La newsletter du chat</a></li>
+      </ul>
+    </nav>
+    <a class="fidele" href={h('habitues')} aria-label="Ta carte de fidélité"><img src="/images/objets/objet_tampon.webp" alt="" width="22" height="22"><b data-fidele>1/10</b></a>
+    <button class="btn-menu" type="button" aria-expanded="false" aria-controls="menu-mobile">Menu</button>
+  </div>
+  <div class="menu-mobile" id="menu-mobile" hidden>
+    <ul>
+      {liens.map(l => <li><a href={h(l.id)}><span>{l.nom}</span><span>{l.sous}</span></a></li>)}
+      <li><a href={h('habitues')}><span>La newsletter du chat</span><span>le dimanche</span></a></li>
+    </ul>
+  </div>
+</header>

@@ -1,0 +1,81 @@
+{
+  "slug": "black-friday-fausse-promo",
+  "id": 22,
+  "serie": "ia",
+  "date": "2026-11-24",
+  "titre": "Avant le Black Friday : comparer deux offres et repérer une fausse promo",
+  "sous_titre": "La méthode en 3 temps, avec le prompt à copier",
+  "minutes": 5,
+  "niveau": 1,
+  "mot_cle": "PROMO",
+  "video": {
+    "duree": "1:02",
+    "decor": "matin"
+  },
+  "chapo": "Ce moins 50 %, il est vraiment à moins 50 % ? Au Black Friday, les prix barrés font croire à de grosses remises, et on achète des choses dont on n’a pas besoin. Voici comment faire travailler l’IA pour toi, sans qu’elle invente quoi que ce soit.",
+  "resume": [
+    [
+      "Niveau",
+      "1 tasse : débutant"
+    ],
+    [
+      "Outils",
+      "ChatGPT, Gemini ou Claude, versions gratuites"
+    ],
+    [
+      "Temps",
+      "10 minutes"
+    ]
+  ],
+  "chat_intro": "Je suis un chat. Les promos, je les flaire. Toi, tu vas apprendre à les vérifier.",
+  "probleme": "Un prix barré impressionne, mais il ne dit pas d’où il vient. Et une offre moins chère n’est pas forcément celle qui te convient.",
+  "etapes": [
+    {
+      "titre": "Décris ton vrai besoin",
+      "texte": "À quoi va servir le produit, combien de temps tu veux le garder, ton budget maximum. Sans ça, l’IA compare dans le vide."
+    },
+    {
+      "titre": "Fais comparer les deux offres",
+      "texte": "Colle les deux offres dans le prompt ci-dessous. L’IA pose d’abord ses questions, puis fait un tableau : prix payé, caractéristiques utiles, garantie, livraison et retour."
+    },
+    {
+      "titre": "Vérifie toi-même le prix barré",
+      "texte": "L’IA ne connaît pas l’historique des prix. Elle te dit quoi vérifier, c’est toi qui vérifies."
+    }
+  ],
+  "prompt": "Tu es mon conseiller d’achat, honnête et sans intérêt commercial. Je compare deux offres pour le Black Friday.\nOffre A : [colle le lien ou le texte de l’offre : produit, prix affiché, prix barré, vendeur]\nOffre B : [pareil]\nMon besoin : [à quoi va servir le produit, combien de temps je veux le garder, mon budget maximum]\n\n1. Si une information te manque pour juger, pose-moi d’abord 3 questions au maximum.\n2. Fais un tableau comparatif : prix payé, caractéristiques utiles pour MON besoin, garantie, frais de livraison et de retour.\n3. Pour chaque offre, regarde le prix barré. En France, il doit être le prix le plus bas pratiqué par ce vendeur dans les 30 jours avant la promo. Dis-moi ce que je dois vérifier moi-même pour le confirmer. N’invente aucun historique de prix.\n4. Dis-moi si une offre ne correspond pas à mon besoin, même si elle est moins chère.\n5. Conclus en une phrase : laquelle choisir, ou « n’achète pas », et pourquoi.\nSi tu n’es pas sûr d’une information, écris « à vérifier » au lieu de deviner.",
+  "tests": {
+    "date": "2026-11-17",
+    "cas": "un cas fictif : deux aspirateurs",
+    "resultats": [
+      {
+        "outil": "ChatGPT (gratuit)",
+        "verdict": "ok",
+        "note": "Pose ses 3 questions et attend les réponses. Rien d’inventé. Une publicité sponsorisée s’affiche sous la réponse : ne la confonds pas avec le conseil."
+      },
+      {
+        "outil": "Gemini",
+        "verdict": "ok",
+        "note": "Pose ses 3 questions, puis fait quand même le tableau en écrivant « à vérifier » partout."
+      },
+      {
+        "outil": "Claude",
+        "verdict": "non_teste",
+        "note": "Pas encore testé."
+      }
+    ]
+  },
+  "conseil": {
+    "titre": "La règle des 30 jours",
+    "texte": [
+      "En France, un prix barré doit être le prix le plus bas pratiqué par le vendeur dans les 30 jours avant la promo. Si l’offre ne respecte pas cette règle, le « moins 50 % » ne veut rien dire."
+    ],
+    "chat": "Un prix barré qui sort de nulle part, c’est comme un chat qui jure qu’il n’a pas mangé : on vérifie la gamelle.",
+    "source": {
+      "nom": "economie.gouv.fr (DGCCRF)",
+      "url": "https://www.economie.gouv.fr/dgccrf/les-fiches-pratiques/annonces-de-reduction-de-prix-ce-que-vous-devez-savoir"
+    }
+  },
+  "phrase": "Décris ton besoin, laisse l’IA comparer en tableau, et vérifie toi-même le prix barré : c’est le prix le plus bas des 30 derniers jours, ou ce n’est pas une vraie promo.",
+  "suivant": 25
+}

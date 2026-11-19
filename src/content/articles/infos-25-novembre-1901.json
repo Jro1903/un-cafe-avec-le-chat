@@ -1,0 +1,68 @@
+{
+  "slug": "infos-25-novembre-1901",
+  "id": 24,
+  "serie": "histoire",
+  "date": "2026-11-25",
+  "titre": "Infos du 25 novembre",
+  "sous_titre": "Ce que racontait Le Petit Parisien le 25 novembre 1901",
+  "minutes": 4,
+  "annee": 1901,
+  "mot_cle": "",
+  "video": {
+    "duree": "0:58",
+    "decor": "soir"
+  },
+  "chapo": "Le 25 novembre 1901, des coiffeurs défilent dans Paris en chantant « Fermeture ! » et cassent des vitrines. Pourquoi ? Réponse à la fin. Avant, deux autres infos du même journal, du même jour.",
+  "resume": [
+    [
+      "Journal",
+      "Le Petit Parisien"
+    ],
+    [
+      "Date",
+      "25 novembre 1901"
+    ],
+    [
+      "Source",
+      "Gallica (BnF)"
+    ]
+  ],
+  "chat_intro": "J’ai lu le journal d’il y a 125 ans. Le papier sent encore le café.",
+  "infos": [
+    {
+      "rang": "La deuxième meilleure",
+      "rubrique": "« Essai de record », page 5",
+      "titre": "109 km/h en 1901",
+      "texte": "Le pilote Rigal vient de couvrir le kilomètre en 33 secondes 1/5 à Achères, « soit une vitesse de près de 109 kilomètres à l’heure ». Il doit maintenant tenter un record de côte.",
+      "chat": "Trois ans plus tôt, sur ce même terrain d’Achères, le record était à 63 km/h. La vitesse a presque doublé en trois ans. Moi, en trois ans, j’ai doublé ma sieste.",
+      "theme": "Sciences et techniques"
+    },
+    {
+      "rang": "La troisième meilleure",
+      "rubrique": "« Petits faits »",
+      "titre": "La Poste que l’Europe nous envie",
+      "texte": "Selon le journal, la Poste française est « une de celles que l’Europe serait susceptible de nous envier » : les lettres arrivent avec une régularité presque mathématique. Seul le service des imprimés, les lettres à 5 centimes et les journaux, laisse à désirer.",
+      "chat": "En 2026, le timbre coûte un peu plus de 5 centimes. Et on n’entend plus très souvent l’Europe nous envier notre courrier.",
+      "theme": "Société"
+    },
+    {
+      "rang": "La meilleure",
+      "rubrique": "« Petits faits »",
+      "titre": "Les coiffeurs chantent « Fermeture ! »",
+      "texte": "Une bande de garçons coiffeurs, qui protestent contre l’ouverture de plusieurs boutiques, traverse le quartier du Temple en chantant « Fermeture ! Fermeture ! » sur l’air des lampions. Au passage, ils cassent les vitres de deux devantures.",
+      "chat": "Le journal ne dit pas pourquoi ils protestent. Chaque époque a ses métiers qui se sentent menacés. Moi, c’est l’aspirateur.",
+      "theme": "Faits divers"
+    }
+  ],
+  "sources": {
+    "texte": "Les trois infos ont été lues dans le numéro du jour sur Gallica, la bibliothèque numérique de la BnF. Le texte vient d’une lecture automatique (OCR) : la page originale fait foi.",
+    "liens": [
+      {
+        "nom": "Le Petit Parisien du 25 novembre 1901, sur Gallica",
+        "url": "https://gallica.bnf.fr/ark:/12148/bpt6k560527b/f1.item"
+      }
+    ]
+  },
+  "phrase": "Le 25 novembre 1901, on battait des records de vitesse, on vantait la Poste, et des coiffeurs en colère chantaient dans les rues de Paris.",
+  "suivant": 29
+}

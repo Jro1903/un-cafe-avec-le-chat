@@ -1,0 +1,21 @@
+---
+/* Liens courts pour les messages privés : /t/62 mène à l'article et affiche le message d'arrivée. */
+import {getCollection} from 'astro:content';
+
+export async function getStaticPaths() {
+  const articles = await getCollection('articles');
+  return articles.map(a => ({params: {id: String(a.data.id)}, props: {slug: a.data.slug}}));
+}
+const cible = `/articles/${Astro.props.slug}/?dm`;
+---
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <meta http-equiv="refresh" content={`0;url=${cible}`}>
+  <link rel="canonical" href={cible}>
+  <title>Le chat t’emmène à l’article…</title>
+</head>
+<body><p><a href={cible}>Le chat t’emmène à l’article. Clique ici si rien ne se passe.</a></p></body>
+</html>

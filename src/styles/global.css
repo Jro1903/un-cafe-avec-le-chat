@@ -1,0 +1,19 @@
+/* Tailwind v4 sans son « preflight » : la base du café est dans cafe.css, validée sur la maquette B3 v2. */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+@import "@fontsource/nunito/400.css";
+@import "@fontsource/nunito/600.css";
+@import "@fontsource/nunito/700.css";
+@import "@fontsource/nunito/800.css";
+@import "./cafe.css";
+
+/* Les couleurs du café, aussi disponibles en classes Tailwind (bg-orange-chat, text-encre…). */
+@theme {
+  --color-orange-chat: #F28C28; --color-orange-fonce: #C4561C; --color-creme: #FBE8C8; --color-creme-clair: #FFF8EC;
+  --color-vert-table: #1F4A3D; --color-vert-nuit: #12302A; --color-laiton: #C9A24B; --color-rouge-store: #A8231F;
+  --color-pierre: #EDE3D1; --color-encre: #2A1A12; --color-cafe: #6B4226; --color-craie: #F4F1E8; --color-ardoise: #23292B;
+  --color-immo: #1E5BB8; --color-ia: #1F6B55; --color-histoire: #A8402B;
+  --font-titre: "Lilita One", "Nunito", system-ui, sans-serif;
+  --font-texte: "Nunito", system-ui, sans-serif;
+}

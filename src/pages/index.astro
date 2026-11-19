@@ -1,0 +1,241 @@
+---
+import Base from '../layouts/Base.astro';
+import '../styles/accueil.css';
+import {SERIES, lienPost, type Post} from '../data/calendrier';
+import {JOUR, DEMO, ordreArticles, suggestion} from '../data/jour';
+import {fr, dateCourte} from '../lib/texte';
+
+const TASSE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#C4561C" d="M3 8h14v5a6 6 0 0 1-6 6H9a6 6 0 0 1-6-6V8Zm14 1h1.5a3 3 0 0 1 0 6H17v-2h1.5a1 1 0 0 0 0-2H17V9Z"/></svg>';
+const tasses = (n: number) => `<span class="tasses" aria-label="Niveau ${n} tasse${n > 1 ? 's' : ''} sur 3">${[1, 2, 3].map(i => TASSE.replace('<svg', `<svg class="${i > n ? 'vide' : ''}"`)).join('')}</span>`;
+const futur = (p: Post) => p.date > JOUR;
+const toastCarte = (p: Post) => futur(p) ? fr(`Cet article sort le ${dateCourte(p.date)}. Le chat le peaufine encore.`) : fr('Cet article n’est pas encore rédigé. Le chat y travaille.');
+
+const MOTS_CHAT = {immo: 'Trois pépites, un conseil, et le lien vers chaque annonce. Je les ai visitées pour toi. En pâte, mais quand même.', ia: 'La méthode de la vidéo, pas à pas, avec le prompt à copier.', histoire: 'Trois infos parues il y a plus de cent ans, racontées en entier, sources comprises.'};
+const PLATS = [
+  {h: 'articles', nom: 'Articles', prix: '3 séries', pose: 'montre', bulle: 'Chaque vidéo a son article : les pépites en détail, les prompts à copier, les vieilles news en entier.'},
+  {h: 'videos', nom: 'Vidéos', prix: '1 min', pose: 'joie', bulle: 'Une minute, un café, un conseil. Je suis encore meilleur en vidéo.'},
+  {h: 'jeu', nom: 'Le jeu', prix: 'gratuit', pose: 'taquin', bulle: 'Grand Sieste Auto VI. Mission : rentrer dormir sans se faire pincer par les corbeaux. Je suis né pour ce rôle.'},
+  {h: 'comptoir', nom: 'Le Comptoir Forum', prix: 'tabouret libre', pose: 'clin', bulle: 'Le forum. Immo, IA, histoire, et une table pour tout le reste. Poliment : c’est moi qui tiens le bar.'},
+  {h: 'habitues', nom: 'La newsletter du chat', prix: 'le dimanche', pose: 'amour', bulle: 'Le dimanche, je t’écris. Pas de spam : je suis un chat, pas un pigeon voyageur.'}
+];
+/* Les tables du Comptoir Forum : une par série, plus la table générale pour tout le reste. */
+const TABLES = [
+  {...SERIES.immo, desc: 'Ton premier achat, ta pire visite, ta meilleure pépite.', dernier: '« PV d’assemblée générale : je regarde quoi en premier ? »'},
+  {...SERIES.ia, desc: 'Prompts, outils gratuits, et les résultats de tes tests.', dernier: '« Mon prompt PROMO a refusé de m’acheter un aspirateur. Il a raison ? »'},
+  {...SERIES.histoire, desc: 'Les infos d’il y a cent ans, les sources et les dates qu’on vérifie deux fois.', dernier: '« 109 km/h en 1901 : on roulait plus vite que moi sur le périph. »'},
+  {nom: 'Générale', img: '/images/chat/site_03_joie.webp', bg: 'linear-gradient(150deg,#e9a23b,#9c4a14)', desc: 'Tout le reste : les présentations, tes idées, tes questions pour le chat, la vie du café.', dernier: '« Bonjour à tous, je viens de découvrir le café ! »'}
+];
+const DECORS = ['jour', 'matin', 'soir'];
+const videos = ordreArticles.slice(0, 7);
+const motsVideo = (p: Post) => p.s === 'immo' ? '3 PÉPITES ' + p.mot.toUpperCase() : p.s === 'ia' ? (p.niveau ? p.niveau + ' TASSE' + (p.niveau > 1 ? 'S' : '') : 'NEWS') : 'EN ' + p.mot;
+const S = SERIES[suggestion.s];
+const dos = () => `<p class="dos-sur">La suggestion du jour · ${dateCourte(suggestion.date)}${DEMO ? ' <span class="exemple" style="color:var(--craie-jaune)">démo</span>' : ''}</p>
+  <span class="serie" data-s="${suggestion.s}">${S.long}</span>
+  <p class="dos-titre">${fr(suggestion.titre)}</p>
+  <p class="dos-texte">${fr(MOTS_CHAT[suggestion.s])}</p>
+  <div class="dos-actions"><a class="btn" href="${lienPost(suggestion) || '#articles'}">Lire l’article</a><button class="btn btn--clair" type="button" data-toast="${fr('Ici, la vidéo se lancera au clic, sans cookie.')}">Voir la vidéo</button></div>`;
+---
+<Base titre="Un café avec le chat" description="Le café du chat en pâte à modeler : les articles des vidéos (immo, IA, histoire), les vidéos, le jeu Grand Sieste Auto VI, le forum et la newsletter du chat." accueil evite="#articles">
+<main id="contenu">
+<section class="hero" id="accueil" aria-labelledby="titre-site" data-moment="jour" data-jour={JOUR}>
+  <div class="hero-bg" aria-hidden="true"><img id="decor" src="/images/decor/terrasse_jour_paysage.webp" alt=""></div>
+  <canvas id="poussiere" aria-hidden="true"></canvas>
+  <h1 id="titre-site" class="sr-only">Un café avec le chat</h1>
+  <div class="scene">
+    <div class="ardoise-intro">
+      <div class="ardoise" id="ardoise">
+        <div class="face avant">
+          <div class="cadre">
+            <div class="tableau">
+              <canvas class="dessin" aria-hidden="true"></canvas>
+              <div class="tableau-contenu">
+                <p class="surtitre" id="surtitre">Terrasse ouverte · service continu</p>
+                <svg id="titre-craie" class="titre-craie" viewBox="0 0 820 232" aria-hidden="true" focusable="false">
+                  <g filter="url(#craie)">
+                    <text class="l1" x="410" y="100" text-anchor="middle" xml:space="preserve">Un café avec</text>
+                    <text class="l2" x="410" y="206" text-anchor="middle" xml:space="preserve">le chat</text>
+                  </g>
+                </svg>
+                <nav aria-label="Le menu du café">
+                  <ol class="plats">
+                    {PLATS.map(p => <li><a class="plat" href={'#' + p.h} data-pose={p.pose} data-bulle={fr(p.bulle)}><span class="plat-cat">{p.nom}</span><span class="plat-pts" aria-hidden="true"></span><span class="plat-prix">{p.prix}</span></a></li>)}
+                  </ol>
+                </nav>
+                <p class="astuce" aria-hidden="true">Psst : prends la craie, l’ardoise est à toi.</p>
+              </div>
+            </div>
+          </div>
+          <div class="rebord">
+            <button class="baton-craie" type="button" aria-label="Prendre la craie pour dessiner sur l’ardoise"></button>
+            <button class="croquette-btn" type="button" aria-label="Donner une croquette au chat"><img src="/images/objets/objet_croquette.webp" alt="" width="44" height="34"></button>
+            <button class="eponge" type="button" aria-label="Effacer tes dessins de l’ardoise"></button>
+          </div>
+        </div>
+        <div class="face arriere">
+          <div class="cadre"><div class="tableau dos" id="dos" set:html={dos()}></div></div>
+          <div class="rebord"><button class="croquette-btn" type="button" aria-label="Donner une croquette au chat"><img src="/images/objets/objet_croquette.webp" alt="" width="44" height="34"></button></div>
+        </div>
+      </div>
+    </div>
+    <div class="chat-zone" id="chat-zone">
+      <div class="bulle"><p class="bulle-texte" aria-live="polite">{fr('Survole la carte, je te dis ce que j’en pense. Je suis objectif. Presque.')}</p></div>
+      <button class="chat" id="chat" type="button" aria-label="Le chat. Caresse-le (clic ou glisser).">
+        <span class="chat-cadre" id="chat-cadre"><img class="chat-img" id="chat-img" src="/images/chat/site_01_repos.webp" alt="Le chat roux en pâte à modeler, assis sur sa table" draggable="false"></span>
+      </button>
+    </div>
+  </div>
+  <button class="horloge" id="horloge" type="button" aria-label="Changer le moment de la journée (démonstration)"><b id="heure">--:--</b><span id="moment-txt">Terrasse ouverte</span></button>
+  <p class="indice" aria-hidden="true">Fais défiler : l’ardoise se retourne
+    <svg viewBox="0 0 18 22"><path d="M9 2v16M3 12l6 7 6-7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></p>
+  <span class="baton" aria-hidden="true"></span>
+</section>
+
+<section class="suggestion-mob" aria-label="La suggestion du jour"><div class="dos" set:html={dos()}></div></section>
+
+<section class="section articles" id="articles" aria-labelledby="t-articles">
+  <div class="wrap">
+    <div class="tete-section">
+      <div class="panneau"><h2 id="t-articles" tabindex="-1"><span class="pn-cat">Articles</span><span class="pn-sous">un par vidéo</span></h2></div>
+      <p class="chapo">Chaque vidéo a son article : les <strong>3 pépites immo</strong> avec le lien vers l’annonce, la <strong>méthode IA</strong> expliquée pas à pas, les <strong>infos d’il y a cent ans</strong> racontées en entier.</p>
+    </div>
+    <label class="recherche"><span class="sr-only">Chercher un article</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
+      <input id="q" type="search" placeholder="Une ville, un outil, une année…" autocomplete="off">
+    </label>
+    <div class="chips" id="chips-serie" role="group" aria-label="Choisir une série">
+      <button class="chip" type="button" data-serie="toutes" aria-pressed="true">Tout</button>
+      {Object.entries(SERIES).map(([k, s]) => <button class="chip" type="button" data-serie={k} data-s={k} aria-pressed="false"><img src={s.img} alt="">{s.nom}</button>)}
+    </div>
+    <div id="facettes"></div>
+    <div class="barre-art">
+      <p class="compte" id="compte" aria-live="polite">{ordreArticles.length} articles</p>
+      <div class="pager" id="pager">
+        <button class="fleche" type="button" id="prec" aria-label="Articles précédents"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <span id="page-txt">1 / 1</span>
+        <button class="fleche" type="button" id="suiv" aria-label="Articles suivants"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+    </div>
+    <div class="grille-art" id="grille-art">
+      {ordreArticles.map(p => { const s = SERIES[p.s], lien = lienPost(p); return (
+        <article class="art" data-id={p.id}>
+          <a class="art-lien" href={lien || '#articles'} data-toast={lien ? undefined : toastCarte(p)}>
+            <div class="vignette" style={`--bg:${s.bg}`}><span class="serie" data-s={p.s}>{s.nom}</span>{futur(p) && <span class="bientot">Le {dateCourte(p.date)}</span>}<span class="mot" aria-hidden="true">{p.mot}</span><img src={s.img} alt="" loading="lazy"></div>
+            <p class="meta"><span>{dateCourte(p.date)}</span><span>{p.min} min de lecture</span>{p.niveau && <Fragment set:html={tasses(p.niveau)} />}{p.ville && <span>{p.profil}</span>}</p>
+            <h3>{fr(p.titre)}</h3>
+          </a>
+        </article>); })}
+    </div>
+  </div>
+</section>
+
+<section class="section videos" id="videos" aria-labelledby="t-videos">
+  <div class="wrap">
+    <div class="tete-section">
+      <div class="panneau"><h2 id="t-videos" tabindex="-1"><span class="pn-cat">Vidéos</span><span class="pn-sous">les dernières</span></h2></div>
+      <p class="chapo">Une minute, un conseil, une vanne. La vidéo se lancera au clic, sans cookie.</p>
+    </div>
+    <ul class="rail">
+      {videos.map((p, i) => <li><button class="video" type="button" style={`--decor:url('/images/decor/terrasse_${DECORS[i % 3]}_paysage.webp');--pos:${[50, 30, 70][i % 3]}% 70%`} aria-label={`Vidéo : ${p.titre} (vignette)`} data-toast={fr('Ici, la vidéo se lancera au clic, sans cookie.')}>
+        <span class="video-img"></span><img class="video-chat" src={SERIES[p.s].img} alt="" loading="lazy">
+        <span class="video-sous" aria-hidden="true">{motsVideo(p).split(' ').map(w => <span>{w}</span>)}</span>
+        <span class="video-play"><svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z"/></svg></span>
+        <span class="video-meta">{futur(p) ? 'le ' + dateCourte(p.date) : '1:00'}</span>
+      </button><p class="video-titre">{fr(p.titre)}</p></li>)}
+    </ul>
+  </div>
+</section>
+
+<section class="section jeu" id="jeu" aria-labelledby="t-jeu">
+  <div class="wrap jeu-grille">
+    <div class="toits" id="toits" role="img" aria-label="Aperçu du jeu vu de dessus : le chat court sur les toits jusqu’à la fenêtre de sa maison, poursuivi par un corbeau en képi">
+      <span class="toit-zinc"></span><span class="rue"></span><span class="toit-ardoise"></span>
+      <img class="sprite sp-antenne" src="/images/jeu/jeu_antenne.webp" alt="">
+      <img class="sprite sp-cheminee" src="/images/jeu/jeu_cheminee.webp" alt="">
+      <img class="sprite sp-fenetre" src="/images/jeu/jeu_fenetre_maison.webp" alt="">
+      <img class="sprite sp-croq" src="/images/jeu/jeu_bonus_croquettes.webp" alt="" style="left:36%;top:60%">
+      <img class="sprite sp-croq" src="/images/jeu/jeu_bonus_croquettes.webp" alt="" style="left:66%;top:30%">
+      <img class="sprite sp-pigeon" id="sp-pigeon" src="/images/jeu/jeu_pigeon_vol.webp" alt="">
+      <img class="sprite sp-chat" id="sp-chat" src="/images/jeu/jeu_chat_marche_a.webp" alt="">
+      <img class="sprite sp-corbeau" id="sp-corbeau" src="/images/jeu/jeu_corbeau_vol.webp" alt="">
+      <p class="hud"><span>CROQUETTES <b id="score">00</b></span><span class="etoiles" id="etoiles" aria-hidden="true">☆☆☆</span></p>
+    </div>
+    <div>
+      <div class="tete-section" style="margin-bottom:10px">
+        <div class="panneau"><h2 id="t-jeu" tabindex="-1"><span class="pn-cat">Le jeu</span><span class="pn-sous">sur les toits</span></h2></div>
+      </div>
+      <p class="titre-jeu">Grand Sieste <span style="white-space:nowrap">Auto VI</span><small>la course la plus lente de l’histoire du jeu vidéo</small></p>
+      <span class="gratuit">Gratuit</span>
+      <ul>
+        <li><img src="/images/jeu/jeu_fenetre_maison.webp" alt="">Ta mission : rejoindre la fenêtre de ta maison pour la sieste.</li>
+        <li><img src="/images/jeu/jeu_corbeau_pose.webp" alt="">La police du quartier ? Des corbeaux en képi. Ils ne rigolent pas.</li>
+        <li><img src="/images/jeu/jeu_chat_ami.webp" alt="">Des chats amis, des rivaux, des pigeons et des chauves-souris.</li>
+        <li><img src="/images/jeu/jeu_bonus_tasse.webp" alt="">Croquettes, pâté, coussins et un café pour tenir le coup.</li>
+      </ul>
+      <button class="btn" type="button" style="font-family:var(--f-titre);font-weight:400;font-size:1.4rem;padding:14px 36px" data-toast={fr('Le jeu est encore sur l’établi. Les corbeaux révisent leur code de la route.')}>Jouer</button>
+    </div>
+  </div>
+</section>
+
+<section class="section comptoir" id="comptoir" aria-labelledby="t-comptoir">
+  <div class="wrap">
+    <div class="comptoir-tete">
+      <div class="tete-section" style="margin-bottom:0">
+        <div class="panneau"><h2 id="t-comptoir" tabindex="-1"><span class="pn-cat">Le Comptoir Forum</span><span class="pn-sous">quatre tables</span></h2></div>
+        <p class="chapo">Une table par série et une table générale, un seul règlement : on se parle comme au comptoir. Avec des avis tranchés, jamais avec des insultes.</p>
+      </div>
+      <img class="comptoir-chat" src="/images/chat/site_22_comptoir.webp" alt="Le chat derrière le comptoir en zinc, qui essuie un verre" loading="lazy">
+    </div>
+    <div class="zinc" aria-hidden="true"></div>
+    <div class="tables">
+      {TABLES.map(c => <article class="table-carte">
+        <div class="table-haut" style={`--bg:${c.bg}`}><img src={c.img} alt={`Le chat de la table ${c.nom}`} loading="lazy"></div>
+        <div class="table-corps"><h3>Table {c.nom}</h3><p>{fr(c.desc)}</p><p class="stats">Ouvre bientôt <span class="exemple">exemple</span></p><p class="dernier">Sujet du jour : {fr(c.dernier)}</p></div>
+      </article>)}
+    </div>
+    <div class="charte">
+      <a class="btn" href="#comptoir" data-toast={fr('Le Comptoir Forum ouvre bientôt. Je t’ai gardé un tabouret, le moins bancal.')}>Prendre un tabouret</a>
+      <p>Pas de haine, pas d’insultes, rien de sexuel ni de discriminant : un filtre, un modérateur et le chat relisent tout. Inscription à partir de 15 ans.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section habitues" id="habitues" aria-labelledby="t-habitues">
+  <div class="wrap">
+    <div class="tete-section">
+      <div class="panneau"><h2 id="t-habitues" tabindex="-1"><span class="pn-cat">Les habitués</span><span class="pn-sous">fidélité et newsletter</span></h2></div>
+      <p class="chapo">Ici, on ne paie rien. On revient, on tamponne, et le dimanche le chat t’écrit.</p>
+    </div>
+    <div class="habitues-grille">
+      <div class="bloc">
+        <h3>Ta carte de fidélité</h3>
+        <p>Un tampon par jour de visite, et un par article lu jusqu’au bout. À dix, tu gagnes ton badge d’habitué au Comptoir Forum.</p>
+        <div class="carte-fid" id="carte-fid"><img class="carte-img" src="/images/objets/objet_carte_fidelite.webp" alt="Ta carte de fidélité du café" width="360" height="260"></div>
+        <p class="fid-texte" id="fid-texte" aria-live="polite"></p>
+        <div class="fid-actions">
+          <button class="btn" type="button" id="tamponner">Tamponner (démo)</button>
+          <button class="btn btn--clair" type="button" data-toast={fr('Avec un compte, ta carte te suivra partout. Pour l’instant, elle reste dans ce navigateur.')}>Garder ma carte</button>
+        </div>
+      </div>
+      <div class="bloc">
+        <div class="news">
+          <div>
+            <h3>La newsletter du chat</h3>
+            <p style="margin:0;color:var(--texte-doux)">Chaque dimanche :</p>
+            <ul class="news-liste"><li>les pépites immo de la semaine ;</li><li>les méthodes IA, prompts compris ;</li><li>les infos d’il y a cent ans.</li></ul>
+          </div>
+          <img src="/images/chat/site_21_journal.webp" alt="Le chat lit son journal" loading="lazy">
+        </div>
+        <form class="form" id="form-news" novalidate>
+          <label for="email">Ton e-mail</label>
+          <input id="email" name="email" type="email" autocomplete="email" placeholder="toi@exemple.fr" required>
+          <button class="btn" type="submit">Je m’abonne</button>
+          <p class="retour" id="retour" role="status"></p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<script>import '../scripts/accueil';</script>
+<script>import '../scripts/poussiere';</script>
+</Base>

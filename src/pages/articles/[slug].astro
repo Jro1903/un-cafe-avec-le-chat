@@ -1,0 +1,128 @@
+---
+/* Une page par article, générée à la construction depuis src/content/articles/*.json (écrits par l'usine). */
+import {getCollection, type CollectionEntry} from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import '../../styles/article.css';
+import {SERIES, POSTS, lienPost} from '../../data/calendrier';
+import {fr, dateCourte} from '../../lib/texte';
+
+export async function getStaticPaths() {
+  const articles = await getCollection('articles');
+  return articles.map(a => ({params: {slug: a.data.slug}, props: {article: a}}));
+}
+interface Props { article: CollectionEntry<'articles'> }
+const A = Astro.props.article.data;
+const S = SERIES[A.serie];
+const POSE = {
+  immo: {intro: '02_presente', a: '24_cles', b: '40_loupe', conseil: '03_conseil', fin: '48_pouce'},
+  ia: {intro: '02_presente', a: '56_carte_prompt', b: '62_valide', conseil: '03_conseil', fin: '48_pouce'},
+  histoire: {intro: '02_presente', a: '53_crieur', b: '64_journal_lit', conseil: '54_loupe_oeil', fin: '48_pouce'}
+}[A.serie];
+const P = (n: string) => `/images/perso/${A.serie}_${n}.webp`;
+const TASSE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#C4561C" d="M3 8h14v5a6 6 0 0 1-6 6H9a6 6 0 0 1-6-6V8Zm14 1h1.5a3 3 0 0 1 0 6H17v-2h1.5a1 1 0 0 0 0-2H17V9Z"/></svg>';
+const tasses = (n: number) => `<span class="tasses" aria-label="Niveau ${n} tasse${n > 1 ? 's' : ''} sur 3">${[1, 2, 3].map(i => TASSE.replace('<svg', `<svg class="${i > n ? 'vide' : ''}"`)).join('')}</span>`;
+const sections: [string, string][] =
+  A.serie === 'immo' ? [['s-pepites', 'Les 3 pépites'], ['s-conseil', 'Le conseil du jour'], ['s-liste', A.checklist.titre]]
+  : A.serie === 'ia' ? [['s-probleme', 'Le problème'], ['s-methode', 'La méthode en 3 temps'], ['s-prompt', 'Le prompt à copier'], ['s-tests', 'Testé pour toi'], ['s-conseil', 'Le conseil du jour']]
+  : [['s-infos', 'Les 3 infos du jour'], ['s-sources', 'Les sources']];
+const titreDe = (id: string) => fr(sections.find(s => s[0] === id)![1]);
+const suivant = POSTS.find(p => p.id === A.suivant);
+const promptHTML = A.serie === 'ia' ? A.prompt.replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]!)).replace(/\[([^\]]+)\]/g, '<mark>[$1]</mark>') : '';
+const motFin = A.serie === 'immo' ? 'Une pépite te plaît ? Partage l’article à quelqu’un qui cherche. Et viens raconter ta visite au Comptoir Forum.'
+  : A.serie === 'ia' ? 'Tu as testé le prompt ? Raconte-moi au Comptoir Forum ce que ton IA a répondu.'
+  : 'Tu connais une info de 1901 plus folle ? Le Comptoir Forum t’attend, sources à l’appui.';
+const dmTexte = A.mot_cle ? `Tu as commenté « ${A.mot_cle} » ? Bien joué. Voilà ton lien, comme promis.` : 'Voilà ton lien, comme promis.';
+---
+<Base titre={`${fr(A.titre)} · Un café avec le chat`} description={A.chapo} courant="articles" evite="#texte">
+<main id="contenu" data-id={A.id} data-serie={A.serie}>
+<section class="a-tete" aria-labelledby="titre">
+  <div class="a-tete-in">
+    <p class="fil"><a href="/">Accueil</a> › <a href="/#articles">Articles</a> › {S.nom}</p>
+    <div class="dm" role="note" hidden><img src={S.img} alt=""><p>{fr(dmTexte)}<small>@uncafeaveclechat · message privé</small></p><button type="button" aria-label="Fermer le message">×</button></div>
+    <div class="a-infos">
+      <p class="a-meta"><span class="serie" data-s={A.serie}>{S.long}</span><span>{dateCourte(A.date)} {A.date.slice(0, 4)}</span><span>{A.minutes} min de lecture</span>{A.serie === 'ia' && <Fragment set:html={tasses(A.niveau)} />}</p>
+      <h1 id="titre">{fr(A.titre)}</h1>
+      <p class="a-sous">{fr(A.sous_titre)}</p>
+    </div>
+    <div class="a-chat"><p class="a-bulle">{fr(A.chat_intro)}</p><img src={P(POSE.intro)} alt={`Le chat de la série ${S.nom}, en pâte à modeler`}></div>
+  </div>
+</section>
+
+<div class="a-corps">
+  <div class="a-texte" id="texte">
+    <div><p class="chapo-a">{fr(A.chapo)}</p><ul class="resume">{A.resume.map(([k, v]) => <li><small>{fr(k)}</small>{fr(v)}</li>)}</ul></div>
+
+    {A.serie === 'immo' && <>
+      <section aria-labelledby="s-pepites"><h2 class="t" id="s-pepites">{titreDe('s-pepites')}</h2>
+        <div class="pepites">
+          {A.pepites.map((p, i) => <article class:list={['pepite', {partie: p.statut === 'partie'}]} id={`pepite-${i + 1}`} data-verifiee={p.verifiee}>
+            <div class="pep-haut"><span class="pep-num" aria-hidden="true">{i + 1}</span>
+              <div><p class="pep-type">{fr(p.type)} · {fr(p.surface)}</p><p class="pep-lieu">{fr(p.lieu)}</p></div>
+              <span class="pep-prix">{fr(p.prix)}</span></div>
+            <span class="tampon-partie" aria-hidden="true">Pépite partie</span>
+            <div class="pep-corps">
+              <ul class="atouts">{p.atouts.map(a => <li>{fr(a)}</li>)}</ul>
+              <dl class="details">{p.details.map(([k, v]) => <div><dt>{fr(k)}</dt><dd>{fr(v)}</dd></div>)}</dl>
+              {p.dpe && <p class="energie">DPE <span class={`lettre l-${p.dpe}`}>{p.dpe}</span> GES <span class={`lettre l-${p.ges}`}>{p.ges}</span></p>}
+              <div class="mot-chat"><img src={P(i === 1 ? POSE.b : POSE.a)} alt="" loading="lazy"><p>{fr(p.chat)}</p></div>
+              <div class="pep-pied"><a class="btn" href={p.source.url} target="_blank" rel="noopener noreferrer nofollow">{fr('Voir l’annonce sur ' + p.source.site)} <span aria-hidden="true">↗</span><span class="sr-only"> (nouvel onglet)</span></a>
+                <span class="verif" data-verif>{p.statut === 'en_ligne' ? `Annonce en ligne, vérifiée le ${dateCourte(p.verifiee)}` : 'Pépite partie : elle a trouvé preneur'}</span></div>
+            </div>
+          </article>)}
+        </div>
+        <p class="avert">{fr(A.avertissement)} <button class="demo-partie" type="button" id="demo-partie">Voir une pépite partie (démo)</button></p>
+      </section>
+    </>}
+
+    {A.serie === 'ia' && <>
+      <section aria-labelledby="s-probleme"><h2 class="t" id="s-probleme">{titreDe('s-probleme')}</h2><div class="encadre"><p>{fr(A.probleme)}</p></div></section>
+      <section aria-labelledby="s-methode"><h2 class="t" id="s-methode">{titreDe('s-methode')}</h2>
+        <ol class="etapes">{A.etapes.map(e => <li><div><h3>{fr(e.titre)}</h3><p>{fr(e.texte)}</p></div></li>)}</ol></section>
+      <section aria-labelledby="s-prompt"><h2 class="t" id="s-prompt">{titreDe('s-prompt')}</h2>
+        <div class="prompt"><div class="prompt-tete"><span>Remplace les passages entre crochets</span><button class="copier" type="button" id="copier">Copier le prompt</button></div><pre id="prompt-texte" set:html={promptHTML}></pre></div>
+        <div class="mot-chat"><img src={P(POSE.a)} alt="" loading="lazy"><p>{fr('Copie, colle, remplis les crochets. Et si l’IA te répond « à vérifier », c’est bon signe : elle n’invente pas.')}</p></div></section>
+      <section aria-labelledby="s-tests"><h2 class="t" id="s-tests">{titreDe('s-tests')}</h2>
+        <p>{fr(`Testé le ${dateCourte(A.tests.date)} avec ${A.tests.cas}.`)}</p>
+        <table class="tests"><tbody>{A.tests.resultats.map(r => <tr><td>{fr(r.outil)}</td><td><span class={`verdict v-${r.verdict}`}>{r.verdict === 'ok' ? 'Ça marche' : r.verdict === 'ko' ? 'Ça coince' : 'Pas encore testé'}</span><br>{fr(r.note)}</td></tr>)}</tbody></table>
+        <div class="mot-chat"><img src={P(POSE.b)} alt="" loading="lazy"><p>{fr('J’ai tout relu. Personne n’a acheté d’aspirateur pendant les tests.')}</p></div></section>
+    </>}
+
+    {A.serie !== 'histoire' && <section aria-labelledby="s-conseil"><h2 class="t" id="s-conseil">{titreDe('s-conseil')}</h2>
+      <div class="encadre encadre--conseil"><div><span class="surligne">{fr(A.conseil.titre)}</span>{A.conseil.texte.map(t => <p>{fr(t)}</p>)}<p><em>{fr(A.conseil.chat)}</em></p>
+        <p class="source">Source : <a href={A.conseil.source.url} target="_blank" rel="noopener noreferrer nofollow">{A.conseil.source.nom} <span aria-hidden="true">↗</span></a></p></div><img src={P(POSE.conseil)} alt="" loading="lazy"></div></section>}
+
+    {A.serie === 'immo' && <section aria-labelledby="s-liste"><h2 class="t" id="s-liste">{titreDe('s-liste')}</h2>
+      <ul class="coches" id="coches">{A.checklist.items.map((it, i) => <li><label><input type="checkbox" data-i={i}>{fr(it)}</label></li>)}</ul><p class="coches-compte" id="coches-compte" aria-live="polite"></p></section>}
+
+    {A.serie === 'histoire' && <>
+      <section aria-labelledby="s-infos"><h2 class="t" id="s-infos">{titreDe('s-infos')}</h2>
+        <div class="coupures">{A.infos.map((n, i) => <article class="coupure"><span class="coupure-rang">{fr(n.rang)}</span><p class="coupure-journal">Le Petit Parisien · 25 novembre {A.annee} · {fr(n.rubrique)}</p>
+          <h3>{fr(n.titre)}</h3><p>{fr(n.texte)}</p><div class="mot-chat"><img src={P(i === 2 ? POSE.a : POSE.b)} alt="" loading="lazy"><p>{fr(n.chat)}</p></div></article>)}</div></section>
+      <section aria-labelledby="s-sources"><h2 class="t" id="s-sources">{titreDe('s-sources')}</h2>
+        <div class="encadre encadre--conseil"><div><p>{fr(A.sources.texte)}</p>{A.sources.liens.map(l => <p class="source"><a href={l.url} target="_blank" rel="noopener noreferrer nofollow">{fr(l.nom)} <span aria-hidden="true">↗</span></a></p>)}</div><img src={P(POSE.conseil)} alt="" loading="lazy"></div></section>
+    </>}
+
+    <div class="phrase"><small>En une phrase</small><p>{fr(A.phrase)}</p></div>
+    <div class="fin">
+      <div class="mot-chat"><img src={P(POSE.fin)} alt="" loading="lazy"><p>{fr(motFin)}</p></div>
+      <div class="fin-actions"><button class="btn" type="button" id="partager">Partager l’article</button><a class="btn btn--clair" href="/#comptoir">Aller au Comptoir Forum</a></div>
+      {suivant && <a class="suivant" href={lienPost(suivant) || '/#articles'} data-toast={lienPost(suivant) ? undefined : fr(`Il sort le ${dateCourte(suivant.date)}. Le chat le peaufine encore.`)}><span class="suivant-visuel" style={`--bg:${SERIES[suivant.s].bg}`}><img src={SERIES[suivant.s].img} alt=""></span><span><small>À suivre · {dateCourte(suivant.date)}</small><strong>{fr(suivant.titre)}</strong>{suivant.niveau && <Fragment set:html={tasses(suivant.niveau)} />}</span></a>}
+    </div>
+  </div>
+  <aside class="a-cote" aria-label="La vidéo et le sommaire">
+    <button class="video-a" type="button" style={`--decor:url('/images/decor/terrasse_${A.video.decor}_paysage.webp')`} aria-label={`Voir la vidéo (${A.video.duree})`} data-toast={fr('Ici, la vidéo se lancera au clic, sans cookie.')}><img src={S.img} alt=""><span class="play"><svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z"/></svg></span><span class="lib">La vidéo · {A.video.duree}</span></button>
+    <nav class="sommaire" aria-label="Sommaire"><h2>Au menu</h2><ol>{sections.map(([i, t]) => <li><a href={'#' + i}>{fr(t)}</a></li>)}</ol></nav>
+  </aside>
+</div>
+<div class="tasse-lecture" id="tasse" role="status" aria-live="polite">
+  <svg viewBox="0 0 40 40" aria-hidden="true"><defs><clipPath id="int"><path d="M8 13h20v9a10 10 0 0 1-10 10h0A10 10 0 0 1 8 22z"/></clipPath></defs>
+    <path d="M8 13h20v9a10 10 0 0 1-10 10h0A10 10 0 0 1 8 22z" fill="#FFF8EC" stroke="#2A1A12" stroke-width="2.4"/>
+    <rect id="cafe" x="6" y="13" width="24" height="22" fill="#6B4226" clip-path="url(#int)"/>
+    <path d="M28 16h3a4 4 0 0 1 0 8h-3" fill="none" stroke="#2A1A12" stroke-width="2.4"/>
+    <path d="M8 13h20v9a10 10 0 0 1-10 10h0A10 10 0 0 1 8 22z" fill="none" stroke="#2A1A12" stroke-width="2.4"/></svg>
+  <span id="tasse-txt">Tasse pleine</span>
+</div>
+<script type="application/json" id="donnees-article" set:html={JSON.stringify({id: A.id, titre: A.titre, prompt: A.serie === 'ia' ? A.prompt : '', items: A.serie === 'immo' ? A.checklist.items.length : 0})}></script>
+</main>
+<script>import '../../scripts/article';</script>
+</Base>
