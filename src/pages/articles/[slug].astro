@@ -55,13 +55,16 @@ const URL_SITE = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : und
 const SITE = Astro.site?.href;
 const IMAGE = SITE ? new URL('/images/partage.jpg', SITE).href : undefined;
 const editeur = {'@type': 'Organization', name: 'Un café avec le chat', url: SITE, logo: IMAGE};
+/* l'image de partage propre à l'article (décor, chat, titre, tasses), fabriquée par src/pages/partage/[slug].jpg.ts */
+const PARTAGE = `/partage/${A.slug}.jpg`;
+const IMAGE_ARTICLE = SITE ? new URL(PARTAGE, SITE).href : undefined;
 /* « 3 minutes » → PT3M (durée lisible par Google et les IA) */
 const mDuree = (A.avant?.temps || '').match(/(\d+)\s*(min|h)/i);
 const duree = mDuree ? `PT${mDuree[1]}${mDuree[2].toLowerCase() === 'h' ? 'H' : 'M'}` : undefined;
 const ld = [
   /* la « carte d'identité » de l'article pour Google : c'est un article, qui l'a écrit, quand */
   {'@context': 'https://schema.org', '@type': 'BlogPosting', headline: A.seo?.titre || A.titre, description: A.seo?.description || A.chapo,
-    inLanguage: 'fr', datePublished: A.date, dateModified: A.maj || A.date, url: URL_SITE, mainEntityOfPage: URL_SITE, image: IMAGE,
+    inLanguage: 'fr', datePublished: A.date, dateModified: A.maj || A.date, url: URL_SITE, mainEntityOfPage: URL_SITE, image: IMAGE_ARTICLE,
     keywords: A.seo ? [A.seo.mot_cle, ...A.seo.variantes].join(', ') : undefined, author: editeur, publisher: editeur},
   /* le fil d'Ariane : Accueil › article */
   {'@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
@@ -75,7 +78,7 @@ const ld = [
 const ldTexte = JSON.stringify(ld).replaceAll('<', String.fromCharCode(92) + 'u003c');
 const dmTexte = A.mot_cle ? `Tu as commenté « ${A.mot_cle} » ? Bien joué. Voilà ton lien, comme promis.` : 'Voilà ton lien, comme promis.';
 ---
-<Base titre={`${fr(A.seo?.titre || A.titre)} · Un café avec le chat`} description={A.seo?.description || A.chapo} courant="articles" evite="#texte" type="article" date={A.date} maj={A.maj}>
+<Base titre={`${fr(A.seo?.titre || A.titre)} · Un café avec le chat`} description={A.seo?.description || A.chapo} courant="articles" evite="#texte" type="article" date={A.date} maj={A.maj} image={PARTAGE} imageAlt={`${fr(A.titre)} : le chat expert IA d'Un café avec le chat`}>
 <script type="application/ld+json" slot="head" set:html={ldTexte}></script>
 <main id="contenu" data-id={A.id} data-serie={A.serie}>
 <section class="a-tete" aria-labelledby="titre">

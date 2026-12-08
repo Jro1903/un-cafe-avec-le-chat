@@ -31,6 +31,8 @@ const commun = {
 /* Les rubriques de Cerbère, le rédacteur des articles (agent Hermès, 08/12/2026) : toutes facultatives,
    pour que les anciens articles restent valides. Le code de l'usine (usine/article_cerbere.py) vérifie le même format. */
 const cerbere = {
+  /* 1 à 3 mots-clés du titre mis en couleur sur l'image de partage ; sinon pris dans seo.mot_cle */
+  mots_couleur: z.array(z.string()).max(3).optional(),
   seo: z.object({titre: z.string().max(70), description: z.string().max(170), mot_cle: z.string(), variantes: z.array(z.string()).default([])}).optional(),
   avant: z.object({outil: z.string(), cout: z.string(), temps: z.string(), materiel: z.string().optional()}).optional(),
   depannage: z.array(z.object({probleme: z.string(), solution: z.string()})).optional(),

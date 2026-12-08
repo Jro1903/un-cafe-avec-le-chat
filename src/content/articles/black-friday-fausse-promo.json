@@ -5,6 +5,10 @@
   "date": "2026-11-24",
   "maj": "2026-12-08",
   "titre": "Avant le Black Friday : comparer deux offres et repérer une fausse promo",
+  "mots_couleur": [
+    "Black Friday",
+    "fausse promo"
+  ],
   "sous_titre": "La méthode en 3 temps, avec le prompt à copier",
   "minutes": 5,
   "niveau": 1,

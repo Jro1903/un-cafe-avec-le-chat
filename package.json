@@ -21,6 +21,8 @@
     "three": "^0.187.0"
   },
   "devDependencies": {
-    "@types/three": "^0.187.0"
+    "@resvg/resvg-js": "^2.6.2",
+    "@types/three": "^0.187.0",
+    "satori": "^0.64.3"
   }
 }
