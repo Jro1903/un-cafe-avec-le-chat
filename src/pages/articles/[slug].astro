@@ -20,14 +20,19 @@ const A = Astro.props.article.data;
 const S = SERIES[A.serie];
 /* le chat expert IA en sweat cC, une image par moment de l'article */
 const POSE = {intro: 'montre', a: 'craie', b: 'croise', conseil: 'conseil', fin: 'pouce'};
+const NIV = A.niveau ? NIVEAUX[A.niveau] : 'News';
 const sections: [string, string][] = [
   ['s-probleme', 'Le problème'],
+  ...(A.avant ? [['s-avant', 'Avant de commencer']] : []),
   ['s-methode', `La méthode en ${A.etapes.length} temps`],
   ...(A.prompt ? [['s-prompt', A.tests?.resultats.every(r => r.verdict !== 'ok') ? 'La consigne à copier' : 'Le prompt à copier']] : []),
   ...(A.depot ? [['s-depot', 'Le projet à installer']] : []),
   ...(A.outils ? [['s-outils', 'Gratuit ou payant ?']] : []),
   ...(A.tests ? [['s-tests', 'Testé pour toi']] : []),
-  ['s-conseil', 'Le conseil du jour']
+  ...(A.depannage?.length ? [['s-depannage', 'Si ça ne marche pas']] : []),
+  ['s-conseil', 'Le conseil du jour'],
+  ...(A.exercice ? [['s-exercice', 'À toi de jouer']] : []),
+  ...(A.faq?.length ? [['s-faq', 'Les questions qu’on me pose']] : [])
 ] as [string, string][];
 const titreDe = (id: string) => fr(sections.find(s => s[0] === id)![1]);
 const suivant = POSTS.find(p => p.id === A.suivant);
@@ -36,16 +41,25 @@ const promptAffiche = A.prompt ? promptHTML(A.prompt) : '';
 const motsLexique = motsDans([A.titre, A.sous_titre, A.chapo, A.probleme, ...A.etapes.map(e => e.titre + ' ' + e.texte), A.outils || '', ...A.conseil.texte].join(' '));
 const video = lienVideo(A.video.youtube), VideoTag = video ? 'a' : 'button';
 const motFin ='Tu as testé ? Raconte-moi au Comptoir Forum ce que ton IA a répondu.';
+/* données structurées pour Google et les moteurs IA (Cerbère fournit le contenu, le site écrit le code) */
+const URL_SITE = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
+const ld = [
+  {'@context': 'https://schema.org', '@type': 'HowTo', name: A.titre, description: A.seo?.description || A.chapo, inLanguage: 'fr', datePublished: A.date, url: URL_SITE,
+    step: A.etapes.map((e, i) => ({'@type': 'HowToStep', position: i + 1, name: e.titre, text: e.texte + (e.resultat ? ' ' + e.resultat : '')}))},
+  ...(A.faq?.length ? [{'@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: A.faq.map(f => ({'@type': 'Question', name: f.q, acceptedAnswer: {'@type': 'Answer', text: f.r}}))}] : [])
+];
+const ldTexte = JSON.stringify(ld).replaceAll('<', String.fromCharCode(92) + 'u003c');
 const dmTexte = A.mot_cle ? `Tu as commenté « ${A.mot_cle} » ? Bien joué. Voilà ton lien, comme promis.` : 'Voilà ton lien, comme promis.';
 ---
-<Base titre={`${fr(A.titre)} · Un café avec le chat`} description={A.chapo} courant="articles" evite="#texte">
+<Base titre={`${fr(A.seo?.titre || A.titre)} · Un café avec le chat`} description={A.seo?.description || A.chapo} courant="articles" evite="#texte">
+<script type="application/ld+json" slot="head" set:html={ldTexte}></script>
 <main id="contenu" data-id={A.id} data-serie={A.serie}>
 <section class="a-tete" aria-labelledby="titre">
   <div class="a-tete-in">
-    <p class="fil"><a href="/">Accueil</a> › <a href="/#articles">Articles</a> › {NIVEAUX[A.niveau]}</p>
+    <p class="fil"><a href="/">Accueil</a> › <a href="/#articles">Articles</a> › {NIV}</p>
     <div class="dm" role="note" hidden><img src={S.img} alt=""><p>{fr(dmTexte)}<small>@uncafeaveclechat · message privé</small></p><button type="button" aria-label="Fermer le message">×</button></div>
     <div class="a-infos">
-      <p class="a-meta"><span class="serie" data-s={A.serie}>{S.long}</span><span>{dateCourte(A.date)} {A.date.slice(0, 4)}</span><span>{A.minutes} min de lecture</span><span>{NIVEAUX[A.niveau]}</span><Fragment set:html={tasses(A.niveau)} /></p>
+      <p class="a-meta"><span class="serie" data-s={A.serie}>{S.long}</span><span>{dateCourte(A.date)} {A.date.slice(0, 4)}</span><span>{A.minutes} min de lecture</span><span>{NIV}</span>{A.niveau > 0 && <Fragment set:html={tasses(A.niveau)} />}</p>
       <h1 id="titre">{fr(A.titre)}</h1>
       <p class="a-sous">{fr(A.sous_titre)}</p>
     </div>
@@ -58,8 +72,10 @@ const dmTexte = A.mot_cle ? `Tu as commenté « ${A.mot_cle} » ? Bien joué. Vo
     <div><p class="chapo-a">{fr(A.chapo)}</p><ul class="resume">{A.resume.map(([k, v]) => <li><small>{fr(k)}</small>{fr(v)}</li>)}</ul></div>
 
     <section aria-labelledby="s-probleme"><h2 class="t" id="s-probleme">{titreDe('s-probleme')}</h2><div class="encadre"><p>{fr(A.probleme)}</p></div></section>
+    {A.avant && <section aria-labelledby="s-avant"><h2 class="t" id="s-avant">{titreDe('s-avant')}</h2>
+      <dl class="avant"><div><dt>L’outil</dt><dd>{fr(A.avant.outil)}</dd></div><div><dt>Ça coûte</dt><dd>{fr(A.avant.cout)}</dd></div><div><dt>Le temps</dt><dd>{fr(A.avant.temps)}</dd></div>{A.avant.materiel && <div><dt>Il te faut</dt><dd>{fr(A.avant.materiel)}</dd></div>}</dl></section>}
     <section aria-labelledby="s-methode"><h2 class="t" id="s-methode">{titreDe('s-methode')}</h2>
-      <ol class="etapes">{A.etapes.map(e => <li><div><h3>{fr(e.titre)}</h3><p>{fr(e.texte)}</p></div></li>)}</ol></section>
+      <ol class="etapes">{A.etapes.map(e => <li><div><h3>{fr(e.titre)}</h3><p>{fr(e.texte)}</p>{e.resultat && <p class="resultat"><b>Tu dois voir :</b> {fr(e.resultat)}</p>}</div></li>)}</ol></section>
     {A.prompt && <section aria-labelledby="s-prompt"><h2 class="t" id="s-prompt">{titreDe('s-prompt')}</h2>
       <div class="prompt"><div class="prompt-tete"><span>Remplace les passages entre crochets</span><button class="copier" type="button" id="copier">Copier le prompt</button></div><pre id="prompt-texte" set:html={promptAffiche}></pre></div>
       <div class="mot-chat"><img src={CHAT(POSE.a)} alt="" loading="lazy"><p>{fr('Copie, colle, remplis les crochets. Et si l’IA te répond « à vérifier », c’est bon signe : elle n’invente pas.')}</p></div></section>}
@@ -71,11 +87,17 @@ const dmTexte = A.mot_cle ? `Tu as commenté « ${A.mot_cle} » ? Bien joué. Vo
       <table class="tests"><tbody>{A.tests.resultats.map(r => <tr><td>{fr(r.outil)}</td><td><span class={`verdict v-${r.verdict}`}>{r.verdict === 'ok' ? 'Ça marche' : r.verdict === 'ko' ? 'Ça coince' : 'Pas encore testé'}</span><br>{fr(r.note)}</td></tr>)}</tbody></table>
       {A.tests.resultats.some(r => r.verdict === 'ok') && <div class="mot-chat"><img src={CHAT(POSE.b)} alt="" loading="lazy"><p>{fr('J’ai tout relu. Rien d’inventé, juré sur ma gamelle.')}</p></div>}</section>}
 
+    {A.depannage?.length && <section aria-labelledby="s-depannage"><h2 class="t" id="s-depannage">{titreDe('s-depannage')}</h2>
+      <ul class="depannage">{A.depannage.map(d => <li><b>{fr(d.probleme)}</b><p>{fr(d.solution)}</p></li>)}</ul></section>}
     <section aria-labelledby="s-conseil"><h2 class="t" id="s-conseil">{titreDe('s-conseil')}</h2>
       <div class="encadre encadre--conseil"><div><span class="surligne">{fr(A.conseil.titre)}</span>{A.conseil.texte.map(t => <p>{fr(t)}</p>)}<p><em>{fr(A.conseil.chat)}</em></p>
         <p class="source">Source : {A.conseil.source.url ? <a href={A.conseil.source.url} target="_blank" rel="noopener noreferrer nofollow">{A.conseil.source.nom} <span aria-hidden="true">↗</span></a> : A.conseil.source.nom}</p></div><img src={CHAT(POSE.conseil)} alt="" loading="lazy"></div></section>
 
-    <div class="phrase"><small>En une phrase</small><p>{fr(A.phrase)}</p></div>
+    {A.exercice && <section aria-labelledby="s-exercice"><h2 class="t" id="s-exercice">{titreDe('s-exercice')}</h2><div class="encadre encadre--jeu"><p>{fr(A.exercice)}</p></div></section>}
+    {A.faq?.length && <section aria-labelledby="s-faq"><h2 class="t" id="s-faq">{titreDe('s-faq')}</h2>
+      <div class="faq">{A.faq.map(f => <details><summary>{fr(f.q)}</summary><p>{fr(f.r)}</p></details>)}</div></section>}
+    <div class="phrase"><small>En une phrase</small><p>{fr(A.phrase)}</p>{A.a_retenir?.length && <ul class="retenir">{A.a_retenir.map(t => <li>{fr(t)}</li>)}</ul>}</div>
+    {A.sources?.length && <p class="sources-a"><b>Sources :</b> {A.sources.map((s, i) => <>{i > 0 && ' · '}{s.url ? <a href={s.url} target="_blank" rel="noopener noreferrer nofollow">{s.nom}</a> : s.nom}</>)}</p>}
     <nav class="mots-lexique" aria-labelledby="t-lexique"><h2 id="t-lexique">{motsLexique.length ? 'Les mots de l’article, sans jargon' : 'Un mot t’échappe ?'}</h2>
       {motsLexique.length > 0 && <ul>{motsLexique.map(m => <li><a href={`/lexique/#${m.slug}`}>{m.mot}</a></li>)}</ul>}
       <p class="liens-lex"><a href="/lexique/">Tout le lexique de l’IA <span aria-hidden="true">›</span></a>{A.prompt && <a href="/prompts/">Tous les prompts testés <span aria-hidden="true">›</span></a>}</p></nav>

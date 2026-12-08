@@ -28,12 +28,26 @@ const commun = {
   suivant: z.number().int().optional()
 };
 
+/* Les rubriques de Cerbère, le rédacteur des articles (agent Hermès, 08/12/2026) : toutes facultatives,
+   pour que les anciens articles restent valides. Le code de l'usine (usine/article_cerbere.py) vérifie le même format. */
+const cerbere = {
+  seo: z.object({titre: z.string().max(70), description: z.string().max(170), mot_cle: z.string(), variantes: z.array(z.string()).default([])}).optional(),
+  avant: z.object({outil: z.string(), cout: z.string(), temps: z.string(), materiel: z.string().optional()}).optional(),
+  depannage: z.array(z.object({probleme: z.string(), solution: z.string()})).optional(),
+  exercice: z.string().optional(),
+  a_retenir: z.array(z.string()).optional(),
+  faq: z.array(z.object({q: z.string(), r: z.string()})).optional(),
+  sources: z.array(source).optional(),
+  ecrit_par: z.string().optional()
+};
+
 const ia = z.object({
   ...commun,
+  ...cerbere,
   serie: z.literal('ia'),
-  niveau: z.union([z.literal(1), z.literal(2), z.literal(3)]),
+  niveau: z.union([z.literal(0), z.literal(1), z.literal(2), z.literal(3)]), // 0 : une News
   probleme: z.string(),
-  etapes: z.array(z.object({titre: z.string(), texte: z.string()})).min(1),
+  etapes: z.array(z.object({titre: z.string(), texte: z.string(), resultat: z.string().optional()})).min(1),
   prompt: z.string().optional(),
   outils: z.string().optional(),
   depot: z.object({nom: z.string(), url: z.string().url(), licence: z.string(), verifie: z.string()}).optional(),

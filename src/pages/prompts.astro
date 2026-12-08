@@ -15,7 +15,7 @@ const articles = (await getCollection('articles'))
   .sort((a, b) => b.data.date.localeCompare(a.data.date));
 const fiches = articles.map(({data: A}) => {
   const ok = (A.tests?.resultats || []).filter(r => r.verdict === 'ok').map(r => nomOutil(r.outil));
-  return {A, ok, texte: [A.titre, A.sous_titre, A.chapo, A.prompt, NIVEAUX[A.niveau], ...ok].join(' ')};
+  return {A, ok, texte: [A.titre, A.sous_titre, A.chapo, A.prompt, A.niveau ? NIVEAUX[A.niveau] : 'News', ...ok].join(' ')};
 });
 const OUTILS = [...new Set(fiches.flatMap(f => f.ok))].sort();
 const LOUPE = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>';
@@ -51,7 +51,7 @@ const LOUPE = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="1
 
   <div class="p-prompts">
     {fiches.map(({A, ok, texte}) => <article class="carte-prompt" data-item data-niveau={String(A.niveau)} data-outils={ok.join('|')} data-texte={texte} aria-labelledby={`t-${A.slug}`}>
-      <p class="carte-meta"><span>{NIVEAUX[A.niveau]}</span><Fragment set:html={tasses(A.niveau)} /><span>{dateCourte(A.date)} {A.date.slice(0, 4)}</span>{ok.map(o => <span class="teste">✓ {o}</span>)}</p>
+      <p class="carte-meta"><span>{A.niveau ? NIVEAUX[A.niveau] : 'News'}</span>{A.niveau > 0 && <Fragment set:html={tasses(A.niveau)} />}<span>{dateCourte(A.date)} {A.date.slice(0, 4)}</span>{ok.map(o => <span class="teste">✓ {o}</span>)}</p>
       <h2 id={`t-${A.slug}`}><a href={`/articles/${A.slug}/`}>{fr(A.titre)}</a></h2>
       <div class="prompt"><div class="prompt-tete"><span>Remplace les passages entre crochets</span><button class="copier" type="button" data-copier={`p-${A.slug}`}>Copier le prompt</button></div><pre id={`p-${A.slug}`} set:html={promptHTML(A.prompt!)}></pre></div>
       <a class="lire" href={`/articles/${A.slug}/`}>Lire l’article et la méthode <span aria-hidden="true">›</span></a>
