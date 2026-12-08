@@ -9,7 +9,7 @@ export const GET: APIRoute = async ({site}) => {
   const articles = (await getCollection('articles')).filter(a => a.data.date <= JOUR);
   const pages: [string, string?][] = [
     ['/', JOUR], ['/prompts/'], ['/lexique/'],
-    ...articles.map(a => [`/articles/${a.data.slug}/`, a.data.date] as [string, string])
+    ...articles.map(a => [`/articles/${a.data.slug}/`, a.data.maj || a.data.date] as [string, string])
   ];
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">

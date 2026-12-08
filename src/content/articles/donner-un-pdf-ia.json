@@ -3,6 +3,7 @@
  "serie": "ia",
  "id": 28,
  "date": "2026-11-30",
+ "maj": "2026-12-08",
  "titre": "Bien donner un PDF à l'IA sans qu'elle invente la réponse",
  "sous_titre": "La méthode gratuite en un seul message pour ChatGPT, Gemini et Claude.",
  "minutes": 5,
@@ -183,5 +184,15 @@
     "note": ""
    }
   ]
+ },
+ "intertitres": {
+  "probleme": "Pourquoi l'IA invente sur un long PDF",
+  "avant": "Ce qu'il te faut pour donner un PDF à l'IA",
+  "methode": "Comment donner un PDF à l'IA en 4 étapes",
+  "prompt": "Le prompt pour analyser un PDF avec l'IA",
+  "tests": "Testé sur ChatGPT, Gemini et Claude",
+  "depannage": "Si l'IA ne cite pas les pages de ton PDF",
+  "conseil": "Les documents à ne jamais donner à une IA",
+  "faq": "Questions fréquentes sur l'IA et les PDF"
  }
 }

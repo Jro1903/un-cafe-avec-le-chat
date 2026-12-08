@@ -39,6 +39,14 @@ const cerbere = {
   faq: z.array(z.object({q: z.string(), r: z.string()})).optional(),
   sources: z.array(source).optional(),
   ecrit_par: z.string().optional(),
+  /* le jour où l'article a été retouché (date de mise à jour pour Google et les IA) */
+  maj: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional(),
+  /* les intertitres (H2) propres à l'article, écrits par Cerbère : ils disent le sujet à Google et aux IA.
+     Une rubrique sans intertitre garde son titre habituel (« Le problème »…). Le sommaire garde les titres courts. */
+  intertitres: z.object({
+    probleme: z.string(), avant: z.string(), methode: z.string(), prompt: z.string(), outils: z.string(),
+    tests: z.string(), depannage: z.string(), conseil: z.string(), exercice: z.string(), faq: z.string()
+  }).partial().optional(),
   /* le schéma « En un coup d'œil » en haut de l'article (Jairo, 08/12 : « beaucoup ne liront pas l'article complet ») :
      etapes = 2 à 5 cases reliées par des flèches ; avant_apres = avant, le geste, après */
   diagramme: z.object({

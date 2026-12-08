@@ -4,8 +4,8 @@ import '../styles/global.css';
 import FiltresCraie from '../components/FiltresCraie.astro';
 import Barre from '../components/Barre.astro';
 
-interface Props { titre: string; description: string; accueil?: boolean; courant?: string; evite?: string; type?: 'website' | 'article'; date?: string }
-const {titre, description, accueil = false, courant, evite = '#contenu', type = 'website', date} = Astro.props;
+interface Props { titre: string; description: string; accueil?: boolean; courant?: string; evite?: string; type?: 'website' | 'article'; date?: string; maj?: string }
+const {titre, description, accueil = false, courant, evite = '#contenu', type = 'website', date, maj} = Astro.props;
 /* L'adresse canonique apparaît dès que le domaine est renseigné dans astro.config.mjs (champ site). */
 const canon = Astro.site ? new URL(Astro.url.pathname, Astro.site) : null;
 /* l'image montrée quand on partage un lien (Facebook, LinkedIn, WhatsApp, X…), fabriquée par « Un café avec/site/og_partage.cjs » */
@@ -30,6 +30,8 @@ const image = Astro.site ? new URL('/images/partage.jpg', Astro.site).href : '/i
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Le chat en pâte à modeler, en sweat cC, une tasse de café à la main sur une terrasse parisienne">
   {date && <meta property="article:published_time" content={date}>}
+  {date && <meta property="article:modified_time" content={maj || date}>}
+  <link rel="alternate" type="text/plain" href="/llms.txt" title="Le site résumé pour les IA (llms.txt)">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#23292B">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">

@@ -3,6 +3,7 @@
   "id": 22,
   "serie": "ia",
   "date": "2026-11-24",
+  "maj": "2026-12-08",
   "titre": "Avant le Black Friday : comparer deux offres et repérer une fausse promo",
   "sous_titre": "La méthode en 3 temps, avec le prompt à copier",
   "minutes": 5,
@@ -77,5 +78,11 @@
     }
   },
   "phrase": "Décris ton besoin, laisse l’IA comparer en tableau, et vérifie toi-même le prix barré : c’est le prix le plus bas des 30 derniers jours, ou ce n’est pas une vraie promo.",
-  "suivant": 25
+  "suivant": 25,
+  "intertitres": {
+    "probleme": "Pourquoi un prix barré ne prouve pas une bonne affaire",
+    "methode": "Comparer deux offres avec l'IA en 3 étapes",
+    "prompt": "Le prompt pour repérer une fausse promo avec l'IA",
+    "tests": "Testé sur ChatGPT et Gemini"
+  }
 }
