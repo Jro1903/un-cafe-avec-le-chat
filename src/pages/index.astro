@@ -35,8 +35,8 @@ const videos = ordreArticles.slice(0, 7);
 const motsVideo = (p: Post) => estNews(p) ? 'NEWS IA' : p.niveau ? p.niveau + ' TASSE' + (p.niveau > 1 ? 'S' : '') : 'IA';
 /* Les boutons de niveau au-dessus des articles. */
 const FILTRES = [['tous', 'Tout'], ['1', 'Débutant · 1 tasse'], ['2', 'Avancé · 2 tasses'], ['3', 'Expert · 3 tasses'], ['news', 'News']];
-const S = SERIES[suggestion.s];
-const dos = () => `<p class="dos-sur">La suggestion du jour · ${dateCourte(suggestion.date)}${DEMO ? ' <span class="exemple" style="color:var(--craie-jaune)">démo</span>' : ''}</p>
+const S = suggestion ? SERIES[suggestion.s] : null;
+const dos = () => !suggestion ? '' : `<p class="dos-sur">La suggestion du jour · ${dateCourte(suggestion.date)}${DEMO ? ' <span class="exemple" style="color:var(--craie-jaune)">démo</span>' : ''}</p>
   <span class="serie" data-s="${suggestion.s}">${S.long}</span>
   <p class="dos-titre">${fr(suggestion.titre)}</p>
   <p class="dos-texte">${fr(motChat(suggestion))}</p>
@@ -71,6 +71,7 @@ const dos = () => `<p class="dos-sur">La suggestion du jour · ${dateCourte(sugg
             </div>
           </div>
           <div class="rebord">
+            <button class="laser-btn" id="laser-btn" type="button" aria-pressed="false" title="Jouer au laser avec le chat"><svg viewBox="0 0 64 20" aria-hidden="true"><rect x="2" y="5" width="48" height="10" rx="5" fill="#3a3f44"/><rect x="38" y="5" width="6" height="10" fill="#9aa3ab"/><circle cx="56" cy="10" r="4.5" fill="#ff2a2a"/></svg><span>Laser</span></button>
             <button class="croquette-btn" type="button" aria-label="Donner une croquette au chat"><img src="/images/objets/objet_croquette.webp" alt="" width="44" height="34"></button>
           </div>
         </div>
@@ -87,7 +88,7 @@ const dos = () => `<p class="dos-sur">La suggestion du jour · ${dateCourte(sugg
   <span class="baton" aria-hidden="true"></span>
 </section>
 
-<section class="suggestion" aria-label="La suggestion du jour"><div class="dos" set:html={dos()}></div></section>
+{suggestion && <section class="suggestion" aria-label="La suggestion du jour"><div class="dos" set:html={dos()}></div></section>}
 
 <section class="section articles" id="articles" aria-labelledby="t-articles">
   <div class="wrap">

@@ -1,6 +1,7 @@
 /* Le calendrier du site. calendrier.json est réécrit par Jro Productions à chaque publication et une fois par jour.
    Depuis le 03/12/2026, le café ne parle que d'IA : un sujet par jour en 1, 2 et 3 tasses, plus les News. */
 import calendrier from './calendrier.json';
+import fixe from './calendrier_fixe.json';
 export type Serie = 'ia';
 
 export interface Post {
@@ -32,8 +33,10 @@ export const NIVEAUX = {1: 'Débutant', 2: 'Avancé', 3: 'Expert'} as const;
 export const estNews = (p: Post) => p.type === 'News';
 export const etiquette = (p: Post) => (estNews(p) ? 'News' : p.niveau ? NIVEAUX[p.niveau] : 'IA');
 
-/* Par sécurité, seuls les posts IA sont gardés si le calendrier en contient d'autres. */
-export const POSTS = (calendrier.posts as Post[]).filter(p => p.s === 'ia');
+/* Le calendrier de Jro, plus les posts écrits à la main (calendrier_fixe.json) qu'il ne connaît pas.
+   Par sécurité, seuls les posts IA sont gardés si le calendrier en contient d'autres. */
+const deJro = calendrier.posts as Post[];
+export const POSTS = [...deJro, ...(fixe.posts as Post[]).filter(f => !deJro.some(p => p.id === f.id))].filter(p => p.s === 'ia');
 export const MAJ: string = calendrier.maj;
 
 export const lienPost = (p: Post) => (p.slug ? `/articles/${p.slug}/` : null);

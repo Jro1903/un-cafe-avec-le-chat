@@ -20,7 +20,7 @@ const V = '/images/';
 /* Le chat expert IA en sweat cC : toutes les images partagent le même cadrage (préparées par « Un café avec/site/chat_ia_site.cjs »).
    w = largeur relative, x = décalage, au besoin. */
 const POSES = Object.fromEntries(['repos','yeux','joie','surprise','clin','taquin','reflexion','somnolence','vexe','amour','caresse',
-  'croquette','montre','tasse','ventre','griffe','boude','esquive','craie','dort'].map(n => [n, {f:n}]));
+  'croquette','montre','tasse','ventre','griffe','boude','esquive','craie','dort','tape_d','tape_g','pousse','aguets'].map(n => [n, {f:n}]));
 const src = f => V + 'chat_ia/' + f + '.webp';
 Object.values(POSES).forEach(p => { const i = new Image(); i.src = src(p.f); });
 const img = $('#chat-img'), zone = $('#chat-zone'), bulleTxt = $('.bulle-texte'), chatBtn = $('#chat');
@@ -79,6 +79,7 @@ let etat = 'calme', caresse = 0, dernierX = null, dernierY = null, ventreT = nul
 const dormir = () => etat === 'calme' && pose === 'dort';
 function versCalme(texte){ etat = 'calme'; caresse = 0; setPose(base === 'dort' ? 'repos' : base, {force:true}); if (texte) say(texte); }
 function caresser(n){
+  if (etat === 'laser') return;
   if (etat === 'boude'){ esquiver(); return; }
   if (etat === 'ventre'){ coupDeGriffe(); return; }
   if (dormir()){ base = 'repos'; setPose('surprise', {force:true}); say('Hein ? Je ne dormais pas. Je reposais mes moustaches.'); return; }
@@ -123,6 +124,75 @@ function croquette(e){
   } else fin();
 }
 $$('.croquette-btn').forEach(b => b.addEventListener('click', croquette));
+
+/* ---------- Le jeu du laser : un point rouge que le chat essaie d'attraper ----------
+   La souris (ou le doigt, ou les flèches du clavier) promène le point. Le chat le guette, tend la patte du bon côté,
+   et griffe quand le point reste sur lui. Rien n'est gardé ni envoyé. */
+const laserBtn = $('#laser-btn'), point = document.createElement('div');
+point.className = 'laser-point'; point.setAttribute('aria-hidden', 'true'); document.body.appendChild(point);
+let laser = false, lx = 0, ly = 0, lBouge = 0, lSur = 0, lPrises = 0, lFrame = 0, lT = 0, lPause = 0, lPoseT = 0, lImmobileDit = false, lPresqueDit = false;
+const PRISES = ['Attrapé ! … Ah non. Il est revenu.', 'Je l’ai eu ! Enfin, je l’ai touché. Ça compte.', 'Encore ! Il est rapide, ce petit.', 'Ha ! Personne n’échappe au chat expert IA.', 'Il triche. Les points rouges trichent tous.'];
+const hasard = l => l[Math.floor(Math.random() * l.length)];
+function placePoint(x, y){
+  lx = Math.max(6, Math.min(innerWidth - 6, x)); ly = Math.max(6, Math.min(innerHeight - 6, y));
+  lBouge = performance.now(); lImmobileDit = false; point.style.transform = `translate(${lx}px, ${ly}px)`;
+}
+function laserOn(){
+  if (etat === 'boude'){ esquiver(); say('Je boude. Même un laser ne me fera pas changer d’avis. Enfin… une croquette, peut-être.'); return; }
+  if (etat !== 'calme') return;
+  laser = true; etat = 'laser'; lPrises = 0; lSur = 0; lPause = 0; lPresqueDit = false;
+  document.documentElement.classList.add('laser-on'); laserBtn.setAttribute('aria-pressed', 'true');
+  const r = chatBtn.getBoundingClientRect(); placePoint(r.left - Math.min(160, r.width), r.top + r.height * .45);
+  setPose('aguets', {force:true});
+  say(matchMedia('(pointer: coarse)').matches ? 'Un point rouge ?! Glisse ton doigt, je ne le lâche pas des yeux. (Retouche le laser pour arrêter.)' : 'Un point rouge ? Pff. Ça ne m’intéresse pas. Du tout. … Bouge-le, pour voir.');
+  cancelAnimationFrame(lFrame); lFrame = requestAnimationFrame(boucleLaser);
+}
+function laserOff(texte){
+  if (!laser) return;
+  laser = false; cancelAnimationFrame(lFrame);
+  document.documentElement.classList.remove('laser-on'); laserBtn.setAttribute('aria-pressed', 'false'); zone.style.removeProperty('--penche');
+  const s = lPrises > 1 ? 's' : '';
+  versCalme(texte || (lPrises ? `${lPrises} point${s} rouge${s} attrapé${s}. Je suis épuisé. Mais fier.` : 'Tu ranges déjà le laser ? Je ne voulais pas jouer, de toute façon.'));
+}
+function poseLaser(nom, now){ if (pose !== nom && now > lPoseT){ setPose(nom, {force:true}); lPoseT = now + 260; } }
+function boucleLaser(t){
+  lFrame = requestAnimationFrame(boucleLaser);
+  if (t - lT < 90) return; const dt = Math.min(200, t - lT); lT = t;
+  const r = chatBtn.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height * .55;
+  const dx = lx - cx, dy = ly - cy, d = Math.hypot(dx, dy), R = r.width * .5;
+  zone.style.setProperty('--penche', Math.max(-1, Math.min(1, dx / (R * 5))).toFixed(2));
+  if (t < lPause) return;
+  if (d < R * .8){
+    lSur += dt;
+    if (lSur > 380){
+      lSur = 0; lPrises++; lPause = t + 1200; setPose('griffe', {force:true}); say(hasard(PRISES)); dust(lx, ly, 14);
+      if (!RM) gsap.fromTo('#chat-cadre', {y:0}, {y:-22, duration:.14, yoyo:true, repeat:1, ease:'power2.out'});
+    } else poseLaser(dx > 0 ? 'tape_d' : 'tape_g', t);
+    return;
+  }
+  lSur = 0;
+  if (d < R * 2.4){
+    poseLaser(dy > R * .5 ? 'pousse' : dx > 0 ? 'tape_d' : 'tape_g', t);
+    if (!lPresqueDit){ lPresqueDit = true; say('Je l’ai presque… Ne bouge plus. Surtout, ne bouge plus.'); }
+    return;
+  }
+  if (t - lBouge > 3500){
+    poseLaser('taquin', t);
+    if (!lImmobileDit){ lImmobileDit = true; say('Il ne bouge plus. C’est un piège, je le sais. Je ne tomberai pas dedans.'); }
+  } else poseLaser(t - lBouge > 1200 ? 'surprise' : 'aguets', t);
+}
+laserBtn.addEventListener('click', () => (laser ? laserOff() : laserOn()));
+addEventListener('pointermove', e => { if (laser && (e.pointerType !== 'touch' || e.buttons)) placePoint(e.clientX, e.clientY); }, {passive:true});
+addEventListener('pointerdown', e => { if (laser && !e.target.closest?.('#laser-btn')) placePoint(e.clientX, e.clientY); }, {passive:true});
+/* pendant le jeu, l'ardoise est un terrain de jeu : toucher un plat ne quitte pas la page */
+document.addEventListener('click', e => { if (laser && e.target.closest?.('#accueil') && !e.target.closest('#laser-btn')){ e.preventDefault(); e.stopPropagation(); } }, true);
+addEventListener('keydown', e => {
+  if (!laser) return;
+  if (e.key === 'Escape'){ laserOff(); laserBtn.focus(); return; }
+  const pas = e.shiftKey ? 60 : 24, D = {ArrowLeft:[-pas, 0], ArrowRight:[pas, 0], ArrowUp:[0, -pas], ArrowDown:[0, pas]}[e.key];
+  if (D){ e.preventDefault(); placePoint(lx + D[0], ly + D[1]); }
+});
+new IntersectionObserver(([e]) => { if (!e.isIntersecting) laserOff('Tu t’en vas ? Je garde un œil sur le point rouge. Au cas où.'); }, {threshold:.15}).observe($('#accueil'));
 chatBtn.addEventListener('click', () => caresser(260));
 chatBtn.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' '){ /* le clic suit */ } });
 chatBtn.addEventListener('pointermove', e => {

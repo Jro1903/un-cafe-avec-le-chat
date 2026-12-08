@@ -1,0 +1,16 @@
+{
+  "note": "Posts écrits à la main, hors de Jro (Jro réécrit calendrier.json, jamais ce fichier). Un post de Jro qui a le même id remplace celui-ci.",
+  "posts": [
+    {
+      "id": 22,
+      "s": "ia",
+      "date": "2026-11-24",
+      "titre": "Avant le Black Friday : comparer deux offres et repérer une fausse promo",
+      "mot": "PROMO",
+      "niveau": 1,
+      "type": "Tuto",
+      "min": 5,
+      "slug": "black-friday-fausse-promo"
+    }
+  ]
+}
