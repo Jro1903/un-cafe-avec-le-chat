@@ -16,24 +16,20 @@ const MOBILE = matchMedia('(max-width: 767px)');
 const dust = (x, y, n) => window.__dust && window.__dust.emit(x, y, n);
 const V = '/images/';
 
-/* ---------- Les poses du chat (une image entière par expression) ---------- */
-/* Les poses « cadre » partagent le cadrage du chaton d'origine. Les autres ont leur propre cadrage : w = largeur relative, x = décalage. */
-const POSES = {
-  repos:{f:'site_01_repos'}, yeux:{f:'site_02_yeux_fermes'}, joie:{f:'site_03_joie'}, surprise:{f:'site_04_surprise'},
-  clin:{f:'site_05_clin'}, taquin:{f:'site_06_taquin'}, reflexion:{f:'site_07_reflexion'}, somnolence:{f:'site_08_somnolence'},
-  vexe:{f:'site_09_vexe'}, amour:{f:'site_10_amour'}, caresse:{f:'site_11_caresse'}, croquette:{f:'site_16_croquette'},
-  montre:{f:'site_18_montre'}, tasse:{f:'site_20_tasse_matin'},
-  ventre:{f:'site_12_ventre', w:1.15, x:0}, griffe:{f:'site_13_griffe', w:1.15, x:0}, boude:{f:'site_14_boude', w:.68, x:0},
-  esquive:{f:'site_15_esquive', w:1.28, x:0}, craie:{f:'site_17_craie', w:.82, x:0}, dort:{f:'site_19_dort_boule', w:.86, x:0}
-};
-Object.values(POSES).forEach(p => { const i = new Image(); i.src = V + 'chat/' + p.f + '.webp'; });
+/* ---------- Les expressions du chat (une image entière par expression) ---------- */
+/* Le chat expert IA en sweat cC : toutes les images partagent le même cadrage (préparées par « Un café avec/site/chat_ia_site.cjs »).
+   w = largeur relative, x = décalage, au besoin. */
+const POSES = Object.fromEntries(['repos','yeux','joie','surprise','clin','taquin','reflexion','somnolence','vexe','amour','caresse',
+  'croquette','montre','tasse','ventre','griffe','boude','esquive','craie','dort'].map(n => [n, {f:n}]));
+const src = f => V + 'chat_ia/' + f + '.webp';
+Object.values(POSES).forEach(p => { const i = new Image(); i.src = src(p.f); });
 const img = $('#chat-img'), zone = $('#chat-zone'), bulleTxt = $('.bulle-texte'), chatBtn = $('#chat');
 let pose = 'repos', base = 'repos', lockUntil = 0, pendT = null;
 function setPose(nom, {force = false, miroir = false} = {}){
   const now = performance.now(); clearTimeout(pendT);
   if (!force && now < lockUntil){ pendT = setTimeout(() => setPose(nom, {miroir}), lockUntil - now + 10); return; }
   const p = POSES[nom]; if (!p) return;
-  pose = nom; img.src = V + 'chat/' + p.f + '.webp';
+  pose = nom; img.src = src(p.f);
   img.style.width = ((p.w || 1) * 100) + '%';
   img.style.marginLeft = ((p.x || 0) * 100) + '%';
   img.classList.toggle('miroir', miroir);
@@ -44,12 +40,13 @@ function say(t){
   bulleTxt.textContent = t;
   if (G && !RM) gsap.fromTo('.bulle', {scale:.9, rotate:-2}, {scale:1, rotate:0, duration:.45, ease:'back.out(3)'});
 }
-const YEUX = ['repos','reflexion','surprise','montre','tasse','joie','taquin'];
+/* le clignement remplace toute l'image : seulement sur les expressions qui ont le même corps que « yeux » (le repos) */
+const YEUX = ['repos','surprise','joie','taquin'];
 (function cligne(){
   setTimeout(() => {
     if (YEUX.includes(pose) && performance.now() > lockUntil && !document.hidden && etat === 'calme'){
-      const garde = pose; img.src = V + 'chat/site_02_yeux_fermes.webp';
-      setTimeout(() => { if (pose === garde) img.src = V + 'chat/' + POSES[garde].f + '.webp'; }, 140);
+      const garde = pose; img.src = src('yeux');
+      setTimeout(() => { if (pose === garde) img.src = src(POSES[garde].f); }, 140);
     }
     cligne();
   }, 2600 + Math.random() * 3400);
@@ -162,34 +159,21 @@ $$('.plat').forEach(a => {
   });
 });
 
-/* ---------- Articles : recherche et filtres sur les contenus ---------- */
-const FACETTES = {
-  immo:[{cle:'ville', nom:'Ville'}, {cle:'profil', nom:'Pour qui', plus:true}],
-  ia:[{cle:'niveau', nom:'Niveau', lib:n => n + (n > 1 ? ' tasses' : ' tasse')}, {cle:'type', nom:'Type', plus:true}],
-  histoire:[{cle:'themes', nom:'Thème'}, {cle:'annee', nom:'Année', plus:true}]
-};
-const filtre = {serie:'toutes', q:'', f:{}};
+/* ---------- Articles : recherche et filtre par niveau (1, 2, 3 tasses, News) ---------- */
+const filtre = {niveau:'tous', q:''};
 const grille = $('#grille-art');
 const CARTES = new Map($$('.art', grille).map(el => [+el.dataset.id, el]));
 const ordreArticles = [...CARTES.keys()].map(id => POSTS.find(p => p.id === id)).filter(Boolean);
 const norm = s => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
-function valeurs(cle){ const s = new Set(); POSTS.filter(p => p.s === filtre.serie).forEach(p => [].concat(p[cle] ?? []).forEach(v => s.add(v))); return [...s].sort((a, b) => typeof a === 'number' ? a - b : String(a).localeCompare(String(b), 'fr')); }
-function rendFacettes(){
-  const zoneF = $('#facettes');
-  if (filtre.serie === 'toutes'){ zoneF.innerHTML = ''; return; }
-  const ligne = F => { const vals = valeurs(F.cle); if (!vals.length) return '';
-    return `<div class="facette"><span class="facette-nom">${F.nom}</span><div class="chips chips--petites" role="group" aria-label="${F.nom}">${vals.map(v => `<button class="chip" type="button" data-cle="${F.cle}" data-val="${v}" aria-pressed="${filtre.f[F.cle] == v}">${F.lib ? F.lib(v) : v}</button>`).join('')}</div></div>`; };
-  const fs = FACETTES[filtre.serie];
-  const plus = fs.filter(F => F.plus).map(ligne).join('');
-  zoneF.innerHTML = fs.filter(F => !F.plus).map(ligne).join('') + (plus ? `<details class="plus-filtres"${fs.some(F => F.plus && filtre.f[F.cle] !== undefined) ? ' open' : ''}><summary>Plus de filtres</summary>${plus}</details>` : '');
-}
+const NOM_FILTRE = {1:'Débutant · 1 tasse', 2:'Avancé · 2 tasses', 3:'Expert · 3 tasses', news:'News'};
 function correspond(p){
-  if (filtre.serie !== 'toutes' && p.s !== filtre.serie) return false;
-  for (const [k, v] of Object.entries(filtre.f)) if (![].concat(p[k] ?? []).some(x => x == v)) return false;
-  if (filtre.q){ const h = norm([p.titre, p.mot, p.ville, p.profil, p.type, p.annee, SERIES[p.s].nom, ...(p.themes || [])].join(' ')); return norm(filtre.q).split(/\s+/).every(m => h.includes(m)); }
+  const news = p.type === 'News';
+  if (filtre.niveau === 'news' && !news) return false;
+  if (!['tous', 'news'].includes(filtre.niveau) && (news || String(p.niveau) !== filtre.niveau)) return false;
+  if (filtre.q){ const h = norm([p.titre, p.mot, p.type, NOM_FILTRE[p.niveau] || '', SERIES[p.s].long].join(' ')); return norm(filtre.q).split(/\s+/).every(m => h.includes(m)); }
   return true;
 }
-const PHRASES_VIDE = ['Rien sur la carte avec ça. Essaie une ville, un outil ou une année.', 'Même en cherchant sous le comptoir, je ne trouve rien.'];
+const PHRASES_VIDE = ['Rien sur la carte avec ça. Essaie un autre outil ou un autre niveau.', 'Même en cherchant sous le comptoir, je ne trouve rien.'];
 /* Pagination : 8 articles par page sur grand écran (4 × 2), 4 ailleurs (2 × 2). Flèches, clavier et glissé du doigt. */
 let page = 0;
 const parPage = () => innerWidth >= 1024 ? 8 : 4;
@@ -203,9 +187,9 @@ function rendArticles(anime, sens = 0){
   const vide = $('.aucun', grille); if (vide) grille.removeChild(vide);
   CARTES.forEach(el => { el.hidden = true; });
   liste.forEach(p => { const el = CARTES.get(p.id); el.hidden = false; grille.appendChild(el); });
-  if (!liste.length) grille.insertAdjacentHTML('beforeend', `<p class="aucun"><img src="${V}chat/site_07_reflexion.webp" alt="">${fr(PHRASES_VIDE[Math.floor(Math.random() * 2)])}</p>`);
-  const n = tout.length, actifs = Object.keys(filtre.f).length + (filtre.q ? 1 : 0);
-  $('#compte').innerHTML = fr(`${n} article${n > 1 ? 's' : ''}${filtre.serie !== 'toutes' ? ' · ' + SERIES[filtre.serie].long : ''}`) + (actifs ? ' · <button type="button" id="raz">tout effacer</button>' : '');
+  if (!liste.length) grille.insertAdjacentHTML('beforeend', `<p class="aucun"><img src="${src('reflexion')}" alt="">${fr(PHRASES_VIDE[Math.floor(Math.random() * 2)])}</p>`);
+  const n = tout.length, actifs = (filtre.niveau !== 'tous' ? 1 : 0) + (filtre.q ? 1 : 0);
+  $('#compte').innerHTML = fr(`${n} article${n > 1 ? 's' : ''}${filtre.niveau !== 'tous' ? ' · ' + NOM_FILTRE[filtre.niveau] : ''}`) + (actifs ? ' · <button type="button" id="raz">tout effacer</button>' : '');
   if (anime && G && !RM) gsap.fromTo($$('.art:not([hidden])', grille), {x:sens * 40, opacity:0}, {x:0, opacity:1, duration:.4, stagger:.04, ease:'power2.out', clearProps:'transform'});
 }
 function tourne(d){
@@ -224,11 +208,10 @@ $('#grille-art').addEventListener('pointerup', e => {
 });
 let colonnes = parPage(); addEventListener('resize', () => { if (parPage() !== colonnes){ colonnes = parPage(); page = 0; rendArticles(false); } });
 document.addEventListener('click', e => {
-  const s = e.target.closest('[data-serie]');
-  if (s){ filtre.serie = s.dataset.serie; filtre.f = {}; $$('[data-serie]').forEach(b => b.setAttribute('aria-pressed', String(b === s))); rendFacettes(); rendArticles(true); return; }
-  const c = e.target.closest('[data-cle]');
-  if (c){ const k = c.dataset.cle, v = c.dataset.val; if (filtre.f[k] == v) delete filtre.f[k]; else filtre.f[k] = v; rendFacettes(); rendArticles(true); return; }
-  if (e.target.id === 'raz'){ filtre.f = {}; filtre.q = ''; $('#q').value = ''; rendFacettes(); rendArticles(true); }
+  const presse = v => $$('[data-niveau]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.niveau === v)));
+  const s = e.target.closest('[data-niveau]');
+  if (s){ filtre.niveau = s.dataset.niveau; presse(filtre.niveau); rendArticles(true); return; }
+  if (e.target.id === 'raz'){ filtre.niveau = 'tous'; filtre.q = ''; $('#q').value = ''; presse('tous'); rendArticles(true); }
 });
 let qT; $('#q').addEventListener('input', e => { clearTimeout(qT); qT = setTimeout(() => { filtre.q = e.target.value.trim(); page = 0; rendArticles(false); }, 160); });
 rendArticles(false);

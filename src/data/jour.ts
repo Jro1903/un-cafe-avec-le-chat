@@ -2,7 +2,7 @@
 import {POSTS} from './calendrier';
 
 /* Le jour de référence est fixé au moment de la construction du site (reconstruit chaque jour).
-   Avant le lancement du 23/11, on fait comme si on était le 27/11, le jour de l'épisode de Lyon. */
+   JOUR_DEMO permet de forcer un autre jour (avant le lancement du 23/11, la démo prenait le 27/11). *
 /* La date du jour à Paris (la construction tourne en UTC chez Cloudflare). */
 const aujourdhui = new Intl.DateTimeFormat('en-CA', {timeZone: 'Europe/Paris'}).format(new Date());
 export const JOUR = process.env.JOUR_DEMO || (aujourdhui < '2026-11-23' ? '2026-11-27' : aujourdhui);

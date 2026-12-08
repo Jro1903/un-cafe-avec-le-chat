@@ -1,6 +1,7 @@
-/* Le calendrier du site. calendrier.json est réécrit par Jro Productions à chaque publication et une fois par jour. */
+/* Le calendrier du site. calendrier.json est réécrit par Jro Productions à chaque publication et une fois par jour.
+   Depuis le 03/12/2026, le café ne parle que d'IA : un sujet par jour en 1, 2 et 3 tasses, plus les News. */
 import calendrier from './calendrier.json';
-export type Serie = 'immo' | 'ia' | 'histoire';
+export type Serie = 'ia';
 
 export interface Post {
   id: number;
@@ -10,22 +11,24 @@ export interface Post {
   mot: string;
   min: number;
   slug?: string; // présent quand l'article est rédigé
-  ville?: string;
-  profil?: string;
-  budget?: number;
   niveau?: 1 | 2 | 3;
   type?: 'Tuto' | 'News';
-  annee?: number;
-  themes?: string[];
 }
 
+/* Le chat expert IA : sweat noir cC, tête unique (images dans /images/chat_ia/). */
+export const CHAT = (nom: string) => `/images/chat_ia/${nom}.webp`;
+
 export const SERIES: Record<Serie, {nom: string; long: string; img: string; bg: string}> = {
-  immo: {nom: 'Immo', long: 'Les pépites immo', img: '/images/perso/chat_immo.webp', bg: 'linear-gradient(150deg,#3576d6,#163e7d)'},
-  ia: {nom: 'IA', long: 'Le chat expert IA', img: '/images/perso/chat_ia.webp', bg: 'linear-gradient(150deg,#2f7560,#12302A)'},
-  histoire: {nom: 'Histoire', long: 'Les infos d’il y a cent ans', img: '/images/perso/chat_histoire.webp', bg: 'linear-gradient(150deg,#c0462f,#6B4226)'}
+  ia: {nom: 'IA', long: 'Le chat expert IA', img: CHAT('repos'), bg: 'linear-gradient(150deg,#2f7560,#12302A)'}
 };
 
-export const POSTS = calendrier.posts as Post[];
+/* Le niveau dit en clair : 1 tasse débutant, 2 tasses avancé, 3 tasses expert. */
+export const NIVEAUX = {1: 'Débutant', 2: 'Avancé', 3: 'Expert'} as const;
+export const estNews = (p: Post) => p.type === 'News';
+export const etiquette = (p: Post) => (estNews(p) ? 'News' : p.niveau ? NIVEAUX[p.niveau] : 'IA');
+
+/* Par sécurité, seuls les posts IA sont gardés si le calendrier en contient d'autres. */
+export const POSTS = (calendrier.posts as Post[]).filter(p => p.s === 'ia');
 export const MAJ: string = calendrier.maj;
 
 export const lienPost = (p: Post) => (p.slug ? `/articles/${p.slug}/` : null);

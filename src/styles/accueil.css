@@ -60,14 +60,14 @@
 .dos-texte{font-weight:700;font-size:1.05rem;color:rgba(244,241,232,.88);max-width:46ch}
 .dos-actions{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:6px}
 /* Le chat, sa table et sa bulle */
-.chat-zone{position:absolute;right:0;bottom:-6px;width:clamp(200px,23vw,330px);z-index:3;transition:right .5s cubic-bezier(.3,1.4,.5,1),left .5s}
+.chat-zone{position:absolute;right:0;bottom:-6px;width:clamp(150px,17vw,240px);z-index:3;transition:right .5s cubic-bezier(.3,1.4,.5,1),left .5s}
 @media (min-width:768px){
-  .chat-zone.gauche{right:-4%;bottom:auto;top:-16%;width:clamp(150px,16vw,240px)}
+  .chat-zone.gauche{right:-4%;bottom:auto;top:-16%;width:clamp(110px,12vw,175px)}
   .gauche .bulle{right:92%;bottom:30%}
 }
 .chat{position:relative;display:block;width:100%;padding:0;border:0;background:none;cursor:grab;touch-action:none;-webkit-tap-highlight-color:transparent}
 .chat:focus-visible{outline:3px dashed var(--craie-orange);outline-offset:4px;border-radius:40%}
-.chat-cadre{position:relative;display:block;aspect-ratio:var(--ar,.9415);transform-origin:50% 100%}
+.chat-cadre{position:relative;display:block;aspect-ratio:var(--ar,.6787);transform-origin:50% 100%}
 .chat-img{position:absolute;left:50%;bottom:0;width:100%;height:auto;transform:translateX(-50%);filter:drop-shadow(0 18px 16px rgba(0,0,0,.5));pointer-events:none;user-select:none;-webkit-user-drag:none}
 .chat-img.miroir{transform:translateX(-50%) scaleX(-1)}
 .bulle{position:absolute;bottom:92%;right:14%;width:min(280px,64vw);background:var(--creme-clair);color:var(--encre);border-radius:20px 20px 6px 20px;padding:12px 16px;box-shadow:0 16px 32px -14px rgba(0,0,0,.6);transform-origin:85% 100%;z-index:4;pointer-events:none}
@@ -96,17 +96,8 @@
 .chips::-webkit-scrollbar{display:none}
 .chip{display:inline-flex;align-items:center;gap:8px;flex:none;padding:7px 15px;border-radius:999px;border:1.5px solid rgba(42,26,18,.22);background:var(--creme-clair);font-weight:800;font-size:.92rem;cursor:pointer;transition:border-color .2s,background .2s,color .2s}
 .chip:hover{border-color:var(--encre)}
-.chip img{width:30px;height:30px;margin:-4px 0 -4px -8px;border-radius:50%;object-fit:cover;object-position:50% 10%;background:var(--c,var(--orange-chat))}
-.chip[data-s="immo"]{--c:var(--immo)}.chip[data-s="ia"]{--c:var(--ia)}.chip[data-s="histoire"]{--c:var(--histoire)}
+.chip[data-s="ia"]{--c:var(--ia)}
 .chip[aria-pressed="true"]{background:var(--encre);color:var(--creme-clair);border-color:var(--encre)}
-.chips--petites .chip{font-size:.85rem;padding:5px 12px;font-weight:700}
-.facette{display:flex;align-items:center;gap:10px;margin:2px 0 6px}
-.facette-nom{flex:none;font-weight:800;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--texte-doux)}
-.plus-filtres{margin:0 0 8px}
-.plus-filtres summary{cursor:pointer;font-weight:800;color:var(--orange-fonce);list-style:none;display:inline-flex;gap:6px;padding:4px 0}
-.plus-filtres summary::-webkit-details-marker{display:none}
-.plus-filtres summary::after{content:"+";font-size:1.1rem;line-height:1}
-.plus-filtres[open] summary::after{content:"−"}
 .compte{font-weight:700;color:#5a4232;margin:8px 0 18px;font-size:.92rem}
 .compte button{border:0;background:none;padding:0;font-weight:800;color:var(--orange-fonce);text-decoration:underline;cursor:pointer}
 .barre-art{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:8px 0 18px}
@@ -185,7 +176,7 @@
 .comptoir{background:var(--vert-table);color:var(--creme-clair)}
 .comptoir .chapo{color:#dfe8e2}
 .comptoir-tete{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:end}
-.comptoir-chat{width:clamp(170px,22vw,280px);margin-bottom:-6px}
+.comptoir-chat{width:clamp(120px,14vw,190px);margin-bottom:-6px}
 .zinc{height:16px;margin:0 -8px 28px;border-radius:10px;background:linear-gradient(#f1ede6,#a6abae 55%,#6c7275);box-shadow:0 6px 0 var(--laiton),0 14px 20px -8px rgba(0,0,0,.5)}
 .tables{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px}
 .table-carte{background:var(--creme-clair);color:var(--encre);border-radius:18px;overflow:hidden;box-shadow:0 22px 40px -26px rgba(0,0,0,.7);display:flex;flex-direction:column}
@@ -211,7 +202,7 @@
 .fid-texte{font-weight:800;margin:0 0 12px}
 .fid-actions{display:flex;gap:12px;flex-wrap:wrap}
 .news{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:16px;align-items:end}
-.news img{width:150px}
+.news img{width:120px}
 .form label{display:block;font-weight:800;margin:12px 0 6px}
 .form input{width:100%;font:inherit;font-size:1rem;padding:13px 14px;border-radius:12px;border:2px solid rgba(42,26,18,.3);background:#fff;color:var(--encre)}
 .form input:focus{border-color:var(--orange-chat);outline:none;box-shadow:0 0 0 4px rgba(242,140,40,.3)}
@@ -232,7 +223,7 @@
   .plat{gap:8px;padding:6px 2px}
   .plat-prix{font-size:.78rem}
   .plat-coche{left:auto;right:-4px}
-  .chat-zone{right:-4px;bottom:-188px;width:150px}
+  .chat-zone{right:-4px;bottom:-188px;width:110px}
   .chat-zone.gauche{left:-4px}
   .bulle{right:calc(100% - 10px);bottom:22%;width:calc(100vw - 32px - 146px);max-width:250px;border-radius:18px 18px 6px 18px}
   .bulle::after{right:-8px;bottom:12px;border-width:10px 0 0 12px;border-color:transparent transparent transparent var(--creme-clair)}
@@ -246,9 +237,9 @@
   .suggestion-mob .dos{padding:0}
   .jeu-grille,.habitues-grille{grid-template-columns:1fr}
   .comptoir-tete{grid-template-columns:1fr}
-  .comptoir-chat{width:170px;justify-self:end;margin-top:-10px}
+  .comptoir-chat{width:120px;justify-self:end;margin-top:-10px}
   .news{grid-template-columns:1fr 96px}
-  .news img{width:96px}
+  .news img{width:80px}
 }
 @media (prefers-reduced-motion:reduce){
   .face.arriere{display:none}

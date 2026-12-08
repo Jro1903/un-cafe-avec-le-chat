@@ -1,8 +1,7 @@
-/* Pages article : message privé d'arrivée, pépite partie (démo), liste à cocher, copie du prompt, partage, tasse de lecture, sommaire. */
-import {$, $$, fr, RM, stock, toast, tamponner} from './commun';
-import {dateCourte} from '../lib/texte';
+/* Pages article : message privé d'arrivée, copie du prompt, partage, tasse de lecture, sommaire. */
+import {$, $$, stock, toast, tamponner} from './commun';
 
-const D = JSON.parse($('#donnees-article').textContent || '{}') as {id: number; titre: string; prompt: string; items: number};
+const D = JSON.parse($('#donnees-article').textContent || '{}') as {id: number; titre: string; prompt: string};
 
 /* Le message privé s'affiche quand on arrive par le lien du DM (?dm ou lien court /t/…). */
 const dm = $('.dm');
@@ -11,26 +10,6 @@ if (dm && new URLSearchParams(location.search).has('dm')) {
   $('button', dm).addEventListener('click', () => dm.remove());
 }
 
-/* Démo du badge « Pépite partie » (en vrai, c'est l'agent de vérification qui change le statut dans le JSON). */
-const demo = $<HTMLButtonElement>('#demo-partie');
-if (demo) demo.addEventListener('click', () => {
-  const c = $('#pepite-3'), on = !c.classList.contains('partie');
-  c.classList.toggle('partie', on);
-  $('[data-verif]', c).textContent = on ? 'Pépite partie : l’annonce n’est plus en ligne' : 'Annonce en ligne, vérifiée le ' + dateCourte(c.dataset.verifiee!);
-  demo.textContent = on ? 'La remettre en ligne (démo)' : 'Voir une pépite partie (démo)';
-  toast(on ? 'Chaque jour, un agent vérifie les annonces. Quand une pépite part, elle reste ici pour l’exemple, avec ce tampon.' : 'Revenue. En vrai, une pépite partie ne revient jamais. Comme mes croquettes.');
-  if (on) c.scrollIntoView({behavior: RM ? 'auto' : 'smooth', block: 'center'});
-});
-
-/* Liste à cocher, retenue dans ce navigateur. */
-const coches = $('#coches');
-if (coches) {
-  const cle = 'coches-' + D.id, etat = stock.lire<number[]>(cle, []);
-  const cases = $$<HTMLInputElement>('input', coches);
-  const maj = () => { const n = cases.filter(i => i.checked).length; $('#coches-compte').textContent = fr(n === D.items ? 'Tout est coché. Tu es prêt à signer. Enfin, presque : relis quand même.' : `${n} sur ${D.items} demandés`); };
-  cases.forEach(i => { i.checked = etat.includes(+i.dataset.i!); i.addEventListener('change', () => { stock.ecrire(cle, cases.filter(x => x.checked).map(x => +x.dataset.i!)); maj(); }); });
-  maj();
-}
 
 /* Copier le prompt */
 const copier = $<HTMLButtonElement>('#copier');

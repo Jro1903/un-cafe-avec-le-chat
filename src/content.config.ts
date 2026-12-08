@@ -1,9 +1,9 @@
-/* Les articles arrivent de l'usine en JSON, un fichier par post. Le schéma bloque la construction si un champ manque. */
+/* Les articles arrivent de l'usine en JSON, un fichier par post. Le schéma bloque la construction si un champ manque.
+   Depuis le 03/12/2026, seule la série IA existe (anciens articles Immo et Histoire : archives/articles/). */
 import {defineCollection} from 'astro:content';
 import {glob} from 'astro/loaders';
 import {z} from 'astro/zod';
 
-const lien = z.object({nom: z.string(), url: z.string().url()});
 /* la source d'un conseil peut être sans lien (« conseil de bon sens ») */
 const source = z.object({nom: z.string(), url: z.string().url().optional()});
 const conseil = z.object({
@@ -28,25 +28,6 @@ const commun = {
   suivant: z.number().int().optional()
 };
 
-const immo = z.object({
-  ...commun,
-  serie: z.literal('immo'),
-  pepites: z.array(z.object({
-    type: z.string(), surface: z.string(), prix: z.string(), lieu: z.string(),
-    details: z.array(z.tuple([z.string(), z.string()])),
-    dpe: z.enum(['A', 'B', 'C', 'D', 'E', 'F', 'G']).optional(),
-    ges: z.enum(['A', 'B', 'C', 'D', 'E', 'F', 'G']).optional(),
-    atouts: z.array(z.string()).min(1),
-    chat: z.string(),
-    source: z.object({site: z.string(), vendeur: z.string().optional(), url: z.string().url()}),
-    verifiee: z.string(),
-    statut: z.enum(['en_ligne', 'partie'])
-  })).min(1),
-  conseil,
-  checklist: z.object({titre: z.string(), items: z.array(z.string()).min(1)}).optional(),
-  avertissement: z.string()
-});
-
 const ia = z.object({
   ...commun,
   serie: z.literal('ia'),
@@ -63,17 +44,9 @@ const ia = z.object({
   conseil
 });
 
-const histoire = z.object({
-  ...commun,
-  serie: z.literal('histoire'),
-  annee: z.number().int(),
-  infos: z.array(z.object({rang: z.string(), rubrique: z.string(), titre: z.string(), texte: z.string(), chat: z.string(), theme: z.string()})).length(3),
-  sources: z.object({texte: z.string(), liens: z.array(lien).min(1)})
-});
-
 export const collections = {
   articles: defineCollection({
     loader: glob({pattern: '*.json', base: './src/content/articles'}),
-    schema: z.discriminatedUnion('serie', [immo, ia, histoire])
+    schema: ia
   })
 };

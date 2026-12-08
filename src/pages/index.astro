@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import '../styles/accueil.css';
-import {SERIES, lienPost, type Post} from '../data/calendrier';
+import {SERIES, CHAT, NIVEAUX, estNews, etiquette, lienPost, type Post} from '../data/calendrier';
 import {JOUR, DEMO, ordreArticles, suggestion} from '../data/jour';
 import {fr, dateCourte} from '../lib/texte';
 
@@ -10,32 +10,38 @@ const tasses = (n: number) => `<span class="tasses" aria-label="Niveau ${n} tass
 const futur = (p: Post) => p.date > JOUR;
 const toastCarte = (p: Post) => futur(p) ? fr(`Cet article sort le ${dateCourte(p.date)}. Le chat le peaufine encore.`) : fr('Cet article n’est pas encore rédigé. Le chat y travaille.');
 
-const MOTS_CHAT = {immo: 'Trois pépites, un conseil, et le lien vers chaque annonce. Je les ai visitées pour toi. En pâte, mais quand même.', ia: 'La méthode de la vidéo, pas à pas, avec le prompt à copier.', histoire: 'Trois infos parues il y a plus de cent ans, racontées en entier, sources comprises.'};
+/* Le mot du chat au dos de l'ardoise, selon le niveau de la suggestion du jour. */
+const motChat = (p: Post) => estNews(p) ? 'Les news IA qui comptent vraiment, et ce qu’elles changent pour toi. Le reste, je le laisse aux pigeons.'
+  : p.niveau === 3 ? 'Le niveau expert : l’outil précis, pourquoi, comment, et pour qui c’est vraiment fait.'
+  : p.niveau === 2 ? 'La méthode de la vidéo, pas à pas, pour ceux qui utilisent déjà l’IA.'
+  : 'Le conseil de la vidéo, expliqué simplement, avec le prompt à copier. Zéro jargon, promis.';
 const PLATS = [
-  {h: 'articles', nom: 'Articles', prix: '3 séries', pose: 'montre', bulle: 'Chaque vidéo a son article : les pépites en détail, les prompts à copier, les vieilles news en entier.'},
+  {h: 'articles', nom: 'Articles', prix: '1 à 3 tasses', pose: 'montre', bulle: 'Chaque vidéo a son article : la méthode pas à pas, le prompt à copier, et pour qui c’est vraiment utile.'},
   {h: 'videos', nom: 'Vidéos', prix: '1 min', pose: 'joie', bulle: 'Une minute, un café, un conseil. Je suis encore meilleur en vidéo.'},
   {h: 'jeu', nom: 'Le jeu', prix: 'gratuit', pose: 'taquin', bulle: 'Grand Sieste Auto VI. Mission : rentrer dormir sans se faire pincer par les corbeaux. Je suis né pour ce rôle.'},
-  {h: 'comptoir', nom: 'Le Comptoir Forum', prix: 'tabouret libre', pose: 'clin', bulle: 'Le forum. Immo, IA, histoire, et une table pour tout le reste. Poliment : c’est moi qui tiens le bar.'},
+  {h: 'comptoir', nom: 'Le Comptoir Forum', prix: 'tabouret libre', pose: 'clin', bulle: 'Le forum. Une table par niveau, et une pour tout le reste. Poliment : c’est moi qui tiens le bar.'},
   {h: 'habitues', nom: 'La newsletter du chat', prix: 'le dimanche', pose: 'amour', bulle: 'Le dimanche, je t’écris. Pas de spam : je suis un chat, pas un pigeon voyageur.'}
 ];
-/* Les tables du Comptoir Forum : une par série, plus la table générale pour tout le reste. */
+/* Les tables du Comptoir Forum : une par niveau, plus la table générale pour tout le reste. */
 const TABLES = [
-  {...SERIES.immo, desc: 'Ton premier achat, ta pire visite, ta meilleure pépite.', dernier: '« PV d’assemblée générale : je regarde quoi en premier ? »'},
-  {...SERIES.ia, desc: 'Prompts, outils gratuits, et les résultats de tes tests.', dernier: '« Mon prompt PROMO a refusé de m’acheter un aspirateur. Il a raison ? »'},
-  {...SERIES.histoire, desc: 'Les infos d’il y a cent ans, les sources et les dates qu’on vérifie deux fois.', dernier: '« 109 km/h en 1901 : on roulait plus vite que moi sur le périph. »'},
-  {nom: 'Générale', img: '/images/chat/site_03_joie.webp', bg: 'linear-gradient(150deg,#e9a23b,#9c4a14)', desc: 'Tout le reste : les présentations, tes idées, tes questions pour le chat, la vie du café.', dernier: '« Bonjour à tous, je viens de découvrir le café ! »'}
+  {nom: `${NIVEAUX[1]}s · 1 tasse`, img: CHAT('joie'), bg: 'linear-gradient(150deg,#4f9a7f,#1f5a47)', desc: 'Tes premières questions, sans jargon. Ici, aucune question n’est bête.', dernier: '« ChatGPT, Gemini ou Claude : je commence par lequel ? »'},
+  {nom: `${NIVEAUX[2]}s · 2 tasses`, img: CHAT('taquin'), bg: 'linear-gradient(150deg,#2f7560,#12302A)', desc: 'Tes prompts, tes méthodes, et les résultats de tes tests.', dernier: '« Mon prompt PROMO a refusé de m’acheter un aspirateur. Il a raison ? »'},
+  {nom: `${NIVEAUX[3]}s · 3 tasses`, img: CHAT('reflexion'), bg: 'linear-gradient(150deg,#22313a,#0b1418)', desc: 'Agents, modèles locaux, dépôts GitHub : le matériel, le coût et le temps, sans bluff.', dernier: '« Quel modèle local tourne vraiment sur 16 Go de RAM ? »'},
+  {nom: 'Générale', img: CHAT('clin'), bg: 'linear-gradient(150deg,#e9a23b,#9c4a14)', desc: 'Tout le reste : les présentations, tes idées, tes questions pour le chat, la vie du café.', dernier: '« Bonjour à tous, je viens de découvrir le café ! »'}
 ];
 const DECORS = ['jour', 'matin', 'soir'];
 const videos = ordreArticles.slice(0, 7);
-const motsVideo = (p: Post) => p.s === 'immo' ? '3 PÉPITES ' + p.mot.toUpperCase() : p.s === 'ia' ? (p.niveau ? p.niveau + ' TASSE' + (p.niveau > 1 ? 'S' : '') : 'NEWS') : 'EN ' + p.mot;
+const motsVideo = (p: Post) => estNews(p) ? 'NEWS IA' : p.niveau ? p.niveau + ' TASSE' + (p.niveau > 1 ? 'S' : '') : 'IA';
+/* Les boutons de niveau au-dessus des articles. */
+const FILTRES = [['tous', 'Tout'], ['1', 'Débutant · 1 tasse'], ['2', 'Avancé · 2 tasses'], ['3', 'Expert · 3 tasses'], ['news', 'News']];
 const S = SERIES[suggestion.s];
 const dos = () => `<p class="dos-sur">La suggestion du jour · ${dateCourte(suggestion.date)}${DEMO ? ' <span class="exemple" style="color:var(--craie-jaune)">démo</span>' : ''}</p>
   <span class="serie" data-s="${suggestion.s}">${S.long}</span>
   <p class="dos-titre">${fr(suggestion.titre)}</p>
-  <p class="dos-texte">${fr(MOTS_CHAT[suggestion.s])}</p>
+  <p class="dos-texte">${fr(motChat(suggestion))}</p>
   <div class="dos-actions"><a class="btn" href="${lienPost(suggestion) || '#articles'}">Lire l’article</a><button class="btn btn--clair" type="button" data-toast="${fr('Ici, la vidéo se lancera au clic, sans cookie.')}">Voir la vidéo</button></div>`;
 ---
-<Base titre="Un café avec le chat" description="Le café du chat en pâte à modeler : les articles des vidéos (immo, IA, histoire), les vidéos, le jeu Grand Sieste Auto VI, le forum et la newsletter du chat." accueil evite="#articles">
+<Base titre="Un café avec le chat" description="Le café du chat expert IA, en pâte à modeler : des conseils IA en vidéo, du débutant à l’expert (1 à 3 tasses), leurs articles avec les prompts à copier, le jeu Grand Sieste Auto VI, le forum et la newsletter du chat." accueil evite="#articles">
 <main id="contenu">
 <section class="hero" id="accueil" aria-labelledby="titre-site" data-moment="jour" data-jour={JOUR}>
   <div class="hero-bg" aria-hidden="true"><img id="decor" src="/images/decor/terrasse_jour_paysage.webp" alt=""></div>
@@ -80,7 +86,7 @@ const dos = () => `<p class="dos-sur">La suggestion du jour · ${dateCourte(sugg
     <div class="chat-zone" id="chat-zone">
       <div class="bulle"><p class="bulle-texte" aria-live="polite">{fr('Survole la carte, je te dis ce que j’en pense. Je suis objectif. Presque.')}</p></div>
       <button class="chat" id="chat" type="button" aria-label="Le chat. Caresse-le (clic ou glisser).">
-        <span class="chat-cadre" id="chat-cadre"><img class="chat-img" id="chat-img" src="/images/chat/site_01_repos.webp" alt="Le chat roux en pâte à modeler, assis sur sa table" draggable="false"></span>
+        <span class="chat-cadre" id="chat-cadre"><img class="chat-img" id="chat-img" src={CHAT('repos')} alt="Le chat roux en pâte à modeler, en sweat noir, assis sur sa table" draggable="false"></span>
       </button>
     </div>
   </div>
@@ -96,17 +102,15 @@ const dos = () => `<p class="dos-sur">La suggestion du jour · ${dateCourte(sugg
   <div class="wrap">
     <div class="tete-section">
       <div class="panneau"><h2 id="t-articles" tabindex="-1"><span class="pn-cat">Articles</span><span class="pn-sous">un par vidéo</span></h2></div>
-      <p class="chapo">Chaque vidéo a son article : les <strong>3 pépites immo</strong> avec le lien vers l’annonce, la <strong>méthode IA</strong> expliquée pas à pas, les <strong>infos d’il y a cent ans</strong> racontées en entier.</p>
+      <p class="chapo">Chaque vidéo a son article : la <strong>méthode</strong> pas à pas, le <strong>prompt à copier</strong>, et le <strong>niveau</strong> en tasses : 1 pour débuter, 3 pour les experts.</p>
     </div>
     <label class="recherche"><span class="sr-only">Chercher un article</span>
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
-      <input id="q" type="search" placeholder="Une ville, un outil, une année…" autocomplete="off">
+      <input id="q" type="search" placeholder="Un outil, un mot-clé, un sujet…" autocomplete="off">
     </label>
-    <div class="chips" id="chips-serie" role="group" aria-label="Choisir une série">
-      <button class="chip" type="button" data-serie="toutes" aria-pressed="true">Tout</button>
-      {Object.entries(SERIES).map(([k, s]) => <button class="chip" type="button" data-serie={k} data-s={k} aria-pressed="false"><img src={s.img} alt="">{s.nom}</button>)}
+    <div class="chips" id="chips-niveau" role="group" aria-label="Choisir un niveau">
+      {FILTRES.map(([k, nom], i) => <button class="chip" type="button" data-niveau={k} data-s={i ? 'ia' : undefined} aria-pressed={String(!i)}>{nom}</button>)}
     </div>
-    <div id="facettes"></div>
     <div class="barre-art">
       <p class="compte" id="compte" aria-live="polite">{ordreArticles.length} articles</p>
       <div class="pager" id="pager">
@@ -119,8 +123,8 @@ const dos = () => `<p class="dos-sur">La suggestion du jour · ${dateCourte(sugg
       {ordreArticles.map(p => { const s = SERIES[p.s], lien = lienPost(p); return (
         <article class="art" data-id={p.id}>
           <a class="art-lien" href={lien || '#articles'} data-toast={lien ? undefined : toastCarte(p)}>
-            <div class="vignette" style={`--bg:${s.bg}`}><span class="serie" data-s={p.s}>{s.nom}</span>{futur(p) && <span class="bientot">Le {dateCourte(p.date)}</span>}<span class="mot" aria-hidden="true">{p.mot}</span><img src={s.img} alt="" loading="lazy"></div>
-            <p class="meta"><span>{dateCourte(p.date)}</span><span>{p.min} min de lecture</span>{p.niveau && <Fragment set:html={tasses(p.niveau)} />}{p.ville && <span>{p.profil}</span>}</p>
+            <div class="vignette" style={`--bg:${s.bg}`}><span class="serie" data-s={p.s}>{etiquette(p)}</span>{futur(p) && <span class="bientot">Le {dateCourte(p.date)}</span>}<span class="mot" aria-hidden="true">{p.mot}</span><img src={s.img} alt="" loading="lazy"></div>
+            <p class="meta"><span>{dateCourte(p.date)}</span><span>{p.min} min de lecture</span>{p.niveau && !estNews(p) && <Fragment set:html={tasses(p.niveau)} />}</p>
             <h3>{fr(p.titre)}</h3>
           </a>
         </article>); })}
@@ -181,9 +185,9 @@ const dos = () => `<p class="dos-sur">La suggestion du jour · ${dateCourte(sugg
     <div class="comptoir-tete">
       <div class="tete-section" style="margin-bottom:0">
         <div class="panneau"><h2 id="t-comptoir" tabindex="-1"><span class="pn-cat">Le Comptoir Forum</span><span class="pn-sous">quatre tables</span></h2></div>
-        <p class="chapo">Une table par série et une table générale, un seul règlement : on se parle comme au comptoir. Avec des avis tranchés, jamais avec des insultes.</p>
+        <p class="chapo">Une table par niveau et une table générale, un seul règlement : on se parle comme au comptoir. Avec des avis tranchés, jamais avec des insultes.</p>
       </div>
-      <img class="comptoir-chat" src="/images/chat/site_22_comptoir.webp" alt="Le chat derrière le comptoir en zinc, qui essuie un verre" loading="lazy">
+      <img class="comptoir-chat" src={CHAT('comptoir')} alt="Le chat au comptoir, sa tasse de café entre les pattes" loading="lazy">
     </div>
     <div class="zinc" aria-hidden="true"></div>
     <div class="tables">
@@ -221,9 +225,9 @@ const dos = () => `<p class="dos-sur">La suggestion du jour · ${dateCourte(sugg
           <div>
             <h3>La newsletter du chat</h3>
             <p style="margin:0;color:var(--texte-doux)">Chaque dimanche :</p>
-            <ul class="news-liste"><li>les pépites immo de la semaine ;</li><li>les méthodes IA, prompts compris ;</li><li>les infos d’il y a cent ans.</li></ul>
+            <ul class="news-liste"><li>les conseils IA de la semaine, du débutant à l’expert ;</li><li>les prompts à copier ;</li><li>les news IA qui comptent vraiment.</li></ul>
           </div>
-          <img src="/images/chat/site_21_journal.webp" alt="Le chat lit son journal" loading="lazy">
+          <img src={CHAT('telephone')} alt="Le chat consulte son téléphone" loading="lazy">
         </div>
         <form class="form" id="form-news" novalidate>
           <label for="email">Ton e-mail</label>

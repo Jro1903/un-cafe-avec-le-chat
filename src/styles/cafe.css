@@ -67,7 +67,7 @@ button{font:inherit;color:inherit}
 .chapo{max-width:56ch;margin:0;font-size:1.08rem;color:var(--texte-doux)}
 .chapo strong{color:var(--encre)}
 .serie{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;font-weight:800;font-size:.75rem;letter-spacing:.04em;color:#fff;background:var(--c,var(--encre))}
-.serie[data-s="immo"]{--c:var(--immo)}.serie[data-s="ia"]{--c:var(--ia)}.serie[data-s="histoire"]{--c:var(--histoire)}
+.serie[data-s="ia"]{--c:var(--ia)}
 .tasses{display:inline-flex;gap:2px;vertical-align:-3px}
 .tasses svg{width:17px;height:17px}
 .tasses .vide{opacity:.25}
