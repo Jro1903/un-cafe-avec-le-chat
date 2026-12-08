@@ -13,15 +13,22 @@ import {motsDans} from '../../data/lexique';
 export async function getStaticPaths() {
   /* une page n'existe qu'à partir du jour de sortie de son épisode */
   const articles = (await getCollection('articles')).filter(a => a.data.date <= JOUR);
-  return articles.map(a => ({params: {slug: a.data.slug}, props: {article: a}}));
+  /* « À lire aussi » : jusqu'à 3 autres articles sortis, ceux du même niveau d'abord, puis les plus récents */
+  const autresDe = (a: CollectionEntry<'articles'>) => articles.filter(b => b.id !== a.id)
+    .sort((x, y) => Number(y.data.niveau === a.data.niveau) - Number(x.data.niveau === a.data.niveau) || y.data.date.localeCompare(x.data.date))
+    .slice(0, 3).map(b => ({slug: b.data.slug, titre: b.data.titre, niveau: b.data.niveau}));
+  return articles.map(a => ({params: {slug: a.data.slug}, props: {article: a, autres: autresDe(a)}}));
 }
-interface Props { article: CollectionEntry<'articles'> }
+interface Props { article: CollectionEntry<'articles'>; autres: {slug: string; titre: string; niveau: number}[] }
 const A = Astro.props.article.data;
+const autres = Astro.props.autres;
 const S = SERIES[A.serie];
 /* le chat expert IA en sweat cC, une image par moment de l'article */
 const POSE = {intro: 'montre', a: 'craie', b: 'croise', conseil: 'conseil', fin: 'pouce'};
 const NIV = A.niveau ? NIVEAUX[A.niveau] : 'News';
+const D = A.diagramme;
 const sections: [string, string][] = [
+  ...(D ? [['s-coup-d-oeil', 'En un coup d’œil']] : []),
   ['s-probleme', 'Le problème'],
   ...(A.avant ? [['s-avant', 'Avant de commencer']] : []),
   ['s-methode', `La méthode en ${A.etapes.length} temps`],
@@ -43,7 +50,18 @@ const video = lienVideo(A.video.youtube), VideoTag = video ? 'a' : 'button';
 const motFin ='Tu as testé ? Raconte-moi au Comptoir Forum ce que ton IA a répondu.';
 /* données structurées pour Google et les moteurs IA (Cerbère fournit le contenu, le site écrit le code) */
 const URL_SITE = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
+const SITE = Astro.site?.href;
+const IMAGE = SITE ? new URL('/images/partage.jpg', SITE).href : undefined;
+const editeur = {'@type': 'Organization', name: 'Un café avec le chat', url: SITE, logo: IMAGE};
 const ld = [
+  /* la « carte d'identité » de l'article pour Google : c'est un article, qui l'a écrit, quand */
+  {'@context': 'https://schema.org', '@type': 'BlogPosting', headline: A.seo?.titre || A.titre, description: A.seo?.description || A.chapo,
+    inLanguage: 'fr', datePublished: A.date, dateModified: A.date, url: URL_SITE, mainEntityOfPage: URL_SITE, image: IMAGE,
+    keywords: A.seo ? [A.seo.mot_cle, ...A.seo.variantes].join(', ') : undefined, author: editeur, publisher: editeur},
+  /* le fil d'Ariane : Accueil › article */
+  {'@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+    {'@type': 'ListItem', position: 1, name: 'Accueil', item: SITE},
+    {'@type': 'ListItem', position: 2, name: A.titre, item: URL_SITE}]},
   {'@context': 'https://schema.org', '@type': 'HowTo', name: A.titre, description: A.seo?.description || A.chapo, inLanguage: 'fr', datePublished: A.date, url: URL_SITE,
     step: A.etapes.map((e, i) => ({'@type': 'HowToStep', position: i + 1, name: e.titre, text: e.texte + (e.resultat ? ' ' + e.resultat : '')}))},
   ...(A.faq?.length ? [{'@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: A.faq.map(f => ({'@type': 'Question', name: f.q, acceptedAnswer: {'@type': 'Answer', text: f.r}}))}] : [])
@@ -51,7 +69,7 @@ const ld = [
 const ldTexte = JSON.stringify(ld).replaceAll('<', String.fromCharCode(92) + 'u003c');
 const dmTexte = A.mot_cle ? `Tu as commenté « ${A.mot_cle} » ? Bien joué. Voilà ton lien, comme promis.` : 'Voilà ton lien, comme promis.';
 ---
-<Base titre={`${fr(A.seo?.titre || A.titre)} · Un café avec le chat`} description={A.seo?.description || A.chapo} courant="articles" evite="#texte">
+<Base titre={`${fr(A.seo?.titre || A.titre)} · Un café avec le chat`} description={A.seo?.description || A.chapo} courant="articles" evite="#texte" type="article" date={A.date}>
 <script type="application/ld+json" slot="head" set:html={ldTexte}></script>
 <main id="contenu" data-id={A.id} data-serie={A.serie}>
 <section class="a-tete" aria-labelledby="titre">
@@ -71,6 +89,14 @@ const dmTexte = A.mot_cle ? `Tu as commenté « ${A.mot_cle} » ? Bien joué. Vo
   <div class="a-texte" id="texte">
     <div><p class="chapo-a">{fr(A.chapo)}</p><ul class="resume">{A.resume.map(([k, v]) => <li><small>{fr(k)}</small>{fr(v)}</li>)}</ul></div>
 
+    {D && <section aria-labelledby="s-coup-d-oeil"><h2 class="t" id="s-coup-d-oeil">{titreDe('s-coup-d-oeil')}</h2>
+      <figure class={`schema schema--${D.type}`}>
+        <figcaption>{fr(D.titre)}</figcaption>
+        <ol>{D.blocs.map((b, i) => <li class={D.type === 'avant_apres' ? ['s-avant', 's-geste', 's-apres'][i] : undefined}>
+          {D.type === 'avant_apres' ? <small>{['Avant', 'Le geste', 'Après'][i]}</small> : <span class="s-num" aria-hidden="true">{i + 1}</span>}
+          <b>{fr(b.titre)}</b><span>{fr(b.texte)}</span></li>)}</ol>
+        {D.chute && <p class="s-chute">{fr(D.chute)}</p>}
+      </figure></section>}
     <section aria-labelledby="s-probleme"><h2 class="t" id="s-probleme">{titreDe('s-probleme')}</h2><div class="encadre"><p>{fr(A.probleme)}</p></div></section>
     {A.avant && <section aria-labelledby="s-avant"><h2 class="t" id="s-avant">{titreDe('s-avant')}</h2>
       <dl class="avant"><div><dt>L’outil</dt><dd>{fr(A.avant.outil)}</dd></div><div><dt>Ça coûte</dt><dd>{fr(A.avant.cout)}</dd></div><div><dt>Le temps</dt><dd>{fr(A.avant.temps)}</dd></div>{A.avant.materiel && <div><dt>Il te faut</dt><dd>{fr(A.avant.materiel)}</dd></div>}</dl></section>}
@@ -84,7 +110,8 @@ const dmTexte = A.mot_cle ? `Tu as commenté « ${A.mot_cle} » ? Bien joué. Vo
     {A.outils && <section aria-labelledby="s-outils"><h2 class="t" id="s-outils">{titreDe('s-outils')}</h2><div class="encadre"><p>{fr(A.outils)}</p></div></section>}
     {A.tests && <section aria-labelledby="s-tests"><h2 class="t" id="s-tests">{titreDe('s-tests')}</h2>
       <p>{A.tests.resultats.some(r => r.verdict !== 'non_teste') ? fr(`Testé le ${dateCourte(A.tests.date)} avec ${A.tests.cas}.`) : fr('Pas encore testé en conditions réelles : on te le dira ici dès que c’est fait.')}</p>
-      <table class="tests"><tbody>{A.tests.resultats.map(r => <tr><td>{fr(r.outil)}</td><td><span class={`verdict v-${r.verdict}`}>{r.verdict === 'ok' ? 'Ça marche' : r.verdict === 'ko' ? 'Ça coince' : 'Pas encore testé'}</span><br>{fr(r.note)}</td></tr>)}</tbody></table>
+      <table class="tests"><tbody>{A.tests.resultats.map(r => <tr><td>{fr(r.outil)}</td><td><span class={`verdict v-${r.verdict}`}>{r.verdict === 'ok' ? 'Ça marche' : r.verdict === 'ko' ? 'Ça coince' : 'Pas encore testé'}</span>{r.note && <><br>{fr(r.note)}</>}</td></tr>)}</tbody></table>
+      {A.tests.resume && <p class="tests-resume">{fr(A.tests.resume)}</p>}
       {A.tests.resultats.some(r => r.verdict === 'ok') && <div class="mot-chat"><img src={CHAT(POSE.b)} alt="" loading="lazy"><p>{fr('J’ai tout relu. Rien d’inventé, juré sur ma gamelle.')}</p></div>}</section>}
 
     {A.depannage?.length && <section aria-labelledby="s-depannage"><h2 class="t" id="s-depannage">{titreDe('s-depannage')}</h2>
@@ -104,6 +131,8 @@ const dmTexte = A.mot_cle ? `Tu as commenté « ${A.mot_cle} » ? Bien joué. Vo
     <div class="fin">
       <div class="mot-chat"><img src={CHAT(POSE.fin)} alt="" loading="lazy"><p>{fr(motFin)}</p></div>
       <div class="fin-actions"><button class="btn" type="button" id="partager">Partager l’article</button><a class="btn btn--clair" href="/#comptoir">Aller au Comptoir Forum</a></div>
+      {autres.length > 0 && <nav class="lire-aussi" aria-labelledby="t-lire-aussi"><h2 id="t-lire-aussi">À lire aussi</h2>
+        <ul>{autres.map(b => <li><a href={`/articles/${b.slug}/`}><strong>{fr(b.titre)}</strong>{b.niveau ? <Fragment set:html={tasses(b.niveau)} /> : <small>News IA</small>}</a></li>)}</ul></nav>}
       {suivant && <a class="suivant" href={lienPost(suivant) || '/#articles'} data-toast={lienPost(suivant) ? undefined : fr(`Il sort le ${dateCourte(suivant.date)}. Le chat le peaufine encore.`)}><span class="suivant-visuel" style={`--bg:${SERIES[suivant.s].bg}`}><img src={SERIES[suivant.s].img} alt=""></span><span><small>À suivre · {dateCourte(suivant.date)}</small><strong>{fr(suivant.titre)}</strong>{suivant.niveau && <Fragment set:html={tasses(suivant.niveau)} />}</span></a>}
     </div>
   </div>

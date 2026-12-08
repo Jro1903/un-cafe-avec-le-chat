@@ -38,7 +38,15 @@ const cerbere = {
   a_retenir: z.array(z.string()).optional(),
   faq: z.array(z.object({q: z.string(), r: z.string()})).optional(),
   sources: z.array(source).optional(),
-  ecrit_par: z.string().optional()
+  ecrit_par: z.string().optional(),
+  /* le schéma « En un coup d'œil » en haut de l'article (Jairo, 08/12 : « beaucoup ne liront pas l'article complet ») :
+     etapes = 2 à 5 cases reliées par des flèches ; avant_apres = avant, le geste, après */
+  diagramme: z.object({
+    titre: z.string(),
+    type: z.enum(['etapes', 'avant_apres']),
+    blocs: z.array(z.object({titre: z.string(), texte: z.string()})).min(2).max(5),
+    chute: z.string().optional()
+  }).optional()
 };
 
 const ia = z.object({
@@ -53,6 +61,7 @@ const ia = z.object({
   depot: z.object({nom: z.string(), url: z.string().url(), licence: z.string(), verifie: z.string()}).optional(),
   tests: z.object({
     date: z.string(), cas: z.string(),
+    resume: z.string().optional(), // le résultat commun à toutes les IA, dit une seule fois sous le tableau
     resultats: z.array(z.object({outil: z.string(), verdict: z.enum(['ok', 'non_teste', 'ko']), note: z.string()}))
   }).optional(),
   conseil

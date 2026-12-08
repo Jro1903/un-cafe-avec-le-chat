@@ -133,3 +133,35 @@ h2.t::after{content:"";flex:1;height:3px;border-radius:3px;background:repeating-
   .a-cote{grid-template-columns:100px minmax(0,1fr)}
   .tests td:first-child{white-space:normal}
 }
+
+/* « En un coup d'œil » : le schéma de Cerbère, en craie sur l'ardoise (08/12) */
+.schema{margin:0;padding:18px 16px 16px;border-radius:22px;background:var(--ardoise);background-image:var(--bruit);color:var(--craie);box-shadow:var(--ombre);container-type:inline-size}
+.schema figcaption{font-family:var(--f-titre);font-size:1.25rem;line-height:1.2;color:var(--craie-orange);text-align:center;margin:0 0 14px}
+.schema ol{list-style:none;margin:0;padding:0;display:grid;gap:28px}
+.schema li{position:relative;display:grid;gap:4px;align-content:start;padding:12px 14px;border-radius:16px;border:2px dashed rgba(244,241,232,.35);background:rgba(255,255,255,.05)}
+.schema li:not(:last-child)::after{content:"↓";position:absolute;left:50%;bottom:-27px;transform:translateX(-50%);font-size:1.4rem;line-height:1;color:var(--craie-jaune)}
+.schema b{font-size:1.05rem;line-height:1.25;color:var(--craie-jaune)}
+.schema span{font-size:.95rem;line-height:1.4}
+.schema small{font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;font-weight:800;opacity:.85}
+.schema .s-num{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--craie-orange);color:var(--ardoise);font-family:var(--f-titre);font-size:1.05rem}
+.schema .s-avant{border-color:#e7968a}
+.schema .s-avant small{color:#f0b2a8}
+.schema .s-geste{border:0;background:var(--orange-chat);color:var(--encre)}
+.schema .s-geste b{color:var(--encre)}
+.schema .s-apres{border-color:#86d3ab}
+.schema .s-apres small{color:#a8e3c4}
+.schema .s-chute{margin:16px 0 0;text-align:center;font-weight:800;color:var(--craie-orange)}
+@container (min-width:620px){
+  .schema ol{grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:30px}
+  .schema li:not(:last-child)::after{content:"→";left:auto;right:-26px;top:50%;bottom:auto;transform:translateY(-50%)}
+}
+.tests-resume{margin:10px 0 0;padding:10px 14px;border-radius:12px;background:#dcefe4;color:#1b4a34}
+
+/* « À lire aussi » : les autres articles sortis (liens internes, utiles aux lecteurs et à Google) */
+.lire-aussi h2{margin:0 0 10px;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--texte-doux)}
+.lire-aussi ul{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.lire-aussi a{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;border-radius:16px;background:var(--creme);color:inherit;text-decoration:none}
+.lire-aussi a:hover strong{text-decoration:underline}
+.lire-aussi strong{font-size:1rem;line-height:1.3}
+.lire-aussi small{flex:none;font-weight:800;font-size:.75rem;text-transform:uppercase;color:var(--texte-doux)}
+.lire-aussi .tasses{flex:none}

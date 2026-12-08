@@ -2,3 +2,5 @@ User-agent: *
 Allow: /
 Disallow: /t/
 Disallow: /fait-avec-claude-code/
+
+Sitemap: https://un-cafe-avec-le-chat.pages.dev/sitemap.xml
