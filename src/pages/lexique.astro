@@ -1,0 +1,56 @@
+---
+/* Le lexique de l'IA sans jargon : un mot, une définition simple, un exemple concret.
+   Les mots sont dans src/data/lexique.ts ; les articles y renvoient tout seuls (« Les mots de l'article »). */
+import Base from '../layouts/Base.astro';
+import '../styles/article.css';
+import '../styles/pages.css';
+import {CHAT, NIVEAUX} from '../data/calendrier';
+import {LEXIQUE} from '../data/lexique';
+import {fr} from '../lib/texte';
+import {tasses} from '../lib/tasses';
+
+const trie = (n: 1 | 2 | 3) => LEXIQUE.filter(m => m.niveau === n).sort((a, b) => a.mot.localeCompare(b.mot, 'fr'));
+const CHAPEAU = {1: 'Les mots de base, pour bien démarrer.', 2: 'Pour ceux qui utilisent déjà l’IA tous les jours.', 3: 'Le vocabulaire des modèles, des outils et du code.'} as const;
+const LOUPE = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>';
+---
+<Base titre="Le lexique de l’IA, sans jargon · Un café avec le chat" description={`${LEXIQUE.length} mots de l’IA expliqués simplement, avec un exemple concret : prompt, hallucination, agent, IA locale, MCP… Du débutant à l’expert.`} courant="lexique">
+<main id="contenu">
+<section class="a-tete" aria-labelledby="titre">
+  <div class="a-tete-in">
+    <p class="fil"><a href="/">Accueil</a> › Le lexique</p>
+    <div class="a-infos">
+      <h1 id="titre">Le lexique de l’IA</h1>
+      <p class="a-sous">{fr(`${LEXIQUE.length} mots, zéro jargon. Une définition, un exemple, et c’est tout.`)}</p>
+    </div>
+    <div class="a-chat"><p class="a-bulle">{fr('Un mot te fait peur ? Je te le traduis en langage de chat.')}</p><img src={CHAT('reflexion')} alt="Le chat expert IA, en pâte à modeler et sweat noir, qui réfléchit"></div>
+  </div>
+</section>
+
+<div class="p-corps">
+  <p class="p-intro">{fr('Les mots qu’on croise dans les vidéos et les articles, rangés par niveau. Commence par la première tasse, personne ne te jugera.')}</p>
+  <div class="p-outils">
+    <label class="p-recherche"><span class="sr-only">Chercher un mot</span><Fragment set:html={LOUPE} /><input id="recherche" type="search" placeholder="Chercher : prompt, agent, token…" autocomplete="off"></label>
+    <fieldset class="p-chips"><legend>Niveau</legend>
+      <button class="p-chip" type="button" data-filtre="niveau" data-valeur="tous" aria-pressed="true">Tous</button>
+      {([1, 2, 3] as const).map(n => <button class="p-chip" type="button" data-filtre="niveau" data-valeur={String(n)} aria-pressed="false">{NIVEAUX[n]} <Fragment set:html={tasses(n)} /></button>)}
+    </fieldset>
+  </div>
+  <p class="p-compte" id="compte" role="status" data-mots="mot|mots">{LEXIQUE.length} mots</p>
+
+  {([1, 2, 3] as const).map(n => <section class="niveau-lex" data-groupe aria-labelledby={`niv-${n}`}>
+    <h2 id={`niv-${n}`}>{NIVEAUX[n]} · {n} tasse{n > 1 ? 's' : ''}</h2>
+    <p class="p-intro">{fr(CHAPEAU[n])}</p>
+    <ul class="mots">
+      {trie(n).map(m => <li class="mot" id={m.slug} data-item data-niveau={String(n)} data-texte={[m.mot, ...(m.autres || []), m.def, m.exemple].join(' ')}>
+        <h3>{m.mot}<a href={`#${m.slug}`} aria-label={`Lien direct vers « ${m.mot} »`}>#</a></h3>
+        <p>{fr(m.def)}</p>
+        <p class="ex"><b>Exemple :</b> {fr(m.exemple)}</p>
+        {m.autres && m.autres.filter(a => a.toLowerCase() !== m.mot.toLowerCase()).length > 0 && <small>Aussi : {m.autres.filter(a => a.toLowerCase() !== m.mot.toLowerCase()).join(', ')}</small>}
+      </li>)}
+    </ul>
+  </section>)}
+  <p class="p-vide" id="vide" hidden>{fr('Ce mot n’est pas encore au lexique. Pose la question au Comptoir Forum, ou ')}<button class="p-chip" type="button" data-raz>tout afficher</button></p>
+</div>
+</main>
+<script>import '../scripts/liste';</script>
+</Base>

@@ -13,7 +13,12 @@ export interface Post {
   slug?: string; // présent quand l'article est rédigé
   niveau?: 1 | 2 | 3;
   type?: 'Tuto' | 'News';
+  youtube?: string; // lien ou identifiant de la vidéo, quand elle est publiée
 }
+
+/* Les vidéos restent sur YouTube : le site ne fait qu'un lien (rien n'est chargé ici, aucun cookie). */
+export const lienVideo = (y?: string) => !y ? null : /^https?:\/\//.test(y) ? y : `https://www.youtube.com/shorts/${encodeURIComponent(y)}`;
+export const VIDEO_BIENTOT = 'La vidéo arrive bientôt sur YouTube. Le chat répète encore son texte.';
 
 /* Le chat expert IA : sweat noir cC, tête unique (images dans /images/chat_ia/). */
 export const CHAT = (nom: string) => `/images/chat_ia/${nom}.webp`;

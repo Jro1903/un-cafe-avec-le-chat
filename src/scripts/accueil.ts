@@ -155,7 +155,8 @@ $$('.plat').forEach(a => {
   a.addEventListener('click', e => {
     e.preventDefault(); a.classList.add('choisi'); setTimeout(() => a.classList.remove('choisi'), 1800);
     const r = a.getBoundingClientRect(); dust(r.left + 20, r.top + r.height / 2, 16);
-    goTo(a.getAttribute('href'), RM ? 0 : 380);
+    const href = a.getAttribute('href');
+    if (href.startsWith('/')) setTimeout(() => { location.href = href; }, RM ? 0 : 380); else goTo(href, RM ? 0 : 380);
   });
 });
 

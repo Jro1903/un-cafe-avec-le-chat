@@ -2,9 +2,12 @@
 /* La barre du haut. Sur l'accueil, elle se cache tant qu'on est sur l'ardoise. */
 interface Props { accueil?: boolean; courant?: string }
 const {accueil = false, courant} = Astro.props;
-const h = (id: string) => (accueil ? '#' : '/#') + id;
+/* un id de section de l'accueil, ou une page à part (commence par /) */
+const h = (id: string) => id.startsWith('/') ? id : (accueil ? '#' : '/#') + id;
 const liens = [
   {id: 'articles', nom: 'Articles', sous: 'Du débutant à l’expert'},
+  {id: '/prompts/', courant: 'prompts', nom: 'Prompts', sous: 'Testés, prêts à copier'},
+  {id: '/lexique/', courant: 'lexique', nom: 'Lexique', sous: 'L’IA sans jargon'},
   {id: 'videos', nom: 'Vidéos', sous: '1 minute chacune'},
   {id: 'comptoir', nom: 'Le Comptoir Forum', sous: 'Une table par niveau'}
 ];
@@ -14,7 +17,7 @@ const liens = [
     <a class="logo" href={accueil ? '#accueil' : '/'}>Un café <span>avec le chat</span></a>
     <nav aria-label="Menu principal">
       <ul class="barre-liens">
-        {liens.map(l => <li><a href={h(l.id)} aria-current={courant === l.id ? 'true' : undefined}>{l.nom}</a></li>)}
+        {liens.map(l => <li><a href={h(l.id)} aria-current={l.courant && courant === l.courant ? 'page' : courant === l.id ? 'true' : undefined}>{l.nom}</a></li>)}
         <li><a class="btn-news" href={h('habitues')}>La newsletter du chat</a></li>
       </ul>
     </nav>

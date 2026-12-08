@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import '../styles/accueil.css';
-import {SERIES, CHAT, NIVEAUX, estNews, etiquette, lienPost, type Post} from '../data/calendrier';
+import {SERIES, CHAT, NIVEAUX, estNews, etiquette, lienPost, lienVideo, VIDEO_BIENTOT, type Post} from '../data/calendrier';
 import {JOUR, DEMO, ordreArticles, suggestion} from '../data/jour';
 import {fr, dateCourte} from '../lib/texte';
 
@@ -17,6 +17,8 @@ const motChat = (p: Post) => estNews(p) ? 'Les news IA qui comptent vraiment, et
   : 'Le conseil de la vidéo, expliqué simplement, avec le prompt à copier. Zéro jargon, promis.';
 const PLATS = [
   {h: 'articles', nom: 'Articles', prix: '1 à 3 tasses', pose: 'montre', bulle: 'Chaque vidéo a son article : la méthode pas à pas, le prompt à copier, et pour qui c’est vraiment utile.'},
+  {h: '/prompts/', nom: 'Les prompts testés', prix: 'à copier', pose: 'craie', bulle: 'Tous mes prompts au même endroit. Je les ai goûtés un par un : ceux qui inventaient sont partis.'},
+  {h: '/lexique/', nom: 'Le lexique', prix: 'zéro jargon', pose: 'reflexion', bulle: 'Token, agent, hallucination… Je te traduis tout ça en langage de chat.'},
   {h: 'videos', nom: 'Vidéos', prix: '1 min', pose: 'joie', bulle: 'Une minute, un café, un conseil. Je suis encore meilleur en vidéo.'},
   {h: 'comptoir', nom: 'Le Comptoir Forum', prix: 'tabouret libre', pose: 'clin', bulle: 'Le forum. Une table par niveau, et une pour tout le reste. Poliment : c’est moi qui tiens le bar.'},
   {h: 'habitues', nom: 'La newsletter du chat', prix: 'le dimanche', pose: 'amour', bulle: 'Le dimanche, je t’écris. Pas de spam : je suis un chat, pas un pigeon voyageur.'}
@@ -38,7 +40,7 @@ const dos = () => `<p class="dos-sur">La suggestion du jour · ${dateCourte(sugg
   <span class="serie" data-s="${suggestion.s}">${S.long}</span>
   <p class="dos-titre">${fr(suggestion.titre)}</p>
   <p class="dos-texte">${fr(motChat(suggestion))}</p>
-  <div class="dos-actions"><a class="btn" href="${lienPost(suggestion) || '#articles'}">Lire l’article</a><button class="btn btn--clair" type="button" data-toast="${fr('Ici, la vidéo se lancera au clic, sans cookie.')}">Voir la vidéo</button></div>`;
+  <div class="dos-actions"><a class="btn" href="${lienPost(suggestion) || '#articles'}">Lire l’article</a>${lienVideo(suggestion.youtube) ? `<a class="btn btn--clair" href="${lienVideo(suggestion.youtube)}" target="_blank" rel="noopener noreferrer">Voir la vidéo</a>` : `<button class="btn btn--clair" type="button" data-toast="${fr(VIDEO_BIENTOT)}">Voir la vidéo</button>`}</div>`;
 ---
 <Base titre="Un café avec le chat" description="Le café du chat expert IA, en pâte à modeler : des conseils IA en vidéo, du débutant à l’expert (1 à 3 tasses), leurs articles avec les prompts à copier, le forum et la newsletter du chat." accueil evite="#articles">
 <main id="contenu">
@@ -62,7 +64,7 @@ const dos = () => `<p class="dos-sur">La suggestion du jour · ${dateCourte(sugg
                 </svg>
                 <nav aria-label="Le menu du café">
                   <ol class="plats">
-                    {PLATS.map(p => <li><a class="plat" href={'#' + p.h} data-pose={p.pose} data-bulle={fr(p.bulle)}><span class="plat-cat">{p.nom}</span><span class="plat-pts" aria-hidden="true"></span><span class="plat-prix">{p.prix}</span></a></li>)}
+                    {PLATS.map(p => <li><a class="plat" href={p.h.startsWith('/') ? p.h : '#' + p.h} data-pose={p.pose} data-bulle={fr(p.bulle)}><span class="plat-cat">{p.nom}</span><span class="plat-pts" aria-hidden="true"></span><span class="plat-prix">{p.prix}</span></a></li>)}
                   </ol>
                 </nav>
               </div>
@@ -125,15 +127,16 @@ const dos = () => `<p class="dos-sur">La suggestion du jour · ${dateCourte(sugg
   <div class="wrap">
     <div class="tete-section">
       <div class="panneau"><h2 id="t-videos" tabindex="-1"><span class="pn-cat">Vidéos</span><span class="pn-sous">les dernières</span></h2></div>
-      <p class="chapo">Une minute, un conseil, une vanne. La vidéo se lancera au clic, sans cookie.</p>
+      <p class="chapo">Une minute, un conseil, une vanne. Les vidéos s’ouvrent sur YouTube : rien ne se charge ici, aucun cookie.</p>
     </div>
     <ul class="rail">
-      {videos.map((p, i) => <li><button class="video" type="button" style={`--decor:url('/images/decor/terrasse_${DECORS[i % 3]}_paysage.webp');--pos:${[50, 30, 70][i % 3]}% 70%`} aria-label={`Vidéo : ${p.titre} (vignette)`} data-toast={fr('Ici, la vidéo se lancera au clic, sans cookie.')}>
+      {videos.map((p, i) => { const lien = lienVideo(p.youtube), Tag = lien ? 'a' : 'button'; return <li><Tag class="video" style={`--decor:url('/images/decor/terrasse_${DECORS[i % 3]}_paysage.webp');--pos:${[50, 30, 70][i % 3]}% 70%`} aria-label={lien ? `Voir la vidéo sur YouTube : ${p.titre} (nouvel onglet)` : `Vidéo : ${p.titre} (bientôt)`}
+        {...(lien ? {href: lien, target: '_blank', rel: 'noopener noreferrer'} : {type: 'button', 'data-toast': fr(VIDEO_BIENTOT)})}>
         <span class="video-img"></span><img class="video-chat" src={SERIES[p.s].img} alt="" loading="lazy">
         <span class="video-sous" aria-hidden="true">{motsVideo(p).split(' ').map(w => <span>{w}</span>)}</span>
         <span class="video-play"><svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z"/></svg></span>
-        <span class="video-meta">{futur(p) ? 'le ' + dateCourte(p.date) : '1:00'}</span>
-      </button><p class="video-titre">{fr(p.titre)}</p></li>)}
+        <span class="video-meta">{futur(p) ? 'le ' + dateCourte(p.date) : lien ? 'YouTube' : 'bientôt'}</span>
+      </Tag><p class="video-titre">{fr(p.titre)}</p></li>; })}
     </ul>
   </div>
 </section>

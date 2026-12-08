@@ -1,0 +1,64 @@
+---
+/* La bibliothèque des prompts testés : tous les prompts des articles déjà sortis, au même endroit.
+   Elle se remplit seule : chaque nouvel article avec un prompt y apparaît le jour de sa sortie. */
+import {getCollection} from 'astro:content';
+import Base from '../layouts/Base.astro';
+import '../styles/article.css';
+import '../styles/pages.css';
+import {CHAT, NIVEAUX} from '../data/calendrier';
+import {fr, dateCourte} from '../lib/texte';
+import {JOUR} from '../data/jour';
+import {tasses, nomOutil, promptHTML} from '../lib/tasses';
+
+const articles = (await getCollection('articles'))
+  .filter(a => a.data.date <= JOUR && a.data.prompt)
+  .sort((a, b) => b.data.date.localeCompare(a.data.date));
+const fiches = articles.map(({data: A}) => {
+  const ok = (A.tests?.resultats || []).filter(r => r.verdict === 'ok').map(r => nomOutil(r.outil));
+  return {A, ok, texte: [A.titre, A.sous_titre, A.chapo, A.prompt, NIVEAUX[A.niveau], ...ok].join(' ')};
+});
+const OUTILS = [...new Set(fiches.flatMap(f => f.ok))].sort();
+const LOUPE = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>';
+---
+<Base titre="Les prompts testés · Un café avec le chat" description="Tous les prompts du chat expert IA, testés sur ChatGPT, Gemini et Claude, prêts à copier. Du débutant à l’expert." courant="prompts">
+<main id="contenu">
+<section class="a-tete" aria-labelledby="titre">
+  <div class="a-tete-in">
+    <p class="fil"><a href="/">Accueil</a> › Les prompts testés</p>
+    <div class="a-infos">
+      <h1 id="titre">Les prompts testés</h1>
+      <p class="a-sous">{fr('Copie, colle, remplis les crochets. Chaque prompt a été essayé pour de vrai.')}</p>
+    </div>
+    <div class="a-chat"><p class="a-bulle">{fr('Je les ai tous goûtés. Ceux qui inventaient sont partis à la gamelle.')}</p><img src={CHAT('craie')} alt="Le chat expert IA, en pâte à modeler et sweat noir"></div>
+  </div>
+</section>
+
+<div class="p-corps">
+  <p class="p-intro">{fr('Les prompts de tous les articles, au même endroit. Le niveau en tasses te dit pour qui c’est fait, et la pastille verte sur quelle IA ça marche. Le lien t’emmène vers l’article complet, avec la méthode pas à pas.')}</p>
+
+  <div class="p-outils">
+    <label class="p-recherche"><span class="sr-only">Chercher un prompt</span><Fragment set:html={LOUPE} /><input id="recherche" type="search" placeholder="Chercher : promo, mail, résumé…" autocomplete="off"></label>
+    <fieldset class="p-chips"><legend>Niveau</legend>
+      <button class="p-chip" type="button" data-filtre="niveau" data-valeur="tous" aria-pressed="true">Tous</button>
+      {([1, 2, 3] as const).map(n => <button class="p-chip" type="button" data-filtre="niveau" data-valeur={String(n)} aria-pressed="false">{NIVEAUX[n]} <Fragment set:html={tasses(n)} /></button>)}
+    </fieldset>
+    {OUTILS.length > 1 && <fieldset class="p-chips"><legend>Marche sur</legend>
+      <button class="p-chip" type="button" data-filtre="outil" data-valeur="tous" aria-pressed="true">Toutes les IA</button>
+      {OUTILS.map(o => <button class="p-chip" type="button" data-filtre="outil" data-valeur={o} aria-pressed="false">{o}</button>)}
+    </fieldset>}
+  </div>
+  <p class="p-compte" id="compte" role="status" data-mots="prompt|prompts">{fiches.length} prompt{fiches.length > 1 ? 's' : ''}</p>
+
+  <div class="p-prompts">
+    {fiches.map(({A, ok, texte}) => <article class="carte-prompt" data-item data-niveau={String(A.niveau)} data-outils={ok.join('|')} data-texte={texte} aria-labelledby={`t-${A.slug}`}>
+      <p class="carte-meta"><span>{NIVEAUX[A.niveau]}</span><Fragment set:html={tasses(A.niveau)} /><span>{dateCourte(A.date)} {A.date.slice(0, 4)}</span>{ok.map(o => <span class="teste">✓ {o}</span>)}</p>
+      <h2 id={`t-${A.slug}`}><a href={`/articles/${A.slug}/`}>{fr(A.titre)}</a></h2>
+      <div class="prompt"><div class="prompt-tete"><span>Remplace les passages entre crochets</span><button class="copier" type="button" data-copier={`p-${A.slug}`}>Copier le prompt</button></div><pre id={`p-${A.slug}`} set:html={promptHTML(A.prompt!)}></pre></div>
+      <a class="lire" href={`/articles/${A.slug}/`}>Lire l’article et la méthode <span aria-hidden="true">›</span></a>
+    </article>)}
+  </div>
+  <p class="p-vide" id="vide" hidden>{fr('Aucun prompt ne correspond. Essaie un autre mot, ou ')}<button class="p-chip" type="button" data-raz>tout afficher</button></p>
+</div>
+</main>
+<script>import '../scripts/liste';</script>
+</Base>
