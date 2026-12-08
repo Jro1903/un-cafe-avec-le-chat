@@ -11,6 +11,17 @@
       "type": "Tuto",
       "min": 5,
       "slug": "black-friday-fausse-promo"
+    },
+    {
+      "id": 28,
+      "s": "ia",
+      "date": "2026-11-30",
+      "titre": "Bien donner un PDF à l'IA sans qu'elle invente la réponse",
+      "mot": "LIRE",
+      "niveau": 1,
+      "type": "Tuto",
+      "min": 5,
+      "slug": "donner-un-pdf-ia"
     }
   ]
 }

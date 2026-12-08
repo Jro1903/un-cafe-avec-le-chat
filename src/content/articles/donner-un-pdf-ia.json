@@ -1,0 +1,187 @@
+{
+ "slug": "donner-un-pdf-ia",
+ "serie": "ia",
+ "id": 28,
+ "date": "2026-11-30",
+ "titre": "Bien donner un PDF à l'IA sans qu'elle invente la réponse",
+ "sous_titre": "La méthode gratuite en un seul message pour ChatGPT, Gemini et Claude.",
+ "minutes": 5,
+ "mot_cle": "LIRE",
+ "video": {
+  "duree": "",
+  "decor": "soir"
+ },
+ "chapo": "Pour bien donner un PDF à l'IA sans qu'elle invente la réponse, mets tout dans le même message : ton PDF d'abord, le prompt de contrôle ensuite, et ta question tout en bas. D'après les guides officiels, c'est en bas que l'IA comprend le mieux ta demande. Cette méthode est gratuite.",
+ "chat_intro": "Tu as déjà eu l'impression que l'IA avait survolé ton PDF avant d'inventer la suite, comme moi devant la notice de ma fontaine à eau ?",
+ "phrase": "Pour bien donner un PDF à l'IA sans qu'elle invente, mets le fichier, le prompt et ta question tout en bas du même message.",
+ "resume": [
+  [
+   "Niveau",
+   "1 tasse : débutant"
+  ],
+  [
+   "Outil",
+   "ChatGPT, Gemini ou Claude (version gratuite)"
+  ],
+  [
+   "Temps",
+   "3 minutes"
+  ]
+ ],
+ "niveau": 1,
+ "probleme": "Une IA ne lit pas un PDF comme toi, ligne par ligne. Sur un long PDF, elle lit moins bien le milieu, comme quelqu'un qui parcourt un classeur en retenant surtout le début et la fin. Si une info lui échappe, elle peut inventer pour combler.",
+ "diagramme": {
+  "titre": "La méthode en 4 étapes dans un seul message",
+  "type": "etapes",
+  "blocs": [
+   {
+    "titre": "Ajoute ton PDF",
+    "texte": "Dépose ton document dans la discussion sans l'envoyer tout de suite."
+   },
+   {
+    "titre": "Colle le prompt",
+    "texte": "Place-le avant ta question pour forcer l'IA à citer les pages lues."
+   },
+   {
+    "titre": "Pose ta question en bas",
+    "texte": "Écris ta demande à la fin du message : l'IA la comprend mieux ici."
+   },
+   {
+    "titre": "Envoie et contrôle les pages citées",
+    "texte": "Envoie le message et vérifie que l'IA cite bien les pages."
+   }
+  ],
+  "chute": "L'IA cite chaque passage exact, ou écrit « Ce n'est pas dans le document »."
+ },
+ "seo": {
+  "titre": "Donner un PDF à l'IA sans qu'elle invente : la méthode",
+  "description": "Tu veux donner un PDF à l'IA sans qu'elle invente la réponse ? Découvre la méthode gratuite en 4 étapes pour ChatGPT, Gemini et Claude.",
+  "mot_cle": "donner un PDF à l'IA",
+  "variantes": [
+   "bien donner un PDF à l'IA",
+   "donner un document à l'IA",
+   "analyser un PDF avec l'IA"
+  ]
+ },
+ "avant": {
+  "outil": "ChatGPT, Gemini ou Claude (version gratuite)",
+  "cout": "Gratuit (avec limites d'envoi de fichiers)",
+  "temps": "3 minutes",
+  "materiel": "Un téléphone et ton PDF prêt"
+ },
+ "etapes": [
+  {
+   "titre": "Ajoute ton PDF dans le message",
+   "texte": "Ouvre ChatGPT, Gemini ou Claude en gratuit. Joins ton PDF dans la discussion, sans envoyer le message tout de suite.",
+   "resultat": "Le nom de ton PDF apparaît dans la zone de texte."
+  },
+  {
+   "titre": "Colle le prompt juste avant ta question",
+   "texte": "Copie le prompt ci-dessous, colle-le sous le fichier, remplace le premier crochet par le type de document.",
+   "resultat": "Le prompt s'affiche en entier : il demande les pages lues, un résumé en 5 lignes et la page de chaque réponse."
+  },
+  {
+   "titre": "Écris ta question tout en bas",
+   "texte": "Remplace le dernier crochet, tout en bas, par ta question. Selon les guides officiels d'Anthropic, de Google et d'OpenAI sur les longs documents, c'est là que l'IA la comprend le mieux.",
+   "resultat": "Un seul message contient ton PDF, le prompt et ta question tout en bas."
+  },
+  {
+   "titre": "Envoie et contrôle les pages citées",
+   "texte": "Envoie le message. Testé le 29/11/2026 sur un faux bail : tous les modèles ont répondu juste ou écrit « Ce n'est pas dans le document ».",
+   "resultat": "Tu vois ce que l'IA a vraiment lu, les passages exacts et 3 infos à ne pas rater."
+  }
+ ],
+ "depannage": [
+  {
+   "probleme": "Gemini ne donne pas toujours le numéro de page",
+   "solution": "Si ça cite le passage exact sans le numéro, demande-lui sur quelle page ce texte se trouve."
+  },
+  {
+   "probleme": "L'IA indique qu'une partie du PDF est illisible",
+   "solution": "C'est le rôle de l'étape 1 du prompt : elle te prévient si la limite d'envoi gratuite bloque le fichier. Découpe alors ton PDF."
+  }
+ ],
+ "conseil": {
+  "titre": "Ce qu'on n'envoie jamais à une IA",
+  "texte": [
+   "N'envoie jamais ta pièce d'identité, relevés bancaires, mots de passe, dossier médical, papiers des autres ni secrets du travail.",
+   "Pour le reste, cache ton nom, ton adresse et tes numéros avant d'envoyer le fichier."
+  ],
+  "chat": "Moi, mes relevés de croquettes, même mon vétérinaire ne les a jamais vus.",
+  "source": {
+   "nom": "support.google.com",
+   "url": "https://support.google.com/gemini/answer/13594961"
+  }
+ },
+ "exercice": "Prends un PDF public (notice ou règlement). Envoie-le avec le prompt et une question, puis ajoute une question piège pour vérifier que l'IA répond « Ce n'est pas dans le document ».",
+ "a_retenir": [
+  "Mets tout dans le même message : PDF d'abord, prompt ensuite, question tout en bas.",
+  "Exige les pages lues, les passages exacts et « Ce n'est pas dans le document » si l'info manque.",
+  "N'envoie aucun papier sensible et masque nom, adresse et numéros."
+ ],
+ "faq": [
+  {
+   "q": "Pourquoi l'IA invente-t-elle sur un long PDF ?",
+   "r": "Elle ne lit pas ligne par ligne comme toi : sur un long PDF, elle lit moins bien le milieu et peut inventer pour combler."
+  },
+  {
+   "q": "Mes fichiers envoyés restent-ils secrets ?",
+   "r": "Pas forcément : les échanges peuvent être relus par des humains ou servir à entraîner l'IA, selon les conditions d'utilisation de chaque plateforme."
+  },
+  {
+   "q": "Cette méthode est-elle gratuite ?",
+   "r": "Oui, elle marche en version gratuite sur ChatGPT, Gemini et Claude."
+  }
+ ],
+ "sources": [
+  {
+   "nom": "Guide Anthropic sur les longs contextes",
+   "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/long-context-tips"
+  },
+  {
+   "nom": "Guide Google Gemini sur les longs contextes",
+   "url": "https://ai.google.dev/gemini-api/docs/long-context"
+  },
+  {
+   "nom": "Guide OpenAI sur les longs documents",
+   "url": "https://developers.openai.com/cookbook/examples/gpt4-1_prompting_guide"
+  },
+  {
+   "nom": "Confidentialité Gemini (Google)",
+   "url": "https://support.google.com/gemini/answer/13594961"
+  },
+  {
+   "nom": "Données et entraînement des modèles (OpenAI)",
+   "url": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-train-models"
+  },
+  {
+   "nom": "Conditions grand public (Anthropic)",
+   "url": "https://www.anthropic.com/news/updates-to-our-consumer-terms"
+  }
+ ],
+ "ecrit_par": "Cerbère",
+ "prompt": "Je vais te donner un document : [type : contrat, PDF de cours, compte rendu, devis...].\nAvant de répondre :\n1. Dis-moi combien de pages ou de parties tu as réellement pu lire, et signale toute partie que tu n'as pas pu lire.\n2. Résume la structure du document en 5 lignes maximum.\nRègles pour ta réponse :\n- Appuie chaque affirmation sur le passage exact, avec la page ou la section entre parenthèses.\n- Si la réponse n'est pas dans le document, écris « Ce n'est pas dans le document », sans compléter avec tes connaissances.\n- Termine par les 3 informations du document que je risque de rater et qui comptent pour ma question.\nMa question, à laquelle tu réponds en te basant sur tout le document ci-dessus : [ta question]",
+ "outils": "Marche avec ChatGPT, Gemini et Claude en version gratuite, avec des limites d’envoi de fichiers selon l’offre.",
+ "tests": {
+  "date": "2026-11-29",
+  "cas": "un faux bail de 3 pages et trois questions (préavis, chat, internet)",
+  "resume": "Réponses justes avec les pages ou les passages exacts cités (Gemini ne cite pas toujours la page), et « Ce n’est pas dans le document » pour internet, absent du bail.",
+  "resultats": [
+   {
+    "outil": "ChatGPT",
+    "verdict": "ok",
+    "note": ""
+   },
+   {
+    "outil": "Gemini",
+    "verdict": "ok",
+    "note": ""
+   },
+   {
+    "outil": "Claude",
+    "verdict": "ok",
+    "note": ""
+   }
+  ]
+ }
+}
