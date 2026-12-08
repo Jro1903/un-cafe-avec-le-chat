@@ -1,6 +1,6 @@
 # Un café avec le chat
 
-Le site du chat expert IA en pâte à modeler : les articles des vidéos (conseils IA, du débutant à l'expert, en 1, 2 ou 3 tasses), les vidéos, le jeu « Grand Sieste Auto VI », le forum « Le comptoir » et « La newsletter du chat ».
+Le site du chat expert IA en pâte à modeler : les articles des vidéos (conseils IA, du débutant à l'expert, en 1, 2 ou 3 tasses), les vidéos, le forum « Le comptoir » et « La newsletter du chat ».
 
 Il est construit avec [Astro](https://astro.build) en site statique, et sera hébergé gratuitement sur Cloudflare Pages.
 

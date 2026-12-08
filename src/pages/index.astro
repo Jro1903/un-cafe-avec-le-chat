@@ -18,7 +18,6 @@ const motChat = (p: Post) => estNews(p) ? 'Les news IA qui comptent vraiment, et
 const PLATS = [
   {h: 'articles', nom: 'Articles', prix: '1 à 3 tasses', pose: 'montre', bulle: 'Chaque vidéo a son article : la méthode pas à pas, le prompt à copier, et pour qui c’est vraiment utile.'},
   {h: 'videos', nom: 'Vidéos', prix: '1 min', pose: 'joie', bulle: 'Une minute, un café, un conseil. Je suis encore meilleur en vidéo.'},
-  {h: 'jeu', nom: 'Le jeu', prix: 'gratuit', pose: 'taquin', bulle: 'Grand Sieste Auto VI. Mission : rentrer dormir sans se faire pincer par les corbeaux. Je suis né pour ce rôle.'},
   {h: 'comptoir', nom: 'Le Comptoir Forum', prix: 'tabouret libre', pose: 'clin', bulle: 'Le forum. Une table par niveau, et une pour tout le reste. Poliment : c’est moi qui tiens le bar.'},
   {h: 'habitues', nom: 'La newsletter du chat', prix: 'le dimanche', pose: 'amour', bulle: 'Le dimanche, je t’écris. Pas de spam : je suis un chat, pas un pigeon voyageur.'}
 ];
@@ -41,7 +40,7 @@ const dos = () => `<p class="dos-sur">La suggestion du jour · ${dateCourte(sugg
   <p class="dos-texte">${fr(motChat(suggestion))}</p>
   <div class="dos-actions"><a class="btn" href="${lienPost(suggestion) || '#articles'}">Lire l’article</a><button class="btn btn--clair" type="button" data-toast="${fr('Ici, la vidéo se lancera au clic, sans cookie.')}">Voir la vidéo</button></div>`;
 ---
-<Base titre="Un café avec le chat" description="Le café du chat expert IA, en pâte à modeler : des conseils IA en vidéo, du débutant à l’expert (1 à 3 tasses), leurs articles avec les prompts à copier, le jeu Grand Sieste Auto VI, le forum et la newsletter du chat." accueil evite="#articles">
+<Base titre="Un café avec le chat" description="Le café du chat expert IA, en pâte à modeler : des conseils IA en vidéo, du débutant à l’expert (1 à 3 tasses), leurs articles avec les prompts à copier, le forum et la newsletter du chat." accueil evite="#articles">
 <main id="contenu">
 <section class="hero" id="accueil" aria-labelledby="titre-site" data-moment="jour" data-jour={JOUR}>
   <div class="hero-bg" aria-hidden="true"><img id="decor" src="/images/decor/terrasse_jour_paysage.webp" alt=""></div>
@@ -53,7 +52,6 @@ const dos = () => `<p class="dos-sur">La suggestion du jour · ${dateCourte(sugg
         <div class="face avant">
           <div class="cadre">
             <div class="tableau">
-              <canvas class="dessin" aria-hidden="true"></canvas>
               <div class="tableau-contenu">
                 <p class="surtitre" id="surtitre">Terrasse ouverte · service continu</p>
                 <svg id="titre-craie" class="titre-craie" viewBox="0 0 820 232" aria-hidden="true" focusable="false">
@@ -67,19 +65,12 @@ const dos = () => `<p class="dos-sur">La suggestion du jour · ${dateCourte(sugg
                     {PLATS.map(p => <li><a class="plat" href={'#' + p.h} data-pose={p.pose} data-bulle={fr(p.bulle)}><span class="plat-cat">{p.nom}</span><span class="plat-pts" aria-hidden="true"></span><span class="plat-prix">{p.prix}</span></a></li>)}
                   </ol>
                 </nav>
-                <p class="astuce" aria-hidden="true">Psst : prends la craie, l’ardoise est à toi.</p>
               </div>
             </div>
           </div>
           <div class="rebord">
-            <button class="baton-craie" type="button" aria-label="Prendre la craie pour dessiner sur l’ardoise"></button>
             <button class="croquette-btn" type="button" aria-label="Donner une croquette au chat"><img src="/images/objets/objet_croquette.webp" alt="" width="44" height="34"></button>
-            <button class="eponge" type="button" aria-label="Effacer tes dessins de l’ardoise"></button>
           </div>
-        </div>
-        <div class="face arriere">
-          <div class="cadre"><div class="tableau dos" id="dos" set:html={dos()}></div></div>
-          <div class="rebord"><button class="croquette-btn" type="button" aria-label="Donner une croquette au chat"><img src="/images/objets/objet_croquette.webp" alt="" width="44" height="34"></button></div>
         </div>
       </div>
     </div>
@@ -91,12 +82,10 @@ const dos = () => `<p class="dos-sur">La suggestion du jour · ${dateCourte(sugg
     </div>
   </div>
   <button class="horloge" id="horloge" type="button" aria-label="Changer le moment de la journée (démonstration)"><b id="heure">--:--</b><span id="moment-txt">Terrasse ouverte</span></button>
-  <p class="indice" aria-hidden="true">Fais défiler : l’ardoise se retourne
-    <svg viewBox="0 0 18 22"><path d="M9 2v16M3 12l6 7 6-7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></p>
   <span class="baton" aria-hidden="true"></span>
 </section>
 
-<section class="suggestion-mob" aria-label="La suggestion du jour"><div class="dos" set:html={dos()}></div></section>
+<section class="suggestion" aria-label="La suggestion du jour"><div class="dos" set:html={dos()}></div></section>
 
 <section class="section articles" id="articles" aria-labelledby="t-articles">
   <div class="wrap">
@@ -146,37 +135,6 @@ const dos = () => `<p class="dos-sur">La suggestion du jour · ${dateCourte(sugg
         <span class="video-meta">{futur(p) ? 'le ' + dateCourte(p.date) : '1:00'}</span>
       </button><p class="video-titre">{fr(p.titre)}</p></li>)}
     </ul>
-  </div>
-</section>
-
-<section class="section jeu" id="jeu" aria-labelledby="t-jeu">
-  <div class="wrap jeu-grille">
-    <div class="toits" id="toits" role="img" aria-label="Aperçu du jeu vu de dessus : le chat court sur les toits jusqu’à la fenêtre de sa maison, poursuivi par un corbeau en képi">
-      <span class="toit-zinc"></span><span class="rue"></span><span class="toit-ardoise"></span>
-      <img class="sprite sp-antenne" src="/images/jeu/jeu_antenne.webp" alt="">
-      <img class="sprite sp-cheminee" src="/images/jeu/jeu_cheminee.webp" alt="">
-      <img class="sprite sp-fenetre" src="/images/jeu/jeu_fenetre_maison.webp" alt="">
-      <img class="sprite sp-croq" src="/images/jeu/jeu_bonus_croquettes.webp" alt="" style="left:36%;top:60%">
-      <img class="sprite sp-croq" src="/images/jeu/jeu_bonus_croquettes.webp" alt="" style="left:66%;top:30%">
-      <img class="sprite sp-pigeon" id="sp-pigeon" src="/images/jeu/jeu_pigeon_vol.webp" alt="">
-      <img class="sprite sp-chat" id="sp-chat" src="/images/jeu/jeu_chat_marche_a.webp" alt="">
-      <img class="sprite sp-corbeau" id="sp-corbeau" src="/images/jeu/jeu_corbeau_vol.webp" alt="">
-      <p class="hud"><span>CROQUETTES <b id="score">00</b></span><span class="etoiles" id="etoiles" aria-hidden="true">☆☆☆</span></p>
-    </div>
-    <div>
-      <div class="tete-section" style="margin-bottom:10px">
-        <div class="panneau"><h2 id="t-jeu" tabindex="-1"><span class="pn-cat">Le jeu</span><span class="pn-sous">sur les toits</span></h2></div>
-      </div>
-      <p class="titre-jeu">Grand Sieste <span style="white-space:nowrap">Auto VI</span><small>la course la plus lente de l’histoire du jeu vidéo</small></p>
-      <span class="gratuit">Gratuit</span>
-      <ul>
-        <li><img src="/images/jeu/jeu_fenetre_maison.webp" alt="">Ta mission : rejoindre la fenêtre de ta maison pour la sieste.</li>
-        <li><img src="/images/jeu/jeu_corbeau_pose.webp" alt="">La police du quartier ? Des corbeaux en képi. Ils ne rigolent pas.</li>
-        <li><img src="/images/jeu/jeu_chat_ami.webp" alt="">Des chats amis, des rivaux, des pigeons et des chauves-souris.</li>
-        <li><img src="/images/jeu/jeu_bonus_tasse.webp" alt="">Croquettes, pâté, coussins et un café pour tenir le coup.</li>
-      </ul>
-      <button class="btn" type="button" style="font-family:var(--f-titre);font-weight:400;font-size:1.4rem;padding:14px 36px" data-toast={fr('Le jeu est encore sur l’établi. Les corbeaux révisent leur code de la route.')}>Jouer</button>
-    </div>
   </div>
 </section>
 

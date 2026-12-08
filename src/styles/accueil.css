@@ -9,14 +9,9 @@
 .scene{position:relative;width:min(1220px,100%);z-index:2;perspective:1800px}
 .ardoise-intro{width:calc(100% - clamp(150px,17vw,250px));transform-style:preserve-3d}
 .ardoise{position:relative;transform-style:preserve-3d}
-.face{backface-visibility:hidden;-webkit-backface-visibility:hidden}
 .face.avant{position:relative}
-.face.arriere{position:absolute;inset:0;transform:rotateY(180deg)}
-.ardoise.retournee .face.avant{pointer-events:none}
-.ardoise:not(.retournee) .face.arriere{pointer-events:none}
 .cadre{position:relative;height:100%;padding:clamp(10px,1.5vw,22px);border-radius:16px;background-color:var(--bois);background-image:linear-gradient(135deg,rgba(255,255,255,.14),transparent 35%,rgba(0,0,0,.28)),var(--grain-bois);box-shadow:0 46px 80px -34px rgba(0,0,0,.8),0 14px 26px -12px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.28),inset 0 -2px 0 rgba(0,0,0,.4)}
 .tableau{position:relative;height:100%;overflow:hidden;border-radius:6px;background-color:var(--ardoise);background-image:radial-gradient(ellipse 60% 50% at 26% 20%,rgba(255,255,255,.075),transparent 70%),radial-gradient(ellipse 50% 45% at 78% 80%,rgba(255,255,255,.05),transparent 70%),var(--bruit);box-shadow:inset 0 0 0 2px rgba(0,0,0,.45),inset 0 0 90px rgba(0,0,0,.6);padding:clamp(16px,3vh,38px) clamp(16px,4vw,60px) clamp(22px,3.4vh,40px);color:var(--craie)}
-.dessin{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair}
 .tableau-contenu{position:relative;pointer-events:none}
 .tableau-contenu a,.tableau-contenu button{pointer-events:auto}
 .surtitre{display:flex;align-items:center;gap:14px;justify-content:center;margin:0;font-weight:800;font-size:.74rem;letter-spacing:.22em;text-transform:uppercase;color:rgba(244,241,232,.72)}
@@ -39,20 +34,13 @@
 .plat:hover .plat-trait path,.plat:focus-visible .plat-trait path{stroke-dashoffset:0}
 .plat:hover .plat-cat,.plat:focus-visible .plat-cat{color:var(--craie-orange)}
 .plat:focus-visible{outline:2px dashed var(--craie);outline-offset:2px}
-.astuce{margin:clamp(6px,1.4vh,14px) 0 0;text-align:center;font-weight:700;font-size:.85rem;color:rgba(244,241,232,.6)}
 .rebord{position:absolute;left:12%;right:12%;bottom:-15px;height:17px;border-radius:0 0 9px 9px;background-color:#5a341b;background-image:var(--grain-bois);box-shadow:0 10px 16px -6px rgba(0,0,0,.65),inset 0 2px 0 rgba(255,255,255,.15);display:flex;justify-content:center;align-items:flex-end;gap:18px}
 .rebord button{position:relative;top:-8px;border:0;background:none;padding:0;cursor:pointer;height:26px}
-.baton-craie{width:46px}
-.baton-craie::before{content:"";position:absolute;left:4px;right:4px;bottom:3px;height:9px;border-radius:3px;background:var(--craie);box-shadow:0 2px 2px rgba(0,0,0,.45);transition:transform .25s}
-.baton-craie:hover::before{transform:translateY(-4px) rotate(-6deg)}
-.eponge{width:66px}
-.eponge::before{content:"";position:absolute;left:3px;right:3px;bottom:3px;height:11px;border-radius:3px;background:#3b3b3e;box-shadow:inset 0 -3px 0 rgba(0,0,0,.4)}
-.eponge::after{content:"";position:absolute;left:3px;right:3px;bottom:14px;height:9px;border-radius:4px 4px 2px 2px;background:#a77a4f;box-shadow:inset 0 2px 0 rgba(255,255,255,.25)}
 .croquette-btn{width:44px;height:34px!important;top:-18px!important;display:none}
 .croquette-btn img{width:44px;filter:drop-shadow(0 3px 3px rgba(0,0,0,.5))}
 .boude .croquette-btn{display:block;animation:sautille 1.1s ease-in-out infinite}
 @keyframes sautille{50%{transform:translateY(-6px) rotate(-8deg)}}
-/* Le dos de l'ardoise : la suggestion du jour */
+/* La suggestion du jour, sous l'ardoise */
 .dos{display:grid;place-content:center;justify-items:center;text-align:center;gap:10px;padding-inline:clamp(20px,5vw,70px)}
 .dos p{margin:0}
 .dos-sur{font-weight:800;letter-spacing:.2em;text-transform:uppercase;font-size:.8rem;color:var(--craie-jaune)}
@@ -77,11 +65,9 @@
 .horloge{position:absolute;left:16px;bottom:16px;z-index:6;display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;border:1.5px solid rgba(244,241,232,.4);background:rgba(18,24,26,.55);backdrop-filter:blur(6px);color:var(--craie);font-weight:800;font-size:.85rem;cursor:pointer}
 .horloge:hover{border-color:var(--craie)}
 .horloge b{font-variant-numeric:tabular-nums}
-.indice{position:absolute;left:0;right:0;bottom:20px;z-index:6;display:flex;justify-content:center;align-items:center;gap:8px;margin:0;font-weight:800;font-size:.86rem;color:var(--craie);text-shadow:0 2px 8px rgba(0,0,0,.6);pointer-events:none}
-.indice svg{width:18px;height:22px;animation:descend 1.6s ease-in-out infinite}
-@keyframes descend{50%{transform:translateY(5px)}}
 .baton{position:fixed;left:0;top:0;width:34px;height:9px;border-radius:3px;background:linear-gradient(#fff,#d9d4c8);box-shadow:0 3px 4px rgba(0,0,0,.45);z-index:70;opacity:0;pointer-events:none;transform-origin:0 50%}
-.suggestion-mob{display:none}
+.suggestion{background:var(--ardoise);background-image:var(--bruit);color:var(--craie);padding:34px 16px 40px;border-bottom:8px solid var(--bois)}
+.suggestion .dos{padding-block:0}
 
 /* ---------- Sections ---------- */
 .section{position:relative;padding:clamp(64px,9vw,120px) 16px}
@@ -151,27 +137,6 @@
 .video:hover .video-img,.video:focus-visible .video-img{transform:scale(1.07)}
 .video:hover .video-chat,.video:focus-visible .video-chat{transform:translateY(-6%)}
 
-/* Le jeu : les toits vus de dessus */
-.jeu{background:radial-gradient(ellipse at 28% 18%,#1f5244,var(--vert-nuit) 70%);color:var(--creme-clair)}
-.jeu .chapo{color:#e2d8c6}
-.jeu-grille{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:center}
-.toits{position:relative;aspect-ratio:4/3;border-radius:20px;overflow:hidden;border:6px solid var(--encre);box-shadow:0 34px 50px -28px rgba(0,0,0,.8);background:url("/images/jeu/jeu_texture_tuiles.webp") 0 0/22% auto}
-.toits::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 50%,transparent 55%,rgba(0,0,0,.35))}
-.toit-zinc{position:absolute;left:0;top:0;width:44%;height:52%;background:url("/images/jeu/jeu_texture_zinc.webp") 0 0/50% auto;box-shadow:6px 6px 0 rgba(0,0,0,.25)}
-.toit-ardoise{position:absolute;right:0;bottom:0;width:40%;height:46%;background:url("/images/jeu/jeu_texture_ardoise.webp") 0 0/55% auto;box-shadow:-6px -6px 0 rgba(0,0,0,.25)}
-.rue{position:absolute;left:44%;top:0;width:12%;height:100%;background:url("/images/jeu/jeu_texture_rue.webp") 0 0/100% auto;box-shadow:inset 8px 0 10px rgba(0,0,0,.35),inset -8px 0 10px rgba(0,0,0,.35)}
-.sprite{position:absolute;transform:translate(-50%,-50%);will-change:transform}
-.sp-chat{width:12%}.sp-corbeau{width:15%}.sp-pigeon{width:10%}.sp-fenetre{width:17%;left:84%;top:18%}.sp-cheminee{width:11%;left:20%;top:76%}.sp-antenne{width:10%;left:30%;top:22%}.sp-croq{width:6%}
-.hud{position:absolute;left:10px;top:10px;z-index:3;display:flex;gap:8px;font:800 .7rem/1 var(--f-texte);letter-spacing:.08em}
-.hud span{background:rgba(0,0,0,.6);color:#ffe2b0;padding:6px 9px;border-radius:8px}
-.hud .etoiles{color:#ffd35a}
-.titre-jeu{margin:0;font-family:var(--f-titre);font-weight:400;font-size:clamp(2.2rem,1.4rem + 3vw,3.8rem);line-height:.98;color:var(--craie-orange)}
-.titre-jeu small{display:block;font-size:.42em;color:var(--creme-clair);letter-spacing:.04em}
-.gratuit{display:inline-block;margin:14px 0 6px;padding:4px 12px;border-radius:8px;background:var(--craie-jaune);color:var(--encre);font-weight:800;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;transform:rotate(-2deg)}
-.jeu ul{margin:16px 0 26px;padding:0;list-style:none;display:grid;gap:10px;color:#e2d8c6;font-weight:600}
-.jeu li{display:flex;gap:12px;align-items:center}
-.jeu li img{width:42px;flex:none}
-
 /* Le comptoir */
 .comptoir{background:var(--vert-table);color:var(--creme-clair)}
 .comptoir .chapo{color:#dfe8e2}
@@ -216,7 +181,6 @@
   .hero{place-items:start center;padding:20px 16px 210px}
   .ardoise-intro{width:100%}
   .tableau{padding:18px 14px 22px}
-  .astuce,.rebord .eponge,.rebord .baton-craie,.indice{display:none}
   .rebord{left:30%;right:30%}
   .surtitre{letter-spacing:.1em;font-size:.66rem;gap:8px}
   .surtitre::before,.surtitre::after{width:14px}
@@ -231,17 +195,9 @@
   .gauche .bulle::after{left:-8px;right:auto;border-width:10px 12px 0 0;border-color:transparent var(--creme-clair) transparent transparent}
   .bulle-texte{font-size:.86rem}
   .horloge{bottom:14px;font-size:.78rem;padding:6px 12px}
-  .dessin{pointer-events:none}
-  .face.arriere{display:none}
-  .suggestion-mob{display:block;background:var(--ardoise);background-image:var(--bruit);color:var(--craie);padding:34px 16px 40px;border-bottom:8px solid var(--bois)}
-  .suggestion-mob .dos{padding:0}
-  .jeu-grille,.habitues-grille{grid-template-columns:1fr}
+  .habitues-grille{grid-template-columns:1fr}
   .comptoir-tete{grid-template-columns:1fr}
   .comptoir-chat{width:120px;justify-self:end;margin-top:-10px}
   .news{grid-template-columns:1fr 96px}
   .news img{width:80px}
-}
-@media (prefers-reduced-motion:reduce){
-  .face.arriere{display:none}
-  .suggestion-mob{display:block;background:var(--ardoise);color:var(--craie);padding:34px 16px 40px}
 }

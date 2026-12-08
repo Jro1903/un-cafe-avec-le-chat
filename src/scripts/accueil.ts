@@ -1,6 +1,6 @@
 // @ts-nocheck
 /* Accueil : le chat (poses, caresse, griffe, bouderie, croquette), le café à l'heure réelle, l'ardoise,
-   les filtres et la pagination des articles, le teaser du jeu, la carte de fidélité. */
+   les filtres et la pagination des articles, la carte de fidélité. */
 import gsap from 'gsap';
 import {ScrollTrigger} from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
@@ -266,35 +266,12 @@ addEventListener('scroll', () => {
 }, {passive:true});
 
 /* ---------- Barre ---------- */
-const barre = $('#barre'), IDS = ['articles','videos','jeu','comptoir','habitues'];
+const barre = $('#barre'), IDS = ['articles','videos','comptoir','habitues'];
 if (G){
   ScrollTrigger.create({trigger:'#articles', start:'top 75%', refreshPriority:-1, onEnter:() => barre.classList.remove('cachee'), onLeaveBack:() => { barre.classList.add('cachee'); fermeMenu(); }});
   IDS.forEach(id => ScrollTrigger.create({trigger:'#' + id, start:'top 50%', end:'bottom 50%', refreshPriority:-1, onToggle:s => { if (!s.isActive) return;
     $$('.barre a[href^="#"]').forEach(a => a.getAttribute('href') === '#' + id ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')); }}));
 } else barre.classList.remove('cachee');
-
-/* ---------- Dessin à la craie ---------- */
-const dessin = $('.dessin'), ctx = dessin.getContext('2d');
-let trace = null, aDessine = false;
-function tailleDessin(){ const r = dessin.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2); dessin.width = r.width * d; dessin.height = r.height * d; ctx.setTransform(d, 0, 0, d, 0, 0); }
-tailleDessin(); new ResizeObserver(tailleDessin).observe(dessin);
-const rnd = n => (Math.random() - .5) * n;
-function craieTrait(x0, y0, x1, y1){
-  ctx.strokeStyle = '#F4F1E8'; ctx.lineCap = 'round';
-  for (let i = 0; i < 4; i++){ ctx.globalAlpha = .22 + Math.random() * .35; ctx.lineWidth = 1.5 + Math.random() * 3; ctx.beginPath(); ctx.moveTo(x0 + rnd(2.5), y0 + rnd(2.5)); ctx.lineTo(x1 + rnd(2.5), y1 + rnd(2.5)); ctx.stroke(); }
-  ctx.globalAlpha = 1; const dist = Math.hypot(x1 - x0, y1 - y0);
-  for (let k = 0; k < dist; k++){ const t = Math.random(); ctx.clearRect(x0 + (x1 - x0) * t + rnd(5), y0 + (y1 - y0) * t + rnd(5), 1.3, 1.3); }
-}
-dessin.addEventListener('pointerdown', e => { if (e.pointerType === 'touch') return; const r = dessin.getBoundingClientRect(); trace = {x:e.clientX - r.left, y:e.clientY - r.top}; dessin.setPointerCapture(e.pointerId); });
-dessin.addEventListener('pointermove', e => { if (!trace) return; const r = dessin.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top; craieTrait(trace.x, trace.y, x, y); trace = {x, y}; if (Math.random() < .25) dust(e.clientX, e.clientY, 1); });
-const finTrait = () => { if (!trace) return; trace = null; if (!aDessine && etat === 'calme'){ aDessine = true; setPose('joie'); say('Pas mal ! Je l’encadre ? Ah non, c’est déjà fait.'); } };
-dessin.addEventListener('pointerup', finTrait); dessin.addEventListener('pointercancel', finTrait);
-$('.baton-craie').addEventListener('click', () => { if (etat !== 'calme') return; setPose('craie'); say('La craie est à toi. Dessine sur l’ardoise, je ne dirai rien au patron. C’est moi, le patron.'); });
-$('.eponge').addEventListener('click', () => {
-  const fin = () => { ctx.clearRect(0, 0, dessin.width, dessin.height); dessin.style.opacity = ''; };
-  if (G && !RM) gsap.to(dessin, {opacity:0, duration:.5, onComplete:fin}); else fin();
-  if (etat === 'calme'){ setPose('reflexion'); say('Coup d’éponge. Table rase, esprit clair.'); } aDessine = false;
-});
 
 /* ---------- Démarrage : moment de la journée et bouderie mémorisée ---------- */
 appliqueMoment(moment, false);
@@ -339,7 +316,7 @@ function intro(){
   tl.to(baton, {autoAlpha:0, y:'+=40', duration:.3}, t1)
     .set('.plat', {clearProps:'clipPath'}, t1)
     .add(() => { if (etat === 'calme' && pose === 'craie'){ setPose(base, {force:true}); say(MOMENTS[moment].dit); } }, t1)
-    .from(['.astuce', '.rebord', '.indice', '.horloge'], {autoAlpha:0, y:8, duration:.5, stagger:.1}, t1 + .2);
+    .from(['.rebord', '.horloge'], {autoAlpha:0, y:8, duration:.5, stagger:.1}, t1 + .2);
   const accel = () => { if (tl.progress() < 1) tl.timeScale(4); ['pointerdown','keydown','wheel','touchstart'].forEach(ev => removeEventListener(ev, accel)); };
   ['pointerdown','keydown','wheel','touchstart'].forEach(ev => addEventListener(ev, accel, {passive:true}));
 }
@@ -351,52 +328,8 @@ const px = {bg:gsap.quickTo('.hero-bg', 'x', {duration:1.2, ease:'power3'}), by:
   ry:gsap.quickTo('.ardoise-intro', 'rotationY', {duration:1.4, ease:'power3'}), rx:gsap.quickTo('.ardoise-intro', 'rotationX', {duration:1.4, ease:'power3'})};
 addEventListener('pointermove', e => { if (!heroVisible) return; const nx = e.clientX / innerWidth - .5, ny = e.clientY / innerHeight - .5; px.bg(nx * -18); px.by(ny * -12); px.ry(nx * 3); px.rx(ny * -2); }, {passive:true});
 
-/* L'ardoise se retourne au défilement et montre la suggestion du jour (bureau et tablette) */
-gsap.matchMedia().add('(min-width: 768px)', () => {
-  let n0 = 0; const ard = $('#ardoise');
-  const tl = gsap.timeline({scrollTrigger:{trigger:'#accueil', start:'top top', end:'+=120%', pin:true, scrub:.8,
-    onUpdate: s => {
-      const p = s.progress, n = p < .12 ? 0 : p < .5 ? 1 : 2;
-      ard.classList.toggle('retournee', p >= .5);
-      if (n === n0 || etat !== 'calme') return; n0 = n;
-      if (n === 0){ setPose(base === 'dort' ? 'repos' : base); say(MOMENTS[moment].dit); }
-      if (n === 1){ setPose('surprise'); say('Ho ! Ça tourne ! Tiens bien ta tasse.'); }
-      if (n === 2){ setPose('montre'); say('Derrière l’ardoise, il y a la suggestion du jour. Elle change tous les jours, comme mon humeur.'); }
-    }}});
-  tl.to('.ardoise', {rotateY:-180, duration:1, ease:'power2.inOut'}, .1)
-    .to('.ardoise', {scale:.92, duration:.5, ease:'sine.inOut', yoyo:true, repeat:1}, .1)
-    .to('.indice', {autoAlpha:0, duration:.15}, 0)
-    .to('.hero-bg img', {scale:1.14, duration:1.3, ease:'none'}, 0)
-    .to('.chat-zone', {y:-14, duration:.5, yoyo:true, repeat:1, ease:'sine.inOut'}, .1)
-    .to({}, {duration:.55});
-});
-
 /* Panneaux de section qui basculent */
 $$('.panneau').forEach(p => gsap.from(p, {rotateX:-100, transformPerspective:900, duration:1.4, ease:'elastic.out(1,.45)', scrollTrigger:{trigger:p, start:'top 88%', toggleActions:'play none none reverse'}}));
-
-/* Le teaser du jeu : le chat traverse les toits jusqu'à sa fenêtre, le corbeau le poursuit */
-const spC = $('#sp-chat'), spK = $('#sp-corbeau'), spP = $('#sp-pigeon'), toits = $('#toits'), score = $('#score'), etoiles = $('#etoiles');
-let pas = 0; const marche = setInterval(() => { if (!jeu.isActive()) return; pas ^= 1; spC.src = V + 'jeu/jeu_chat_marche_' + (pas ? 'b' : 'a') + '.webp'; }, 170);
-const jeu = gsap.timeline({repeat:-1, paused:true, defaults:{ease:'none'}});
-jeu.set(spC, {left:'12%', top:'86%', rotation:0, scale:1, autoAlpha:1}).set(spK, {left:'-10%', top:'60%', rotation:90}).set(spP, {left:'70%', top:'110%', rotation:0})
-   .set('.sp-croq', {autoAlpha:1, scale:1}).call(() => { score.textContent = '00'; etoiles.textContent = '☆☆☆'; })
-   .to(spC, {left:'36%', top:'60%', rotation:40, duration:1.6})
-   .to(spK, {left:'26%', top:'72%', rotation:60, duration:1.6}, '<')
-   .call(() => { gsap.to($$('.sp-croq')[0], {scale:0, duration:.2}); score.textContent = '05'; })
-   .to(spC, {rotation:80, duration:.2})
-   .call(() => { spC.src = V + 'jeu/jeu_chat_saut.webp'; etoiles.textContent = '★☆☆'; })
-   .to(spC, {left:'62%', top:'36%', rotation:52, scale:1.25, duration:.9, ease:'power1.inOut'})
-   .to(spC, {scale:1, duration:.15})
-   .to(spK, {left:'52%', top:'52%', rotation:40, duration:1.2}, '<-.6')
-   .to(spP, {left:'78%', top:'-15%', rotation:-10, duration:2.4}, '<')
-   .call(() => { gsap.to($$('.sp-croq')[1], {scale:0, duration:.2}); score.textContent = '10'; })
-   .to(spC, {left:'84%', top:'20%', rotation:20, duration:1.2})
-   .to(spK, {left:'110%', top:'-10%', rotation:-30, duration:1.4}, '<')
-   .call(() => { spC.src = V + 'jeu/jeu_chat_dort.webp'; etoiles.textContent = '☆☆☆'; })
-   .to(spC, {scale:.75, rotation:0, duration:.3})
-   .to({}, {duration:1.6})
-   .to(spC, {autoAlpha:0, duration:.3});
-ScrollTrigger.create({trigger:toits, start:'top bottom', end:'bottom top', onToggle:s => s.isActive ? jeu.play() : jeu.pause()});
 
 Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 1500))]).then(() => { intro(); ScrollTrigger.refresh(); });
 addEventListener('load', () => ScrollTrigger.refresh());
