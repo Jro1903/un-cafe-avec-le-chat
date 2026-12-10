@@ -11,7 +11,8 @@ import {JOUR} from '../data/jour';
 import {tasses, nomOutil, promptHTML} from '../lib/tasses';
 
 const articles = (await getCollection('articles'))
-  .filter(a => a.data.date <= JOUR && a.data.prompt)
+  // seulement les prompts vraiment testés (au moins une IA « ça marche ») : la page dit « chaque prompt a été essayé pour de vrai »
+  .filter(a => a.data.date <= JOUR && a.data.prompt && a.data.tests?.resultats.some(r => r.verdict === 'ok'))
   .sort((a, b) => b.data.date.localeCompare(a.data.date));
 const fiches = articles.map(({data: A}) => {
   const ok = (A.tests?.resultats || []).filter(r => r.verdict === 'ok').map(r => nomOutil(r.outil));

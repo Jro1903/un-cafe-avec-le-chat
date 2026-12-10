@@ -136,7 +136,7 @@ const dmTexte = A.mot_cle ? `Tu as commenté « ${A.mot_cle} » ? Bien joué. Vo
     {A.sources?.length && <p class="sources-a"><b>Sources :</b> {A.sources.map((s, i) => <>{i > 0 && ' · '}{s.url ? <a href={s.url} target="_blank" rel="noopener noreferrer nofollow">{s.nom}</a> : s.nom}</>)}</p>}
     <nav class="mots-lexique" aria-labelledby="t-lexique"><h2 id="t-lexique">{motsLexique.length ? 'Les mots de l’article, sans jargon' : 'Un mot t’échappe ?'}</h2>
       {motsLexique.length > 0 && <ul>{motsLexique.map(m => <li><a href={`/lexique/#${m.slug}`}>{m.mot}</a></li>)}</ul>}
-      <p class="liens-lex"><a href="/lexique/">Tout le lexique de l’IA <span aria-hidden="true">›</span></a>{A.prompt && <a href="/prompts/">Tous les prompts testés <span aria-hidden="true">›</span></a>}</p></nav>
+      <p class="liens-lex"><a href="/lexique/">Tout le lexique de l’IA <span aria-hidden="true">›</span></a>{A.prompt && A.tests?.resultats.some(r => r.verdict === 'ok') && <a href="/prompts/">Tous les prompts testés <span aria-hidden="true">›</span></a>}</p></nav>
     <div class="fin">
       <div class="mot-chat"><img src={CHAT(POSE.fin)} alt="" loading="lazy"><p>{fr(motFin)}</p></div>
       <div class="fin-actions"><button class="btn" type="button" id="partager">Partager l’article</button><a class="btn btn--clair" href="/#comptoir">Aller au Comptoir Forum</a></div>
