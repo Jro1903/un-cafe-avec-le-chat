@@ -25,11 +25,12 @@
       "id": 71,
       "s": "ia",
       "date": "2026-12-10",
-      "titre": "Les dots de ChatGPT : un assistant qui travaille sans toi",
-      "mot": "LES",
-      "min": 5,
+      "titre": "Comment écrire un brief pour un dot ChatGPT qui travaille la nuit ?",
+      "mot": "COMMENT",
+      "min": 9,
       "niveau": 3,
-      "type": "Tuto"
+      "type": "Tuto",
+      "slug": "brief-dot-chatgpt"
     },
     {
       "id": 72,
