@@ -1,0 +1,174 @@
+{
+  "slug": "brief-dot-chatgpt",
+  "serie": "ia",
+  "id": 71,
+  "date": "2026-12-10",
+  "titre": "Comment écrire un brief pour un dot ChatGPT qui travaille la nuit ?",
+  "sous_titre": "Niveau expert · 3 tasses : transforme une idée floue en mission de recherche que tu peux contrôler au réveil.",
+  "minutes": 9,
+  "mot_cle": "",
+  "video": {
+    "duree": "",
+    "decor": "soir"
+  },
+  "mots_couleur": [
+    "brief",
+    "dot ChatGPT"
+  ],
+  "chapo": "Pour écrire un brief pour un dot ChatGPT, fixe en sept points le travail à faire, le résultat attendu et les limites à respecter. Donne-lui une recherche sur des pages publiques à mener cette nuit sur son ordinateur cloud, puis vérifie le tableau et corrige la mission dans le journal d’activité.",
+  "chat_intro": "Pendant que je dors, mon dot cherche ; au réveil, c’est encore moi qui tranche.",
+  "phrase": "Donne à ton dot ChatGPT un brief en sept points le soir et juge son travail au réveil sur le tableau que tu lui as demandé.",
+  "resume": [
+    [
+      "Niveau",
+      "3 tasses : expert"
+    ],
+    [
+      "Outil",
+      "ChatGPT Plus avec l’accès aux dots sur ton compte personnel. Si tu n’as pas encore configuré ton dot, passe par la page des dots depuis un navigateur sur ordinateur et suis les indications de configuration."
+    ],
+    [
+      "Temps",
+      "Prépare le brief avant de te coucher. Dans l’exemple, la recherche se fait pendant la nuit et le tableau est demandé pour huit heures. Garde un moment au réveil pour vérifier les liens : l’heure est une échéance demandée, pas une garantie de livraison."
+    ]
+  ],
+  "niveau": 3,
+  "probleme": "« Aide-moi à lancer ma boutique de bougies en ligne » appelle une liste d’idées, pas une comparaison qui permet de décider. La demande ne dit pas combien de pistes retenir ni comment distinguer un prix repéré sur une page d’un coût encore inconnu. Un dot ChatGPT a le temps, un navigateur cloud et une mémoire pour suivre une mission entre deux échanges, mais ne peut pas deviner sur quels critères tu départageras les options. Le brief rend ces critères explicites avant que la recherche démarre.",
+  "diagramme": {
+    "titre": "En un coup d’œil : de l’idée floue au tableau de décision",
+    "type": "etapes",
+    "blocs": [
+      {
+        "titre": "Définis le livrable",
+        "texte": "Fixe la tâche, le critère de fin et les colonnes du tableau."
+      },
+      {
+        "titre": "Cadre la mission",
+        "texte": "Indique les accès, l’horaire, les interdits et les alertes, puis envoie."
+      },
+      {
+        "titre": "Vérifie le tableau",
+        "texte": "Dans le journal, ouvre la tâche et contrôle les cinq approches et leurs sources."
+      },
+      {
+        "titre": "Corrige la suite",
+        "texte": "Corrige la tâche et précise les règles à garder pour les prochaines missions."
+      }
+    ],
+    "chute": "Le dot prépare la comparaison ; tu gardes la décision."
+  },
+  "seo": {
+    "titre": "Brief pour un dot ChatGPT : déléguer une nuit de recherche",
+    "description": "Un chatbot te rend une liste vague ? Écris un brief pour un dot ChatGPT, cadre sa recherche de nuit et vérifie au réveil que son tableau est exploitable.",
+    "mot_cle": "brief pour un dot ChatGPT",
+    "variantes": [
+      "comment briefer un dot ChatGPT",
+      "donner une mission de nuit à un dot ChatGPT",
+      "faire travailler un dot ChatGPT la nuit"
+    ]
+  },
+  "avant": {
+    "outil": "ChatGPT Plus avec l’accès aux dots sur ton compte personnel. Si tu n’as pas encore configuré ton dot, passe par la page des dots depuis un navigateur sur ordinateur et suis les indications de configuration.",
+    "cout": "ChatGPT Plus est un abonnement payant. Le dot y est inclus lorsqu’il est disponible sur ton compte, avec une limite quotidienne d’utilisation. Ne prévois aucun achat pour la mission elle-même.",
+    "temps": "Prépare le brief avant de te coucher. Dans l’exemple, la recherche se fait pendant la nuit et le tableau est demandé pour huit heures. Garde un moment au réveil pour vérifier les liens : l’heure est une échéance demandée, pas une garantie de livraison.",
+    "materiel": "Pour comparer des solutions accessibles sur des pages publiques, pas besoin de connecter ta messagerie, ton ordinateur personnel ou un moyen de paiement. Prépare seulement la question à trancher et les critères que tu veux comparer."
+  },
+  "etapes": [
+    {
+      "titre": "Définis le livrable",
+      "texte": "Écris d’abord trois éléments du brief : la **tâche**, le **critère de fin** et le **format du rendu**. Pour la tâche, demande de comparer cinq façons de lancer ta boutique de bougies en ligne, pas de lancer la boutique. Pour le critère de fin, demande cinq approches distinctes, chacune avec ses coûts, ses avantages, ses inconvénients et ses sources. Pour le format, demande un tableau avec une ligne par approche et des colonnes identiques pour pouvoir les comparer. Si un coût manque, demande de le signaler au lieu de le deviner.",
+      "resultat": "En relisant ton brouillon, tu peux dire exactement ce que le dot doit rendre et reconnaître un tableau incomplet, même s’il est bien présenté."
+    },
+    {
+      "titre": "Cadre la mission",
+      "texte": "Complète les quatre autres points : **accès, horaire, interdits et alertes**. Limite les accès aux pages publiques que le navigateur cloud peut consulter. Pour l’horaire, demande une recherche cette nuit et un rendu à huit heures ; précise ton fuseau si l’heure risque d’être ambiguë. Pour les interdits, écris de ne rien payer, de ne rien publier et de ne créer aucun compte. Pour les alertes, demande de te signaler un blocage qui empêche la comparaison, plutôt que d’élargir les accès. Envoie le brief dans la conversation avec ton dot.",
+      "resultat": "La conversation affiche le brief envoyé. L’échéance, les actions interdites et le cas qui doit déclencher une alerte figurent dans le même message que la mission."
+    },
+    {
+      "titre": "Vérifie le tableau",
+      "texte": "Au réveil, touche le nom ou l’avatar du dot dans l’application ChatGPT pour afficher le suivi de ses tâches. Sur ordinateur, sélectionne l’avatar en haut de la conversation pour ouvrir **Activité**. Ouvre ensuite la tâche concernée. Regarde d’abord si le travail est terminé ou s’il attend une décision. Si le tableau est là, compare son contenu à ton critère de fin : cinq options réellement différentes, des pour et des contre, des coûts et des liens. Ouvre les sources des options que tu envisages vraiment. Un lien vers une offre ne prouve pas à lui seul que le tarif correspond à ce dont ta boutique a besoin.",
+      "resultat": "Tu as sous les yeux soit le tableau et ses sources à contrôler, soit l’état de la tâche qui te montre ce qui reste à faire ou à décider."
+    },
+    {
+      "titre": "Corrige la suite",
+      "texte": "Dès le deuxième jour, repars de la tâche concernée dans le journal d’activité et écris ta correction là où le dot a travaillé. Nomme l’écart et le résultat attendu : si des coûts de nature différente sont mélangés, demande de séparer les frais de départ des frais récurrents. Si cette règle doit valoir au-delà du tableau en cours, dis-le au dot dans la conversation pour en faire une instruction personnelle. Distingue ce qu’il peut faire seul, ce qui demande ton accord et ce que tu bloques.",
+      "resultat": "La correction apparaît dans la tâche. Tu peux ensuite relire le tableau corrigé et vérifier, lors d’une autre mission, que le dot applique bien la règle que tu veux conserver."
+    }
+  ],
+  "depannage": [
+    {
+      "probleme": "Le tableau présente plusieurs fois la même approche sous des noms différents.",
+      "solution": "Retourne dans la tâche et indique quelles lignes font doublon. Demande de les regrouper et de compléter jusqu’à cinq approches distinctes, sans changer les colonnes du tableau."
+    },
+    {
+      "probleme": "À huit heures, le tableau manque ou la recherche s’est arrêtée sur une page inaccessible.",
+      "solution": "Lis l’état de la tâche dans le journal avant de relancer. Si un site demande une connexion, conserve le périmètre public : demande une autre source ou la mention « non vérifié » plutôt que de donner un accès dont la mission n’a pas besoin."
+    },
+    {
+      "probleme": "Le dot n’apparaît pas sur ton compte Plus.",
+      "solution": "Vérifie que tu es sur le bon compte et dans ton espace personnel, puis consulte la page des dots sur ordinateur. Si l’accès n’apparaît toujours pas, le déploiement peut ne pas avoir atteint ton compte."
+    }
+  ],
+  "conseil": {
+    "titre": "Sépare les règles du projet des règles durables",
+    "texte": [
+      "Dans le journal d’activité, corrige ce qui a raté en citant l’écart concret. « Sépare ces deux types de frais » aide davantage le dot que « fais mieux ». La mémoire du dot aide à réutiliser le contexte, mais si une correction doit devenir une règle permanente, formule-la comme telle et vérifie son application sur le prochain rendu.",
+      "Pour une recherche de nuit, autorise la lecture des pages publiques, exige ton accord avant tout changement de périmètre et interdis tout achat. Tu peux modifier tes instructions personnelles dans l’application mobile : dans la barre latérale, ouvre Personnaliser puis Comportement, sélectionne ton dot si nécessaire, saisis la règle de travail et valide avec la coche. Ces instructions ne changent pas les accès déjà accordés ni les protections intégrées. Ne connecte pas une application ou un ordinateur si la mission n’en a pas besoin."
+    ],
+    "chat": "Confie-lui le comparatif, pas ta carte bancaire.",
+    "source": {
+      "nom": "Conseil de bon sens"
+    }
+  },
+  "exercice": "Prends une idée que tu repousses faute d’avoir comparé les options. Écris ton brief, puis relis-le en cherchant les sept points : tâche, fin, accès, horaire, interdits, alertes et format. Si tu hésites encore sur ce que contient le tableau ou sur le moment où le dot doit s’arrêter et te prévenir, précise ces deux points avant d’envoyer.",
+  "a_retenir": [
+    "Un brief en sept points transforme une idée en mission vérifiable.",
+    "Pour une recherche de nuit, les pages publiques suffisent à l’exemple de la boutique.",
+    "Corrige le résultat dans la tâche et rends explicites les règles à réutiliser."
+  ],
+  "faq": [
+    {
+      "q": "Le dot ChatGPT peut-il travailler si je ferme l’application ?",
+      "r": "Oui, une recherche sur l’ordinateur cloud du dot ChatGPT peut se poursuivre en arrière-plan sans que ton application reste ouverte. Une tâche qui dépend de ton ordinateur personnel exige en revanche que celui-ci reste en ligne et que l’application de bureau reste ouverte."
+    },
+    {
+      "q": "Est-ce que le dot est gratuit avec ChatGPT Plus ?",
+      "r": "Le dot est inclus dans l’abonnement payant ChatGPT Plus lorsqu’il est disponible sur ton compte. Une limite quotidienne s’applique : pouvoir encore discuter avec le dot ne signifie pas qu’il peut lancer de nouvelles tâches dans d’autres conversations."
+    },
+    {
+      "q": "Une correction dans le journal suffit-elle pour les missions suivantes ?",
+      "r": "Corrige d’abord la tâche concernée dans le journal d’activité du dot ChatGPT. Pour qu’une préférence s’applique au-delà de cette tâche, demande explicitement au dot de suivre cette règle à l’avenir et vérifie-la sur le prochain résultat."
+    },
+    {
+      "q": "Puis-je demander au dot de lancer la boutique pendant mon sommeil ?",
+      "r": "Le brief de cet exemple demande au dot ChatGPT de comparer des options, pas d’ouvrir la boutique. La création de comptes, les achats et la publication restent hors mission ; examine les sources avant de choisir une approche."
+    }
+  ],
+  "intertitres": {
+    "probleme": "Pourquoi un dot ChatGPT a besoin d’un brief précis",
+    "avant": "Ce qu’il te faut pour une recherche de nuit",
+    "methode": "Comment briefer un dot ChatGPT en 4 étapes",
+    "prompt": "Le brief à copier pour comparer cinq pistes",
+    "tests": "Les cas d’usage documentés pour les dots",
+    "depannage": "Que faire si la mission n’avance pas comme prévu ?",
+    "conseil": "Que corriger dans le journal d’activité ?",
+    "faq": "Questions fréquentes sur le travail en arrière-plan"
+  },
+  "sources": [
+    {
+      "nom": "OpenAI — Premiers pas avec votre dot : configuration, activité et limites",
+      "url": "https://help.openai.com/fr-fr/articles/20001530-getting-started-with-your-dot"
+    },
+    {
+      "nom": "OpenAI — Getting started with your dot : instructions personnelles sur mobile",
+      "url": "https://help.openai.com/en/articles/20001530-getting-started-with-your-dot"
+    },
+    {
+      "nom": "OpenAI — Confidentialité des dots : ordinateur cloud, accès local et permissions",
+      "url": "https://openai.com/security-and-privacy/dots-privacy/"
+    }
+  ],
+  "ecrit_par": "Cerbère",
+  "prompt": "Compare 5 façons de lancer ma boutique, avec coûts et liens. Travaille cette nuit, ne paie rien, rends un tableau à 8 h.",
+  "suivant": 72
+}
