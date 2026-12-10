@@ -1,0 +1,160 @@
+{
+  "slug": "remplir-questionnaire-assurance-chatgpt",
+  "serie": "ia",
+  "id": 70,
+  "date": "2026-12-10",
+  "titre": "Remplir un questionnaire d’assurance avec un dot de ChatGPT",
+  "sous_titre": "Niveau intermédiaire · Deux tasses · Un brouillon à vérifier avant de l’envoyer",
+  "minutes": 7,
+  "mot_cle": "",
+  "video": {
+    "duree": "",
+    "decor": "soir"
+  },
+  "mots_couleur": [
+    "questionnaire d’assurance",
+    "dot de ChatGPT"
+  ],
+  "chapo": "Pour remplir un questionnaire d’assurance habitation, demande à ton dot de ChatGPT de préparer un brouillon à partir de ton bail, de tes mails et de ton budget. Dans l’application pour ordinateur, autorise l’accès aux fichiers dont il a besoin et demande-lui de laisser les réponses incertaines vides. Tu gardes la main sur la relecture et l’envoi.",
+  "chat_intro": "Je te laisse le dernier mot sur ton dossier, même si je ne te laisse jamais la dernière chaise.",
+  "phrase": "Ton dot de ChatGPT rassemble les réponses qu’il peut trouver, et toi, tu vérifies le questionnaire d’assurance avant de l’envoyer.",
+  "resume": [
+    [
+      "Niveau",
+      "2 tasses : intermédiaire"
+    ],
+    [
+      "Outil",
+      "ChatGPT Plus avec un dot disponible sur ton compte et l’application ChatGPT pour ordinateur pour accéder aux fichiers locaux."
+    ],
+    [
+      "Temps",
+      "La vidéo montre le geste en une minute, pas le temps de traitement du dossier. Prévois aussi de relire le brouillon : la durée dépend des pièces et des réponses à vérifier."
+    ]
+  ],
+  "niveau": 2,
+  "probleme": "Tu emménages et ton assureur te demande de remplir un questionnaire de quatre pages. La surface et l’étage sont dans le bail, la facture du canapé est dans tes mails, et le budget est ailleurs. Dans une conversation ordinaire, tu dois réunir ces éléments et les fournir au chatbot ; avec l’accès voulu, le dot peut aller les chercher. Le but n’est pas de répondre à tout à n’importe quel prix : mieux vaut une case vide qu’une réponse plausible que tu ne peux pas vérifier.",
+  "diagramme": {
+    "titre": "Du bail au questionnaire d’assurance à relire",
+    "type": "etapes",
+    "blocs": [
+      {
+        "titre": "Repère les pièces",
+        "texte": "Identifie le questionnaire, le bail, les mails utiles et le budget."
+      },
+      {
+        "titre": "Autorise la lecture",
+        "texte": "Ouvre les réglages du dot dans l’appli pour ordinateur et active « Allow access »."
+      },
+      {
+        "titre": "Demande un brouillon",
+        "texte": "Demande au dot de remplir le formulaire sans deviner les réponses manquantes."
+      },
+      {
+        "titre": "Relis avant envoi",
+        "texte": "Compare les réponses aux pièces et complète seulement ce que tu peux vérifier."
+      }
+    ],
+    "chute": "Le dot prépare le dossier, tu décides de ce qui part."
+  },
+  "seo": {
+    "titre": "Remplir un questionnaire d’assurance avec ChatGPT",
+    "description": "Remplir un questionnaire d’assurance avec le dot de ChatGPT : pars de ton bail, de tes mails et de ton budget, puis vérifie les réponses avant l’envoi.",
+    "mot_cle": "remplir un questionnaire d’assurance",
+    "variantes": [
+      "remplir un formulaire d’assurance avec ChatGPT",
+      "préremplir un questionnaire d’assurance habitation",
+      "préparer un dossier d’assurance avec un dot"
+    ]
+  },
+  "avant": {
+    "outil": "ChatGPT Plus avec un dot disponible sur ton compte et l’application ChatGPT pour ordinateur pour accéder aux fichiers locaux.",
+    "cout": "ChatGPT Plus est un abonnement payant. Le dot est inclus dans la formule Plus lorsqu’il est disponible sur ton compte.",
+    "temps": "La vidéo montre le geste en une minute, pas le temps de traitement du dossier. Prévois aussi de relire le brouillon : la durée dépend des pièces et des réponses à vérifier.",
+    "materiel": "Le questionnaire d’assurance habitation, ton bail, les mails utiles et ton budget. Pour les fichiers enregistrés sur l’ordinateur, garde celui-ci connecté à Internet et l’application ChatGPT ouverte pendant le travail."
+  },
+  "etapes": [
+    {
+      "titre": "Identifie les pièces utiles",
+      "texte": "Repère le questionnaire que ton assureur t’a envoyé, puis le bail, les mails et le budget qui concernent ce logement. Si tu as plusieurs versions d’un document, repère celle que tu veux utiliser. La facture de ton canapé, par exemple, peut aider à vérifier la valeur de ce meuble, mais elle ne répond pas à elle seule à une question sur la valeur de tous les meubles.",
+      "resultat": "Tu sais quel questionnaire faire remplir et quelles pièces utiliser pour contrôler les réponses."
+    },
+    {
+      "titre": "Autorise l’accès à l’ordinateur",
+      "texte": "Sur l’ordinateur où sont enregistrés tes fichiers, ouvre le profil de ton dot dans l’application ChatGPT. Dans « Ordinateurs », repère « Votre ordinateur » et choisis « Autoriser l’accès » (« Allow access »). Lis le message, puis confirme avec le même bouton. Cette permission donne au dot accès aux fichiers locaux ; dans ta demande, indique les pièces pertinentes pour ce dossier.",
+      "resultat": "L’accès à cet ordinateur est autorisé : le dot peut y chercher les fichiers utiles au questionnaire."
+    },
+    {
+      "titre": "Confie le questionnaire au dot",
+      "texte": "Utilise la consigne à copier pour demander au dot de remplir le questionnaire à partir du bail, des mails et du budget, sans répondre quand il n’est pas sûr. Dans l’exemple de la vidéo, le dot trouve la surface et l’étage dans le bail, retrouve la facture du canapé dans les mails et cherche une information manquante sur le site de la mairie.",
+      "resultat": "Tu obtiens un brouillon à contrôler. Dans l’exemple montré, deux questions restent à traiter ; ce nombre n’est pas une promesse pour ton dossier."
+    },
+    {
+      "titre": "Vérifie les réponses du brouillon",
+      "texte": "Reprends le questionnaire et compare les champs remplis aux documents. Si le dot a mis une surface ou un étage, regarde la ligne correspondante dans ton bail. Quand une réponse vient du web, vérifie qu’elle concerne bien ton logement. Laisse de côté les champs que tu ne peux pas vérifier et demande une précision à l’assureur si le sens de la question n’est pas clair.",
+      "resultat": "Tu distingues les réponses vérifiées des questions à compléter avant d’envoyer le dossier."
+    }
+  ],
+  "depannage": [
+    {
+      "probleme": "Le dot ne trouve pas le bail sur l’ordinateur.",
+      "solution": "Vérifie que « Allow access » est activé dans l’application ChatGPT sur l’ordinateur où se trouve le bail. Garde l’application ouverte et l’ordinateur en ligne, puis précise quel bail chercher."
+    },
+    {
+      "probleme": "Le dot ne retrouve pas la facture du canapé.",
+      "solution": "Vérifie où se trouve la facture. L’accès aux fichiers de ton ordinateur ne donne pas, à lui seul, accès à ta messagerie. Si tu as une copie locale, indique au dot laquelle utiliser ; sinon, contrôle toi-même le mail."
+    },
+    {
+      "probleme": "Le dot remplit une case sans preuve claire.",
+      "solution": "Demande-lui quel document justifie la réponse. Si tu ne peux pas retrouver l’information ou si les pièces se contredisent, laisse la case vide jusqu’à ce que tu puisses trancher."
+    }
+  ],
+  "conseil": {
+    "titre": "Un brouillon, pas un envoi",
+    "texte": [
+      "Dans les règles de ton dot, ajoute : « Jamais d’envoi de formulaire sans mon accord. » Tu sépares ainsi le travail que tu lui confies de la décision que tu gardes. Un questionnaire peut sembler terminé alors qu’il reste une réponse à corriger : ne donne ton accord qu’après avoir relu ce qui sera envoyé."
+    ],
+    "chat": "Confie-moi la paperasse, pas ta signature.",
+    "source": {
+      "nom": "Conseil de bon sens"
+    }
+  },
+  "exercice": "Commence par la surface et l’étage. Demande à ton dot de préparer uniquement ces réponses à partir du bail, sans envoyer le formulaire. Compare chaque réponse à la ligne du bail ; si une information n’y figure pas, vérifie que le champ est resté vide.",
+  "a_retenir": [
+    "Autorise l’accès dans l’application pour ordinateur si tes pièces sont enregistrées localement.",
+    "Demande au dot de laisser vides les réponses qu’il ne peut pas justifier.",
+    "Relis le questionnaire et garde la décision d’envoyer le formulaire."
+  ],
+  "faq": [
+    {
+      "q": "Est-ce que ChatGPT Plus suffit pour utiliser un dot ?",
+      "r": "Pour ce tutoriel, il faut ChatGPT Plus avec un dot disponible sur ton compte. Pour lire les fichiers du logement enregistrés sur ton ordinateur, il faut aussi l’application ChatGPT pour ordinateur et l’accès local autorisé."
+    },
+    {
+      "q": "Puis-je fermer l’application pendant que le dot lit mon bail ?",
+      "r": "Non si le bail est enregistré sur ton ordinateur : pour accéder à ce fichier local, le dot a besoin que l’ordinateur reste en ligne et que l’application ChatGPT reste ouverte."
+    },
+    {
+      "q": "Le dot peut-il remplir toutes les cases de mon questionnaire d’assurance ?",
+      "r": "Pas forcément : une pièce peut manquer ou ne pas répondre exactement à la question. Demande au dot de laisser vides les champs incertains et complète ceux que tu peux vérifier."
+    }
+  ],
+  "intertitres": {
+    "probleme": "Pourquoi le dossier d’assurance prend du temps",
+    "avant": "Ce qu’il te faut pour donner accès à tes pièces",
+    "methode": "Remplir un questionnaire d’assurance en 4 étapes",
+    "prompt": "La consigne à copier pour obtenir un brouillon",
+    "depannage": "Que faire si une pièce ou une réponse manque ?",
+    "conseil": "Garde la main sur l’envoi à l’assureur",
+    "faq": "Questions fréquentes sur le questionnaire d’assurance"
+  },
+  "sources": [
+    {
+      "nom": "OpenAI — Premiers pas avec votre dot",
+      "url": "https://help.openai.com/fr-fr/articles/20001530-getting-started-with-your-dot"
+    }
+  ],
+  "ecrit_par": "Cerbère",
+  "prompt": "Remplis ce questionnaire avec mon bail, mes mails et mon budget, et laisse vide chaque question où tu n'es pas sûr.",
+  "suivant": 72
+}
