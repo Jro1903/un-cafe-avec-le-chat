@@ -1,0 +1,157 @@
+{
+  "slug": "dot-chatgpt-mail-agenda",
+  "serie": "ia",
+  "id": 69,
+  "date": "2026-12-10",
+  "titre": "Dot de ChatGPT : c’est quoi et comment l’activer ?",
+  "sous_titre": "Niveau 1 tasse · Confie à ChatGPT la mission de repérer un conflit entre un mail et ton agenda.",
+  "minutes": 5,
+  "mot_cle": "",
+  "video": {
+    "duree": "",
+    "decor": "jour"
+  },
+  "mots_couleur": [
+    "Dot de ChatGPT"
+  ],
+  "chapo": "Un dot de ChatGPT peut poursuivre une mission même quand tu fermes l’application. En reliant tes mails à ton agenda, cet assistant peut te prévenir sans attendre ta question si tu déplaces un trajet au jour d’un engagement pris par mail.",
+  "chat_intro": "Avant de déplacer ton train, voyons si ton vendredi est vraiment libre.",
+  "phrase": "Un dot de ChatGPT peut faire le lien entre une promesse dans tes mails et un trajet dans ton agenda, puis te prévenir sans attendre ta question.",
+  "resume": [
+    [
+      "Niveau",
+      "1 tasse : débutant"
+    ],
+    [
+      "Outil",
+      "Un compte ChatGPT Plus avec accès aux dots en France, dans l’application ChatGPT."
+    ],
+    [
+      "Temps",
+      "1 minute pour voir le geste, plus le temps de connecter tes comptes."
+    ]
+  ],
+  "niveau": 1,
+  "probleme": "Tu déplaces ton train à vendredi. Tu avais promis par mail de garder ton neveu ce jour-là, mais la promesse ne figure pas dans ton agenda. Un chat ordinaire attend ta question ; un dot peut faire le rapprochement de lui-même.",
+  "diagramme": {
+    "titre": "Du train déplacé à l’alerte sur ton vendredi",
+    "type": "avant_apres",
+    "blocs": [
+      {
+        "titre": "Sans le dot",
+        "texte": "Tu déplaces ton train à vendredi sans repenser à ta promesse faite par mail."
+      },
+      {
+        "titre": "La mission confiée",
+        "texte": "Ouvre Dots, nomme ton assistant, relie mail et agenda, puis demande une alerte."
+      },
+      {
+        "titre": "Avec le dot",
+        "texte": "Le dot peut te signaler la promesse oubliée avant ton départ."
+      }
+    ],
+    "chute": "Le dot te signale le conflit ; c’est toi qui décides quoi faire."
+  },
+  "seo": {
+    "titre": "Dot de ChatGPT : comment être prévenu d’un conflit",
+    "description": "Un trajet déplacé peut coïncider avec une promesse oubliée. Apprends à activer un dot de ChatGPT pour relier tes mails à ton agenda et être prévenu.",
+    "mot_cle": "dot de ChatGPT",
+    "variantes": [
+      "c’est quoi un dot de ChatGPT",
+      "comment activer les dots de ChatGPT",
+      "assistant ChatGPT pour les mails et l’agenda"
+    ]
+  },
+  "avant": {
+    "outil": "Un compte ChatGPT Plus avec accès aux dots en France, dans l’application ChatGPT.",
+    "cout": "Payant : le dot est inclus dans l’abonnement ChatGPT Plus.",
+    "temps": "1 minute pour voir le geste, plus le temps de connecter tes comptes.",
+    "materiel": "Une boîte mail et un agenda compatibles auxquels tu peux autoriser l’accès."
+  },
+  "etapes": [
+    {
+      "titre": "Ouvre l’onglet Dots",
+      "texte": "Dans l’application ChatGPT sur ton téléphone, sélectionne l’onglet du dot ou « Dots » dans la barre latérale.",
+      "resultat": "L’écran de configuration du dot s’ouvre."
+    },
+    {
+      "titre": "Donne un nom à ton dot",
+      "texte": "Suis les instructions de configuration et choisis le nom de ton assistant.",
+      "resultat": "Le nom choisi apparaît sur le profil du dot."
+    },
+    {
+      "titre": "Relie ta boîte mail et ton agenda",
+      "texte": "Dans le profil du dot, ouvre « Personnaliser », puis « Plugins », la liste des applications à relier. Sélectionne ta boîte mail et ton agenda. Avant de les connecter, vérifie que le dot pourra lire les informations nécessaires.",
+      "resultat": "Ta boîte mail et ton agenda apparaissent comme connectés."
+    },
+    {
+      "titre": "Confie-lui la mission",
+      "texte": "Colle la consigne proposée sous les étapes dans la conversation avec ton dot, puis envoie-la.",
+      "resultat": "Ta consigne s’affiche dans la conversation, où le dot pourra aussi te signaler un conflit."
+    }
+  ],
+  "depannage": [
+    {
+      "probleme": "Je ne trouve pas Dots sur mon téléphone.",
+      "solution": "Ouvre l’application ChatGPT à jour plutôt que le site dans le navigateur mobile. Vérifie que tu es sur ton compte Plus, dans ton espace personnel, puis regarde dans la barre latérale."
+    },
+    {
+      "probleme": "Le dot ne retrouve pas la promesse faite par mail.",
+      "solution": "Vérifie que la boîte où se trouve la promesse et l’agenda qui contient le trajet sont bien ceux que tu as reliés. Vérifie aussi que le dot est autorisé à les lire."
+    }
+  ],
+  "conseil": {
+    "titre": "Une alerte, pas une décision",
+    "texte": [
+      "Le test cité de TechRadar France porte sur le rapprochement d’un mail et d’un événement. Le train et la garde du neveu illustrent le même principe : l’alerte attire ton attention, mais c’est à toi de relire le mail et de vérifier si les horaires se chevauchent vraiment.",
+      "Si tu veux limiter la mission à un rappel, précise que le dot doit te prévenir dans ChatGPT et attendre ton accord avant d’envoyer un message à quelqu’un ou de modifier un événement."
+    ],
+    "chat": "Il peut te rappeler les croquettes, mais c’est encore toi qui choisis le paquet.",
+    "source": {
+      "nom": "Conseil de bon sens"
+    }
+  },
+  "exercice": "Choisis un engagement sans enjeu pris par mail et un événement le même jour dans ton agenda. Demande au dot de les retrouver, puis vérifie sa réponse dans les deux applications sans attendre une alerte.",
+  "a_retenir": [
+    "Un dot de ChatGPT peut poursuivre une mission même quand tu fermes l’application.",
+    "Relie ta boîte mail et ton agenda pour lui donner les informations à comparer.",
+    "Demande au dot de te signaler les conflits et vérifie l’alerte avant d’agir."
+  ],
+  "faq": [
+    {
+      "q": "Les dots de ChatGPT sont-ils disponibles en France ?",
+      "r": "Oui. OpenAI a annoncé leur arrivée sur ChatGPT Plus en France en décembre. Le dot est inclus dans cet abonnement payant."
+    },
+    {
+      "q": "Dois-je laisser ChatGPT ouvert pour que le dot travaille ?",
+      "r": "Non. Un dot de ChatGPT peut poursuivre une mission avec les applications que tu as reliées même quand tu fermes ChatGPT."
+    },
+    {
+      "q": "Le dot doit-il envoyer un mail pour me prévenir ?",
+      "r": "Non. Pour cette mission, demande à ton dot de t’avertir dans la conversation ChatGPT : il n’a pas besoin d’écrire à quelqu’un à ta place."
+    }
+  ],
+  "intertitres": {
+    "probleme": "Pourquoi un trajet déplacé peut créer un conflit",
+    "avant": "Ce qu’il te faut pour relier tes mails à ton agenda",
+    "methode": "Comment activer un dot de ChatGPT en 4 étapes",
+    "prompt": "La consigne à copier pour recevoir une alerte",
+    "tests": "Testé sur un rapprochement entre mail et agenda",
+    "depannage": "Que vérifier si l’onglet ou l’alerte manque ?",
+    "conseil": "Garde la main sur ce qui se passe après l’alerte",
+    "faq": "Questions fréquentes sur les dots de ChatGPT"
+  },
+  "sources": [
+    {
+      "nom": "OpenAI — Les dots arrivent dans ChatGPT pour un public élargi",
+      "url": "https://openai.com/fr-FR/index/bringing-dots-to-more-people-in-chatgpt/"
+    },
+    {
+      "nom": "Aide OpenAI — Premiers pas avec votre dot",
+      "url": "https://help.openai.com/fr-fr/articles/20001530-getting-started-with-your-dot"
+    }
+  ],
+  "ecrit_par": "Cerbère",
+  "prompt": "Garde un œil sur mes mails et mon agenda, et préviens-moi de tout ce que je risque d'oublier.",
+  "suivant": 72
+}
