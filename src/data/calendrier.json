@@ -16,11 +16,12 @@
       "id": 70,
       "s": "ia",
       "date": "2026-12-10",
-      "titre": "Les dots de ChatGPT : un assistant qui travaille sans toi",
-      "mot": "LES",
-      "min": 5,
+      "titre": "Remplir un questionnaire d’assurance avec un dot de ChatGPT",
+      "mot": "REMPLIR",
+      "min": 7,
       "niveau": 2,
-      "type": "Tuto"
+      "type": "Tuto",
+      "slug": "remplir-questionnaire-assurance-chatgpt"
     },
     {
       "id": 71,
