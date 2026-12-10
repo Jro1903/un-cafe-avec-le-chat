@@ -1,4 +1,275 @@
 {
-  "maj": "2026-12-08",
-  "posts": []
+  "maj": "2026-12-10",
+  "posts": [
+    {
+      "id": 69,
+      "s": "ia",
+      "date": "2026-12-10",
+      "titre": "Les dots de ChatGPT : un assistant qui travaille sans toi",
+      "mot": "LES",
+      "min": 5,
+      "niveau": 1,
+      "type": "Tuto"
+    },
+    {
+      "id": 70,
+      "s": "ia",
+      "date": "2026-12-10",
+      "titre": "Les dots de ChatGPT : un assistant qui travaille sans toi",
+      "mot": "LES",
+      "min": 5,
+      "niveau": 2,
+      "type": "Tuto"
+    },
+    {
+      "id": 71,
+      "s": "ia",
+      "date": "2026-12-10",
+      "titre": "Les dots de ChatGPT : un assistant qui travaille sans toi",
+      "mot": "LES",
+      "min": 5,
+      "niveau": 3,
+      "type": "Tuto"
+    },
+    {
+      "id": 72,
+      "s": "ia",
+      "date": "2026-12-11",
+      "titre": "Organiser un voyage avec l'IA",
+      "mot": "ORGANISER",
+      "min": 5,
+      "niveau": 1,
+      "type": "Tuto"
+    },
+    {
+      "id": 73,
+      "s": "ia",
+      "date": "2026-12-11",
+      "titre": "Organiser un voyage avec l'IA",
+      "mot": "ORGANISER",
+      "min": 5,
+      "niveau": 2,
+      "type": "Tuto"
+    },
+    {
+      "id": 74,
+      "s": "ia",
+      "date": "2026-12-11",
+      "titre": "Organiser un voyage avec l'IA",
+      "mot": "ORGANISER",
+      "min": 5,
+      "niveau": 3,
+      "type": "Tuto"
+    },
+    {
+      "id": 75,
+      "s": "ia",
+      "date": "2026-12-12",
+      "titre": "Nod : l'assistant qui pilote ton PC, avec n8n",
+      "mot": "NOD",
+      "min": 5,
+      "niveau": 1,
+      "type": "Tuto"
+    },
+    {
+      "id": 76,
+      "s": "ia",
+      "date": "2026-12-12",
+      "titre": "Nod : l'assistant qui pilote ton PC, avec n8n",
+      "mot": "NOD",
+      "min": 5,
+      "niveau": 2,
+      "type": "Tuto"
+    },
+    {
+      "id": 77,
+      "s": "ia",
+      "date": "2026-12-12",
+      "titre": "Nod : l'assistant qui pilote ton PC, avec n8n",
+      "mot": "NOD",
+      "min": 5,
+      "niveau": 3,
+      "type": "Tuto"
+    },
+    {
+      "id": 78,
+      "s": "ia",
+      "date": "2026-12-13",
+      "titre": "Le repas de Noël organisé avec l'IA",
+      "mot": "LE",
+      "min": 5,
+      "niveau": 1,
+      "type": "Tuto"
+    },
+    {
+      "id": 79,
+      "s": "ia",
+      "date": "2026-12-13",
+      "titre": "Le repas de Noël organisé avec l'IA",
+      "mot": "LE",
+      "min": 5,
+      "niveau": 2,
+      "type": "Tuto"
+    },
+    {
+      "id": 80,
+      "s": "ia",
+      "date": "2026-12-13",
+      "titre": "Le repas de Noël organisé avec l'IA",
+      "mot": "LE",
+      "min": 5,
+      "niveau": 3,
+      "type": "Tuto"
+    },
+    {
+      "id": 81,
+      "s": "ia",
+      "date": "2026-12-14",
+      "titre": "Vérifier quand l'IA invente",
+      "mot": "VÉRIFIER",
+      "min": 5,
+      "niveau": 1,
+      "type": "Tuto"
+    },
+    {
+      "id": 82,
+      "s": "ia",
+      "date": "2026-12-14",
+      "titre": "Vérifier quand l'IA invente",
+      "mot": "VÉRIFIER",
+      "min": 5,
+      "niveau": 2,
+      "type": "Tuto"
+    },
+    {
+      "id": 83,
+      "s": "ia",
+      "date": "2026-12-14",
+      "titre": "Vérifier quand l'IA invente",
+      "mot": "VÉRIFIER",
+      "min": 5,
+      "niveau": 3,
+      "type": "Tuto"
+    },
+    {
+      "id": 84,
+      "s": "ia",
+      "date": "2026-12-15",
+      "titre": "Cadeaux et bons plans avec l'IA",
+      "mot": "CADEAUX",
+      "min": 5,
+      "niveau": 1,
+      "type": "Tuto"
+    },
+    {
+      "id": 85,
+      "s": "ia",
+      "date": "2026-12-15",
+      "titre": "Cadeaux et bons plans avec l'IA",
+      "mot": "CADEAUX",
+      "min": 5,
+      "niveau": 2,
+      "type": "Tuto"
+    },
+    {
+      "id": 86,
+      "s": "ia",
+      "date": "2026-12-15",
+      "titre": "Cadeaux et bons plans avec l'IA",
+      "mot": "CADEAUX",
+      "min": 5,
+      "niveau": 3,
+      "type": "Tuto"
+    },
+    {
+      "id": 87,
+      "s": "ia",
+      "date": "2026-12-16",
+      "titre": "Ton Wrapped IA 2026",
+      "mot": "TON",
+      "min": 5,
+      "niveau": 1,
+      "type": "Tuto"
+    },
+    {
+      "id": 88,
+      "s": "ia",
+      "date": "2026-12-16",
+      "titre": "Ton Wrapped IA 2026",
+      "mot": "TON",
+      "min": 5,
+      "niveau": 2,
+      "type": "Tuto"
+    },
+    {
+      "id": 89,
+      "s": "ia",
+      "date": "2026-12-16",
+      "titre": "Ton Wrapped IA 2026",
+      "mot": "TON",
+      "min": 5,
+      "niveau": 3,
+      "type": "Tuto"
+    },
+    {
+      "id": 90,
+      "s": "ia",
+      "date": "2026-12-17",
+      "titre": "Transforme n'importe quelle création Claude en application de bureau en 1 clic",
+      "mot": "BUREAU",
+      "min": 5,
+      "niveau": 1,
+      "type": "Tuto"
+    },
+    {
+      "id": 91,
+      "s": "ia",
+      "date": "2026-12-17",
+      "titre": "Transforme n'importe quelle création Claude en application de bureau en 1 clic",
+      "mot": "RACCOURCI",
+      "min": 5,
+      "niveau": 2,
+      "type": "Tuto"
+    },
+    {
+      "id": 92,
+      "s": "ia",
+      "date": "2026-12-17",
+      "titre": "Transforme n'importe quelle création Claude en application de bureau en 1 clic",
+      "mot": "CLIENTS",
+      "min": 5,
+      "niveau": 3,
+      "type": "Tuto"
+    },
+    {
+      "id": 93,
+      "s": "ia",
+      "date": "2026-12-18",
+      "titre": "Confie tes recherches et tes achats du quotidien à Muse, l'agent IA gratuit de Meta",
+      "mot": "RECETTE",
+      "min": 5,
+      "niveau": 1,
+      "type": "Tuto"
+    },
+    {
+      "id": 94,
+      "s": "ia",
+      "date": "2026-12-18",
+      "titre": "Confie tes recherches et tes achats du quotidien à Muse, l'agent IA gratuit de Meta",
+      "mot": "NEGO",
+      "min": 5,
+      "niveau": 2,
+      "type": "Tuto"
+    },
+    {
+      "id": 95,
+      "s": "ia",
+      "date": "2026-12-18",
+      "titre": "Confie tes recherches et tes achats du quotidien à Muse, l'agent IA gratuit de Meta",
+      "mot": "CHANTIER",
+      "min": 5,
+      "niveau": 3,
+      "type": "Tuto"
+    }
+  ]
 }
