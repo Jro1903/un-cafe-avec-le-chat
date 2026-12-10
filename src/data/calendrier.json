@@ -5,11 +5,12 @@
       "id": 69,
       "s": "ia",
       "date": "2026-12-10",
-      "titre": "Les dots de ChatGPT : un assistant qui travaille sans toi",
-      "mot": "LES",
+      "titre": "Dot de ChatGPT : c’est quoi et comment l’activer ?",
+      "mot": "DOT",
       "min": 5,
       "niveau": 1,
-      "type": "Tuto"
+      "type": "Tuto",
+      "slug": "dot-chatgpt-mail-agenda"
     },
     {
       "id": 70,
