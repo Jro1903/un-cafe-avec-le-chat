@@ -273,6 +273,186 @@
       "min": 5,
       "niveau": 3,
       "type": "Tuto"
+    },
+    {
+      "id": 97,
+      "s": "ia",
+      "date": "2026-12-19",
+      "titre": "Hermes Agent 1.0 : l'assistant IA qui reste allumé et apprend tes tâches",
+      "mot": "HERMES",
+      "min": 5,
+      "niveau": 1,
+      "type": "Tuto"
+    },
+    {
+      "id": 98,
+      "s": "ia",
+      "date": "2026-12-19",
+      "titre": "Hermes Agent 1.0 : l'assistant IA qui reste allumé et apprend tes tâches",
+      "mot": "HERMES",
+      "min": 5,
+      "niveau": 2,
+      "type": "Tuto"
+    },
+    {
+      "id": 99,
+      "s": "ia",
+      "date": "2026-12-19",
+      "titre": "Hermes Agent 1.0 : l'assistant IA qui reste allumé et apprend tes tâches",
+      "mot": "HERMES",
+      "min": 5,
+      "niveau": 3,
+      "type": "Tuto"
+    },
+    {
+      "id": 100,
+      "s": "ia",
+      "date": "2026-12-21",
+      "titre": "Nano Banana 3 dans Gemini : retouche, affiche et photo produit, sans Photoshop",
+      "mot": "NANO",
+      "min": 5,
+      "niveau": 1,
+      "type": "Tuto"
+    },
+    {
+      "id": 101,
+      "s": "ia",
+      "date": "2026-12-21",
+      "titre": "Nano Banana 3 dans Gemini : retouche, affiche et photo produit, sans Photoshop",
+      "mot": "NANO",
+      "min": 5,
+      "niveau": 2,
+      "type": "Tuto"
+    },
+    {
+      "id": 102,
+      "s": "ia",
+      "date": "2026-12-21",
+      "titre": "Nano Banana 3 dans Gemini : retouche, affiche et photo produit, sans Photoshop",
+      "mot": "NANO",
+      "min": 5,
+      "niveau": 3,
+      "type": "Tuto"
+    },
+    {
+      "id": 103,
+      "s": "ia",
+      "date": "2026-12-22",
+      "titre": "Combien d'eau et d'électricité coûte une question à ChatGPT ?",
+      "mot": "COMBIEN",
+      "min": 5,
+      "niveau": 1,
+      "type": "Tuto"
+    },
+    {
+      "id": 104,
+      "s": "ia",
+      "date": "2026-12-22",
+      "titre": "Combien d'eau et d'électricité coûte une question à ChatGPT ?",
+      "mot": "COMBIEN",
+      "min": 5,
+      "niveau": 2,
+      "type": "Tuto"
+    },
+    {
+      "id": 105,
+      "s": "ia",
+      "date": "2026-12-22",
+      "titre": "Combien d'eau et d'électricité coûte une question à ChatGPT ?",
+      "mot": "COMBIEN",
+      "min": 5,
+      "niveau": 3,
+      "type": "Tuto"
+    },
+    {
+      "id": 106,
+      "s": "ia",
+      "date": "2026-12-23",
+      "titre": "Arnaques des fêtes : fais démasquer un SMS, un lien ou une boutique par l'IA",
+      "mot": "ARNAQUES",
+      "min": 5,
+      "niveau": 1,
+      "type": "Tuto"
+    },
+    {
+      "id": 107,
+      "s": "ia",
+      "date": "2026-12-23",
+      "titre": "Arnaques des fêtes : fais démasquer un SMS, un lien ou une boutique par l'IA",
+      "mot": "ARNAQUES",
+      "min": 5,
+      "niveau": 2,
+      "type": "Tuto"
+    },
+    {
+      "id": 108,
+      "s": "ia",
+      "date": "2026-12-23",
+      "titre": "Arnaques des fêtes : fais démasquer un SMS, un lien ou une boutique par l'IA",
+      "mot": "ARNAQUES",
+      "min": 5,
+      "niveau": 3,
+      "type": "Tuto"
+    },
+    {
+      "id": 109,
+      "s": "ia",
+      "date": "2026-12-24",
+      "titre": "Suno v6 : la chanson de Noël de ta famille, en une phrase",
+      "mot": "SUNO",
+      "min": 5,
+      "niveau": 1,
+      "type": "Tuto"
+    },
+    {
+      "id": 110,
+      "s": "ia",
+      "date": "2026-12-24",
+      "titre": "Suno v6 : la chanson de Noël de ta famille, en une phrase",
+      "mot": "SUNO",
+      "min": 5,
+      "niveau": 2,
+      "type": "Tuto"
+    },
+    {
+      "id": 111,
+      "s": "ia",
+      "date": "2026-12-24",
+      "titre": "Suno v6 : la chanson de Noël de ta famille, en une phrase",
+      "mot": "SUNO",
+      "min": 5,
+      "niveau": 3,
+      "type": "Tuto"
+    },
+    {
+      "id": 112,
+      "s": "ia",
+      "date": "2026-12-25",
+      "titre": "L'IA apprend-elle avec tes conversations ? Les réglages à connaître",
+      "mot": "L'IA",
+      "min": 5,
+      "niveau": 1,
+      "type": "Tuto"
+    },
+    {
+      "id": 113,
+      "s": "ia",
+      "date": "2026-12-25",
+      "titre": "L'IA apprend-elle avec tes conversations ? Les réglages à connaître",
+      "mot": "L'IA",
+      "min": 5,
+      "niveau": 2,
+      "type": "Tuto"
+    },
+    {
+      "id": 114,
+      "s": "ia",
+      "date": "2026-12-25",
+      "titre": "L'IA apprend-elle avec tes conversations ? Les réglages à connaître",
+      "mot": "L'IA",
+      "min": 5,
+      "niveau": 3,
+      "type": "Tuto"
     }
   ]
 }
