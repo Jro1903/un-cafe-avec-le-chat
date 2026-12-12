@@ -1,0 +1,191 @@
+{
+  "slug": "installer-nod-velo-leboncoin",
+  "serie": "ia",
+  "id": 75,
+  "date": "2026-12-12",
+  "titre": "Comment installer Nod et chercher un vélo sur Leboncoin ?",
+  "sous_titre": "Une tasse : ton premier essai de Nod sur Windows.",
+  "minutes": 5,
+  "mot_cle": "",
+  "video": {
+    "duree": "",
+    "decor": "jour"
+  },
+  "mots_couleur": [
+    "installer Nod",
+    "Leboncoin"
+  ],
+  "chapo": "Pour installer Nod, télécharge l’assistant IA gratuit pour Windows et connecte ton abonnement ChatGPT après l’installation. Nod utilise son propre navigateur pour comparer des vélos d’occasion sur Leboncoin à moins de 300 € ; il peut te recommander une annonce et te donner son lien.",
+  "chat_intro": "Toi, tu choisis le vélo ; Nod se charge de faire défiler les annonces.",
+  "phrase": "Nod fait le tri sur Leboncoin ; tu vérifies le vélo et tu décides.",
+  "resume": [
+    [
+      "Niveau",
+      "1 tasse : débutant"
+    ],
+    [
+      "Outil",
+      "Nod pour Windows et un abonnement ChatGPT Plus ou Pro. Nod peut aussi utiliser une IA installée sur ton ordinateur, mais ce tuto suit la méthode ChatGPT."
+    ],
+    [
+      "Temps",
+      "La vidéo présente le geste en 1 minute. Le temps d’installation dépend du téléchargement et d’un éventuel redémarrage."
+    ]
+  ],
+  "niveau": 1,
+  "probleme": "Entre les photos floues et les écarts de prix, le tri peut prendre toute une soirée. Savoir quoi regarder ne suffit pas : il faut encore ouvrir les annonces et les comparer. Nod fait cette première sélection, comme si tu demandais à quelqu’un de lire les annonces et de te passer les meilleures.",
+  "diagramme": {
+    "titre": "De l’installation de Nod au choix d’un vélo",
+    "type": "etapes",
+    "blocs": [
+      {
+        "titre": "Télécharge le fichier",
+        "texte": "Prends le fichier d’installation Windows dans le guide officiel."
+      },
+      {
+        "titre": "Installe Nod",
+        "texte": "Ouvre le fichier et suis les indications à l’écran."
+      },
+      {
+        "titre": "Relie ton compte",
+        "texte": "Connecte ton abonnement ChatGPT dans Nod."
+      },
+      {
+        "titre": "Lance la recherche",
+        "texte": "Demande les 3 meilleurs vélos d’occasion à moins de 300 € sur Leboncoin."
+      },
+      {
+        "titre": "Vérifie le choix",
+        "texte": "Ouvre l’annonce conseillée et vérifie la taille du cadre."
+      }
+    ]
+  },
+  "seo": {
+    "titre": "Installer Nod sur Windows pour chercher un vélo",
+    "description": "Marre de passer ta soirée sur Leboncoin ? Apprends à installer Nod sur Windows, le relier à ChatGPT et comparer des vélos d’occasion à moins de 300 €.",
+    "mot_cle": "installer Nod",
+    "variantes": [
+      "installer Nod sur Windows",
+      "Nod avec ChatGPT",
+      "chercher un vélo avec Nod"
+    ]
+  },
+  "avant": {
+    "outil": "Nod pour Windows et un abonnement ChatGPT Plus ou Pro. Nod peut aussi utiliser une IA installée sur ton ordinateur, mais ce tuto suit la méthode ChatGPT.",
+    "cout": "0 € pour Nod ; l’abonnement ChatGPT est payant.",
+    "temps": "La vidéo présente le geste en 1 minute. Le temps d’installation dépend du téléchargement et d’un éventuel redémarrage.",
+    "materiel": "Un PC Windows compatible et une connexion Internet. Vérifie les prérequis dans le guide officiel ci-dessous."
+  },
+  "etapes": [
+    {
+      "titre": "Télécharge Nod pour Windows",
+      "texte": "Dans le guide officiel d’installation, suis le lien vers le fichier Windows pour PC Intel ou AMD.",
+      "resultat": "Le fichier apparaît dans tes téléchargements."
+    },
+    {
+      "titre": "Installe Nod sur ton PC",
+      "texte": "Ouvre le fichier et clique sur « Install ». Si Nod propose d’installer WSL, accepte et redémarre quand il le demande. WSL est le composant de Windows dont le navigateur de Nod a besoin pour fonctionner.",
+      "resultat": "Nod affiche son écran d’accueil."
+    },
+    {
+      "titre": "Connecte ton abonnement ChatGPT",
+      "texte": "Clique sur « Get started ». Quand Nod te demande quelle IA utiliser, choisis OpenAI puis « Sign in with ChatGPT ». Connecte-toi dans l’onglet qui s’ouvre, autorise la connexion et termine la configuration dans Nod.",
+      "resultat": "La conversation Nod s’ouvre."
+    },
+    {
+      "titre": "Demande une sélection à Nod",
+      "texte": "Si Nod prépare encore son navigateur, laisse le téléchargement finir. Puis colle la demande du bloc à copier dans la conversation.",
+      "resultat": "Si Nod trouve des offres, tu obtiens une comparaison, un choix recommandé et le lien de l’annonce retenue."
+    },
+    {
+      "titre": "Vérifie l’annonce recommandée",
+      "texte": "Ouvre le lien fourni. Compare le prix affiché à celui de la réponse et cherche la taille du cadre.",
+      "resultat": "Tu sais si l’annonce est encore visible, si le prix respecte ton budget et si la taille est renseignée."
+    }
+  ],
+  "depannage": [
+    {
+      "probleme": "La connexion à ChatGPT est refusée.",
+      "solution": "Vérifie que tu utilises le compte associé à ton abonnement Plus ou Pro."
+    },
+    {
+      "probleme": "L’annonce conseillée n’est plus accessible.",
+      "solution": "Demande à Nod de relancer la recherche avec le même budget, puis ouvre le nouveau lien."
+    }
+  ],
+  "conseil": {
+    "titre": "Vérifie le lien et la taille",
+    "texte": [
+      "Daniel Sfita a testé la recherche de vélos sur DBA, pas sur Leboncoin. Il a ouvert l’annonce recommandée pour vérifier qu’elle existait. Nod lui a aussi rappelé que la taille pouvait changer le choix. Fais le même contrôle sur Leboncoin : si la taille manque, garde ce point à vérifier avant de décider."
+    ],
+    "chat": "Même à bon prix, un cadre trop grand ne rétrécit pas.",
+    "source": {
+      "nom": "Conseil de bon sens"
+    }
+  },
+  "exercice": "Colle la demande dans Nod. Ouvre l’annonce recommandée et note le prix et la taille du cadre, ou indique que la taille manque.",
+  "a_retenir": [
+    "Nod compare les annonces dans son propre navigateur.",
+    "Nod est gratuit ; cette connexion à ChatGPT nécessite un abonnement payant.",
+    "Vérifie l’annonce et la taille du cadre avant de décider."
+  ],
+  "faq": [
+    {
+      "q": "Faut-il installer n8n pour utiliser Nod ?",
+      "r": "Non. Nod est une application distincte créée par l’équipe de n8n."
+    },
+    {
+      "q": "Puis-je utiliser un compte ChatGPT gratuit ?",
+      "r": "Non. La connexion à ChatGPT dans Nod nécessite un abonnement ChatGPT Plus ou Pro."
+    },
+    {
+      "q": "Nod va-t-il écrire aux vendeurs ?",
+      "r": "Cette demande sert à comparer des annonces. Pour contacter un vendeur, Nod doit d’abord te demander ton accord dans ce scénario."
+    }
+  ],
+  "intertitres": {
+    "probleme": "Pourquoi comparer des vélos sur Leboncoin prend du temps",
+    "avant": "Ce qu’il te faut pour démarrer sur Windows",
+    "methode": "Comment installer Nod et chercher un vélo en 5 étapes",
+    "prompt": "La demande à copier pour comparer les annonces",
+    "tests": "Testé sur des annonces de vélos d’occasion",
+    "depannage": "Que vérifier si la recherche bloque ?",
+    "conseil": "Le bon réflexe avant de retenir un vélo",
+    "faq": "Questions fréquentes sur l’assistant Nod"
+  },
+  "sources": [
+    {
+      "nom": "Nod — installation sur Windows",
+      "url": "https://nod.n8n.io/docs/get-started/install-desktop/"
+    },
+    {
+      "nom": "Nod — connexion à ChatGPT",
+      "url": "https://nod.n8n.io/docs/connect/models/"
+    }
+  ],
+  "ecrit_par": "Cerbère",
+  "prompt": "Trouve les 3 meilleurs vélos d'occasion sur Leboncoin, à moins de 300 €, et dis-moi lequel tu achèterais.",
+  "tests": {
+    "date": "2026-12-11",
+    "cas": "Non lancé",
+    "resume": "Prompt écrit pour Nod (outil à part qui pilote le PC et fouille Leboncoin) : règle du 09/12, pas de test.",
+    "resultats": [
+      {
+        "outil": "ChatGPT",
+        "verdict": "non_teste",
+        "note": "Prompt écrit pour Nod (outil à part qui pilote le PC et fouille Leboncoin) : règle du 09/12, pas de test."
+      },
+      {
+        "outil": "Gemini",
+        "verdict": "non_teste",
+        "note": "Prompt écrit pour Nod (outil à part qui pilote le PC et fouille Leboncoin) : règle du 09/12, pas de test."
+      },
+      {
+        "outil": "Claude",
+        "verdict": "non_teste",
+        "note": "Prompt écrit pour Nod (outil à part qui pilote le PC et fouille Leboncoin) : règle du 09/12, pas de test."
+      }
+    ]
+  },
+  "suivant": 78
+}
