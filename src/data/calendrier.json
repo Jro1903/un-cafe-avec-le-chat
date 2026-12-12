@@ -60,11 +60,12 @@
       "id": 74,
       "s": "ia",
       "date": "2026-12-11",
-      "titre": "Organiser un voyage avec l'IA",
-      "mot": "ORGANISER",
-      "min": 5,
+      "titre": "Crée ton appli de voyage avec l'IA, sans coder",
+      "mot": "CRÉE",
+      "min": 9,
       "niveau": 3,
-      "type": "Tuto"
+      "type": "Tuto",
+      "slug": "appli-voyage-ia"
     },
     {
       "id": 75,
