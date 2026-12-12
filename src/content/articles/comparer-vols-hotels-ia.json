@@ -1,0 +1,196 @@
+{
+  "slug": "comparer-vols-hotels-ia",
+  "serie": "ia",
+  "id": 73,
+  "date": "2026-12-11",
+  "titre": "Comparer vols et hôtels avec l’IA dans un tableau",
+  "sous_titre": "Niveau intermédiaire · 2 tasses · Un exemple Paris-Lisbonne pour passer de la recherche au comparatif.",
+  "minutes": 7,
+  "mot_cle": "",
+  "video": {
+    "duree": "",
+    "decor": "soir"
+  },
+  "mots_couleur": [
+    "vols et hôtels",
+    "tableau"
+  ],
+  "chapo": "Pour comparer vols et hôtels avec l’IA, active la recherche approfondie, précise tes dates et tes critères, puis demande un tableau avec les liens directs. Tu pourras mettre les offres côte à côte et vérifier les conditions d’annulation sur la page de réservation avant de payer.",
+  "chat_intro": "Quinze onglets pour un week-end, c’est beaucoup de bagages pour un navigateur.",
+  "phrase": "Fais chercher les vols et les hôtels par l’IA pour gagner du temps sur le tri, puis vérifie toi-même l’offre que tu veux réserver.",
+  "resume": [
+    [
+      "Niveau",
+      "2 tasses : intermédiaire"
+    ],
+    [
+      "Outil",
+      "ChatGPT ou Gemini avec la recherche approfondie, ou Claude avec le mode Recherche et la recherche web activée."
+    ],
+    [
+      "Temps",
+      "Compte quelques minutes pour la recherche, puis le temps de vérifier les offres que tu retiens."
+    ]
+  ],
+  "niveau": 2,
+  "probleme": "Si tu écris seulement « Trouve-moi un vol et un hôtel pour Lisbonne », tu peux recevoir trois sites de réservation et devoir tout comparer toi-même. La demande ne précise ni tes horaires ni tes critères pour l’hôtel. La recherche approfondie consulte des pages en ligne, puis le tableau te permet de comparer les offres selon les mêmes critères.",
+  "diagramme": {
+    "titre": "Du projet de voyage au tableau de réservation",
+    "type": "etapes",
+    "blocs": [
+      {
+        "titre": "Active la recherche",
+        "texte": "Sélectionne la recherche approfondie dans ton assistant."
+      },
+      {
+        "titre": "Précise tes critères",
+        "texte": "Indique le trajet, les dates, le budget et les conditions de l’hôtel."
+      },
+      {
+        "titre": "Lis le tableau",
+        "texte": "Compare les horaires et les prix des vols, puis les quartiers et notes des hôtels."
+      },
+      {
+        "titre": "Vérifie l’offre retenue",
+        "texte": "Ouvre le lien direct et relis la condition d’annulation avant de payer."
+      }
+    ],
+    "chute": "Le tableau sert à faire le tri ; la page de réservation sert à vérifier."
+  },
+  "seo": {
+    "titre": "Comparer vols et hôtels avec l’IA : un seul tableau",
+    "description": "Comparer vols et hôtels avec l’IA sans quinze onglets : précise tes critères, obtiens un tableau avec les liens et vérifie l’annulation avant de payer.",
+    "mot_cle": "comparer vols et hôtels avec l’IA",
+    "variantes": [
+      "comparer des vols et des hôtels avec l’IA",
+      "tableau de comparaison des vols et hôtels",
+      "recherche approfondie pour préparer un voyage"
+    ]
+  },
+  "avant": {
+    "outil": "ChatGPT ou Gemini avec la recherche approfondie, ou Claude avec le mode Recherche et la recherche web activée.",
+    "cout": "0 € pour essayer avec l’accès gratuit limité de ChatGPT ou de Gemini, si ton compte permet encore une recherche. Les quotas dépendent de la formule ; sur Claude, le mode Research nécessite un abonnement payant.",
+    "temps": "Compte quelques minutes pour la recherche, puis le temps de vérifier les offres que tu retiens.",
+    "materiel": "Prépare ton trajet, la date du vol, les nuits à l’hôtel et ton budget par nuit. Si tu reprends l’exemple, remplace « vendredi soir » par le vendredi que tu vises."
+  },
+  "etapes": [
+    {
+      "titre": "Active la recherche approfondie",
+      "texte": "Dans ChatGPT, ouvre le menu des outils (+) dans la zone de saisie et choisis « Recherche approfondie ». Dans Gemini, sur ordinateur, choisis « Ajouter des fichiers », puis « Deep Research ». Dans Claude, active la recherche web, puis choisis « Recherche » dans le menu +. Fais ce choix avant d’envoyer ta demande.",
+      "resultat": "Le mode de recherche est sélectionné pour ta demande, au lieu d’un simple échange dans le chat."
+    },
+    {
+      "titre": "Envoie une demande avec tes critères",
+      "texte": "Reprends la demande à copier. Dans l’exemple, tu cherches un vol Paris-Lisbonne le vendredi soir et un hôtel à moins de cent euros la nuit, bien noté, en quartier central et avec annulation gratuite. Indique les dates de séjour. Garde la demande de tableau avec les liens. Si ChatGPT ou Gemini te présente un plan, vérifie qu’il reprend tes critères, puis lance la recherche.",
+      "resultat": "La recherche démarre avec un trajet, des dates et des critères précis, plutôt qu’une destination seule."
+    },
+    {
+      "titre": "Repère les offres dans le tableau",
+      "texte": "Quand le rapport arrive, lis d’abord les lignes de vols : repère l’horaire du vendredi soir, puis compare les prix. Pour les hôtels, regarde le prix par nuit, le quartier et la note. Si un détail qui compte pour toi manque, ne l’interprète pas comme un critère rempli : mets la ligne de côté jusqu’à ce que tu puisses le vérifier.",
+      "resultat": "Tu as des offres à comparer, avec des horaires et prix pour les vols, des quartiers et notes pour les hôtels et des liens pour retrouver les offres."
+    },
+    {
+      "titre": "Ouvre le lien de l’offre retenue",
+      "texte": "Suis le lien direct depuis une ligne qui t’intéresse. Compare le prix et les dates du tableau à ce que tu vois sur la page. Pour un hôtel, lis aussi la condition d’annulation de l’offre sélectionnée. Si le lien débouche sur une autre offre ou si la condition n’est pas claire, ne traite pas la ligne comme vérifiée.",
+      "resultat": "Tu sais si l’offre correspond encore à ce que tu as lu dans le tableau avant de décider de réserver."
+    }
+  ],
+  "depannage": [
+    {
+      "probleme": "Tu reçois seulement des noms de sites de réservation.",
+      "solution": "Vérifie que la recherche approfondie est sélectionnée. Renvoie les critères en demandant un tableau et un lien direct pour chaque offre, pas une liste de sites à consulter."
+    },
+    {
+      "probleme": "Le tableau mélange des vols du matin et du soir.",
+      "solution": "Précise la date et rappelle que tu veux les départs du vendredi soir. Si un résultat ne respecte pas ton horaire, ne le compare pas comme s’il correspondait."
+    },
+    {
+      "probleme": "Un hôtel est marqué « annulation gratuite », sans détail.",
+      "solution": "Demande la phrase exacte sur l’annulation et retrouve-la sur la page de l’offre. Tant que tu ne l’as pas lue, ne compte pas l’annulation gratuite comme acquise."
+    }
+  ],
+  "conseil": {
+    "titre": "Fais citer la condition d’annulation",
+    "texte": [
+      "Ajoute cette demande à la recherche : « Pour chaque hôtel, cite la phrase exacte sur l’annulation. » Une phrase citée est plus facile à retrouver sur la page qu’un simple « oui » dans le tableau. Lis-la en entier : si une date ou une condition est indiquée, vérifie qu’elle te convient.",
+      "Rattache la phrase à l’offre exacte que tu envisages, pas seulement au nom de l’hôtel. Si tu ne retrouves pas le passage ou si la page ne dit pas la même chose que le rapport, fie-toi à ce que la page indique pour la réservation."
+    ],
+    "chat": "L’astérisque ne prend pas de place dans le tableau, mais il mérite ton attention avant de payer.",
+    "source": {
+      "nom": "Conseil de bon sens"
+    }
+  },
+  "exercice": "Lance l’exemple Paris-Lisbonne en remplaçant le vendredi et les nuits par les dates qui t’intéressent. Choisis ensuite une ligne d’hôtel sous cent euros la nuit, ouvre son lien et essaie de retrouver la phrase exacte sur l’annulation. Si tu n’en trouves aucune qui passe ces vérifications, ne valide aucune ligne pour l’exercice.",
+  "a_retenir": [
+    "Active la recherche approfondie avant d’envoyer tes critères.",
+    "Demande un tableau avec des liens directs pour comparer les offres.",
+    "Vérifie le prix et la condition d’annulation sur la page de réservation."
+  ],
+  "faq": [
+    {
+      "q": "Faut-il payer pour comparer vols et hôtels avec l’IA ?",
+      "r": "ChatGPT et Gemini proposent un accès gratuit limité à la recherche approfondie. Avec Claude, la fonction Recherche est réservée aux formules payantes."
+    },
+    {
+      "q": "Que doit contenir le tableau comparatif ?",
+      "r": "Demande le vol, son horaire et son prix, puis l’hôtel, son prix par nuit, son quartier et sa note. Demande aussi un lien direct par offre et la phrase d’annulation pour les hôtels."
+    },
+    {
+      "q": "Puis-je me fier au prix affiché dans le tableau ?",
+      "r": "Utilise le prix comme point de comparaison. Avant de payer, ouvre le lien de l’offre et vérifie le tarif affiché pour tes dates."
+    }
+  ],
+  "intertitres": {
+    "probleme": "Pourquoi comparer des vols et des hôtels avec l’IA ?",
+    "avant": "Quel assistant choisir pour la recherche approfondie ?",
+    "methode": "Comparer vols et hôtels avec l’IA en 4 étapes",
+    "prompt": "La demande à copier pour le trajet Paris-Lisbonne",
+    "tests": "Les assistants qui proposent la recherche approfondie",
+    "depannage": "Quand le tableau ne permet pas de choisir",
+    "conseil": "Que cache l’astérisque d’une annulation gratuite ?",
+    "faq": "Questions fréquentes sur le comparatif de voyage"
+  },
+  "sources": [
+    {
+      "nom": "OpenAI — Recherche approfondie dans ChatGPT",
+      "url": "https://help.openai.com/fr-fr/articles/10500283-deep-research-in-chatgpt"
+    },
+    {
+      "nom": "OpenAI — Formules et accès à la recherche approfondie",
+      "url": "https://openai.com/chatgpt/pricing/"
+    },
+    {
+      "nom": "Google — Utiliser Deep Research dans Gemini",
+      "url": "https://support.google.com/gemini/answer/15719111?hl=fr"
+    },
+    {
+      "nom": "Anthropic — Utiliser la recherche sur Claude",
+      "url": "https://support.claude.com/fr/articles/11088861-utiliser-la-recherche-sur-claude"
+    }
+  ],
+  "ecrit_par": "Cerbère",
+  "prompt": "Vols Paris-Lisbonne vendredi soir, hôtels à moins de 100 € la nuit. Annulation gratuite, bonne note, quartier central : un tableau avec les liens.",
+  "tests": {
+    "date": "2026-12-11",
+    "cas": "Vols Paris-Lisbonne vendredi soir et hôtels < 100 € (prompt tel quel)",
+    "resume": "Les trois cherchent sur le web et rendent un tableau avec liens : vols (Ryanair, Transavia, Air France, TAP) et hôtels sous 100 € la nuit. ChatGPT n'a pas pu confirmer l'annulation gratuite ; Claude a filtré sur Booking (note 8+, annulation gratuite) mais a supposé le vendredi suivant.",
+    "resultats": [
+      {
+        "outil": "ChatGPT",
+        "verdict": "ok",
+        "note": "Annulation gratuite non confirmée pour les hôtels proposés."
+      },
+      {
+        "outil": "Gemini",
+        "verdict": "ok",
+        "note": "Annulation gratuite à vérifier sur la page de réservation (il le dit)."
+      },
+      {
+        "outil": "Claude",
+        "verdict": "ok",
+        "note": "A pris le vendredi 18/12 par hypothèse et l'a dit."
+      }
+    ]
+  },
+  "suivant": 75
+}
