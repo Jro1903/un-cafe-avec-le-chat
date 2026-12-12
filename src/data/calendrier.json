@@ -49,11 +49,12 @@
       "id": 73,
       "s": "ia",
       "date": "2026-12-11",
-      "titre": "Organiser un voyage avec l'IA",
-      "mot": "ORGANISER",
-      "min": 5,
+      "titre": "Comparer vols et hôtels avec l’IA dans un tableau",
+      "mot": "COMPARER",
+      "min": 7,
       "niveau": 2,
-      "type": "Tuto"
+      "type": "Tuto",
+      "slug": "comparer-vols-hotels-ia"
     },
     {
       "id": 74,
