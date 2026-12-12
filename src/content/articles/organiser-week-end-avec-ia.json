@@ -1,0 +1,178 @@
+{
+  "slug": "organiser-week-end-avec-ia",
+  "serie": "ia",
+  "id": 72,
+  "date": "2026-12-11",
+  "titre": "Comment organiser un week-end avec l'IA en un seul message ?",
+  "sous_titre": "Niveau débutant, 1 tasse : un programme à ton rythme, avec les prix et le total.",
+  "minutes": 5,
+  "mot_cle": "",
+  "video": {
+    "duree": "",
+    "decor": "jour"
+  },
+  "mots_couleur": [
+    "week-end",
+    "un seul message"
+  ],
+  "chapo": "Pour organiser un week-end avec l'IA, indique dans un seul message la destination, le nombre de voyageurs, ton budget sur place, tes moyens de déplacement et tes envies. Demande un programme heure par heure avec les prix et le total : tu pourras voir si le parcours te convient et si les dépenses prévues rentrent dans ton budget.",
+  "chat_intro": "Si ton week-end commence au brunch, autant le dire à l'IA avant qu'elle te programme une visite au réveil.",
+  "phrase": "Donne tes envies et tes contraintes à l'IA dans un seul message pour obtenir un programme de week-end avec des heures, des prix et un total.",
+  "resume": [
+    [
+      "Niveau",
+      "1 tasse : débutant"
+    ],
+    [
+      "Outil",
+      "La version gratuite de ChatGPT, Gemini ou Claude : choisis un seul assistant."
+    ],
+    [
+      "Temps",
+      "Environ 1 minute pour obtenir une première proposition ; la vérification des horaires et des prix se fait ensuite."
+    ]
+  ],
+  "niveau": 1,
+  "probleme": "Si tu écris seulement « Organise-moi un week-end à Lisbonne », l'IA peut te proposer des monuments, le tramway et des pâtisseries. Cette liste te donne des idées, mais elle ne te dit pas à quelle heure partir ni combien tu dépenseras. Et sans connaître tes envies, l'IA n'a aucune raison de privilégier un brunch tardif plutôt qu'une visite le matin.",
+  "diagramme": {
+    "titre": "D'une liste de visites à un week-end qui te ressemble",
+    "type": "etapes",
+    "blocs": [
+      {
+        "titre": "Note tes critères",
+        "texte": "Destination, nombre de voyageurs, budget sur place, déplacements et envies."
+      },
+      {
+        "titre": "Envoie un message",
+        "texte": "Demande un programme heure par heure, avec les prix et le total."
+      },
+      {
+        "titre": "Relis le programme",
+        "texte": "Vérifie le rythme, les trajets et le total pour ton budget sur place."
+      }
+    ],
+    "chute": "Tu as un programme à examiner, pas juste une liste de monuments."
+  },
+  "seo": {
+    "titre": "Organiser un week-end avec l'IA en un message",
+    "description": "Pour organiser un week-end avec l'IA sans recevoir une simple liste de visites, envoie un seul message et obtiens un programme avec horaires et budget.",
+    "mot_cle": "organiser un week-end avec l'IA",
+    "variantes": [
+      "préparer un week-end avec l'IA",
+      "planifier un voyage avec l'IA",
+      "créer un itinéraire de week-end avec ChatGPT"
+    ]
+  },
+  "avant": {
+    "outil": "La version gratuite de ChatGPT, Gemini ou Claude : choisis un seul assistant.",
+    "cout": "0 € pour envoyer la demande avec la formule gratuite. Le budget du séjour est à part.",
+    "temps": "Environ 1 minute pour obtenir une première proposition ; la vérification des horaires et des prix se fait ensuite.",
+    "materiel": "Un téléphone ou un ordinateur et une idée de ton budget sur place."
+  },
+  "etapes": [
+    {
+      "titre": "Note ce qui compte pour toi",
+      "texte": "Pars de tes contraintes plutôt que d'une liste de monuments. Dans l'exemple de la vidéo, le week-end se passe à Lisbonne, pour deux, avec quatre cents euros sur place et sans voiture. Le couple aime bien manger et se lever tard.",
+      "resultat": "Tu as de quoi dire à l'IA où tu vas, avec qui, combien tu veux dépenser et quel rythme tu veux garder."
+    },
+    {
+      "titre": "Envoie tout dans un seul message",
+      "texte": "Dans la conversation avec l'assistant, utilise le message à copier et adapte les détails à ton séjour. Garde la demande d'un programme heure par heure, avec les prix des repas et des trajets et un total à la fin.",
+      "resultat": "La réponse te propose des activités dans l'ordre de la journée, avec des adresses pour les repas et des prix à examiner."
+    },
+    {
+      "titre": "Relis le programme et le total",
+      "texte": "Regarde d'abord à quelle heure commence le samedi. Dans l'exemple de Lisbonne, rien avant 11 heures : brunch près de l'hôtel, puis vieux quartier à pied l'après-midi et coucher de soleil. En bas de la réponse, compare le total prévu aux quatre cents euros sur place.",
+      "resultat": "Tu vois si le programme respecte ton rythme et si le total annoncé tient dans ton budget."
+    }
+  ],
+  "depannage": [
+    {
+      "probleme": "L'IA renvoie une liste de lieux, sans horaires.",
+      "solution": "Réunis tes envies et tes contraintes dans le même message et termine par une demande de programme heure par heure."
+    },
+    {
+      "probleme": "Le prix d'un repas ou d'un trajet manque, ou le total n'apparaît pas.",
+      "solution": "Demande le prix de chaque repas et de chaque trajet, puis un total pour deux personnes si tu reprends l'exemple de Lisbonne."
+    }
+  ],
+  "conseil": {
+    "titre": "Le budget n'est pas le seul critère",
+    "texte": [
+      "Deux programmes au même prix ne donnent pas forcément le même week-end. Si tu veux te lever tard et bien manger, dis-le dès le départ : dans l'exemple, le brunch donne le ton de la journée, au lieu de s'ajouter à une matinée déjà chargée."
+    ],
+    "chat": "Demander juste « un week-end », c'est comme commander « à manger » au restaurant.",
+    "source": {
+      "nom": "Conseil de bon sens"
+    }
+  },
+  "exercice": "Reprends le message de Lisbonne et adapte-le à une destination que tu envisages. Change le budget et remplace les envies du couple par les tiennes, puis vérifie que la première activité et le total correspondent à ce que tu as demandé.",
+  "a_retenir": [
+    "Réunis budget, déplacements et envies dans un seul message.",
+    "Demande des horaires, les prix et un total pour ton groupe.",
+    "Vérifie les prix et les horaires avant de réserver."
+  ],
+  "faq": [
+    {
+      "q": "Faut-il payer pour préparer un week-end avec l'IA ?",
+      "r": "Non. Tu peux envoyer cette demande avec la version gratuite de ChatGPT, Gemini ou Claude, sans prendre d'abonnement payant."
+    },
+    {
+      "q": "Que représentent les quatre cents euros de l'exemple à Lisbonne ?",
+      "r": "Les quatre cents euros sont le budget sur place pour deux personnes dans la demande, pas un prix garanti pour le séjour."
+    },
+    {
+      "q": "Peut-on se fier aux prix et aux horaires proposés par l'IA ?",
+      "r": "Prends les prix et les horaires donnés par l'IA comme des indications pour préparer ton séjour. Vérifie-les auprès des établissements et des transporteurs avant de réserver."
+    }
+  ],
+  "intertitres": {
+    "probleme": "Pourquoi l'IA propose un week-end trop générique",
+    "avant": "Ce qu'il te faut pour préparer ton séjour",
+    "methode": "Organiser un week-end avec l'IA en 3 étapes",
+    "prompt": "Le message à copier pour ton séjour",
+    "tests": "Les assistants gratuits pour préparer ton séjour",
+    "depannage": "Que faire si le programme ne te convient pas ?",
+    "conseil": "Donne ton rythme, pas seulement ta destination",
+    "faq": "Questions fréquentes sur les itinéraires et le budget"
+  },
+  "sources": [
+    {
+      "nom": "OpenAI : formule gratuite de ChatGPT",
+      "url": "https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq"
+    },
+    {
+      "nom": "Google : accès à Gemini sans forfait Google AI",
+      "url": "https://support.google.com/gemini/answer/16275805?hl=fr"
+    },
+    {
+      "nom": "Anthropic : formule gratuite de Claude",
+      "url": "https://www.anthropic.com/pricing"
+    }
+  ],
+  "ecrit_par": "Cerbère",
+  "prompt": "Week-end à Lisbonne pour 2, 400 € sur place, sans voiture. On adore manger, on se lève tard : programme heure par heure, avec les prix.",
+  "tests": {
+    "date": "2026-12-11",
+    "cas": "Week-end à Lisbonne pour 2, 400 € sur place (prompt tel quel)",
+    "resume": "Les trois rendent un programme heure par heure avec des prix : ChatGPT (tableau par jour, 132 € + 105 €, adresses réelles), Gemini (créneaux horaires, prix souvent en fourchettes indicatives), Claude (recherche web, programme vendredi-dimanche, budget détaillé 344 €).",
+    "resultats": [
+      {
+        "outil": "ChatGPT",
+        "verdict": "ok",
+        "note": ""
+      },
+      {
+        "outil": "Gemini",
+        "verdict": "ok",
+        "note": "Prix des repas en fourchettes indicatives, pas toujours chiffrés précisément."
+      },
+      {
+        "outil": "Claude",
+        "verdict": "ok",
+        "note": ""
+      }
+    ]
+  },
+  "suivant": 75
+}
