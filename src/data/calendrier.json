@@ -71,11 +71,12 @@
       "id": 75,
       "s": "ia",
       "date": "2026-12-12",
-      "titre": "Nod : l'assistant qui pilote ton PC, avec n8n",
-      "mot": "NOD",
+      "titre": "Comment installer Nod et chercher un vélo sur Leboncoin ?",
+      "mot": "COMMENT",
       "min": 5,
       "niveau": 1,
-      "type": "Tuto"
+      "type": "Tuto",
+      "slug": "installer-nod-velo-leboncoin"
     },
     {
       "id": 76,
