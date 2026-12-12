@@ -1,0 +1,209 @@
+{
+  "slug": "appli-voyage-ia",
+  "serie": "ia",
+  "id": 74,
+  "date": "2026-12-11",
+  "titre": "Crée ton appli de voyage avec l'IA, sans coder",
+  "sous_titre": "Niveau expert · 3 tasses — Un prompt pour réunir le programme, les adresses et les comptes de ton groupe.",
+  "minutes": 9,
+  "mot_cle": "",
+  "video": {
+    "duree": "",
+    "decor": "nuit"
+  },
+  "mots_couleur": [
+    "appli de voyage",
+    "sans coder"
+  ],
+  "chapo": "Pour créer une appli de voyage avec l'IA sans coder, colle ton itinéraire dans Claude avec le prompt de la vidéo : Claude génère un artefact interactif avec le programme jour par jour, les adresses sur une carte, les dépenses du groupe et des phrases en portugais. Vérifie le calcul des remboursements et la sauvegarde dans ton navigateur avant de partager l'appli selon les options de ton compte.",
+  "chat_intro": "Les cafés sont meilleurs quand personne n'a besoin de fouiller ses poches pour refaire les comptes.",
+  "phrase": "Donne ton itinéraire à Claude pour créer ton appli de voyage, puis vérifie les remboursements, la sauvegarde et le partage avant de l'utiliser avec tes amis.",
+  "resume": [
+    [
+      "Niveau",
+      "3 tasses : expert"
+    ],
+    [
+      "Outil",
+      "Claude, formule Free, dans un navigateur. La méthode suit l'artefact Claude : c'est l'interface interactive que Claude affiche à côté de la conversation. Gemini et ChatGPT ont aussi un Canvas pour travailler sur une appli ou son code, mais les possibilités de partage ne sont pas identiques."
+    ],
+    [
+      "Temps",
+      "Une minute dans la vidéo pour lancer la génération ; prévois ensuite le temps de vérifier les adresses, le calcul, la sauvegarde et l'accès. Ce n'est pas un délai garanti pour obtenir une appli prête à partager."
+    ]
+  ],
+  "niveau": 3,
+  "probleme": "Quatre amis, cinq jours à Lisbonne : les billets sont dans les mails, le programme dans une note et les dépenses sur des tickets. Dès que quelqu'un cherche une adresse ou veut savoir qui a avancé une dépense, il faut rouvrir plusieurs sources. Au retour, le groupe doit encore distinguer ce que chacun a payé de ce que chacun doit réellement. Le but de l'appli est de retrouver les informations utiles au même endroit et de calculer les remboursements à partir des dépenses saisies, pas de remplacer les billets originaux.",
+  "diagramme": {
+    "titre": "De ton itinéraire à une appli de voyage utilisable",
+    "type": "etapes",
+    "blocs": [
+      {
+        "titre": "Prépare ton itinéraire",
+        "texte": "Rassemble le programme et les adresses déjà vérifiées."
+      },
+      {
+        "titre": "Génère ton appli",
+        "texte": "Colle l'itinéraire et le prompt dans la même demande à Claude."
+      },
+      {
+        "titre": "Vérifie les remboursements",
+        "texte": "Ajoute une dépense fictive et contrôle qui doit rembourser qui."
+      },
+      {
+        "titre": "Vérifie la sauvegarde",
+        "texte": "Demande le stockage local, puis recharge l'appli dans le même navigateur."
+      },
+      {
+        "titre": "Partage ton appli",
+        "texte": "Utilise le partage disponible et fais vérifier l'accès sur un téléphone."
+      }
+    ],
+    "chute": "Le lien donne accès à l'appli ; il ne synchronise pas les dépenses stockées en local."
+  },
+  "seo": {
+    "titre": "Appli de voyage avec l'IA : crée-la sans coder",
+    "description": "Billets, adresses et dépenses éparpillés ? Crée une appli de voyage avec l'IA dans Claude pour réunir ton itinéraire et calculer les remboursements.",
+    "mot_cle": "appli de voyage avec l'IA",
+    "variantes": [
+      "créer une appli de voyage avec Claude",
+      "appli de voyage sans coder",
+      "organiser un voyage avec l'IA"
+    ]
+  },
+  "avant": {
+    "outil": "Claude, formule Free, dans un navigateur. La méthode suit l'artefact Claude : c'est l'interface interactive que Claude affiche à côté de la conversation. Gemini et ChatGPT ont aussi un Canvas pour travailler sur une appli ou son code, mais les possibilités de partage ne sont pas identiques.",
+    "cout": "0 € pour créer l'artefact avec Claude Free, dans les limites de la formule. Le partage d'un nouvel artefact nécessite une offre payante compatible ; Claude distingue ces artefacts des anciens, dont les options diffèrent.",
+    "temps": "Une minute dans la vidéo pour lancer la génération ; prévois ensuite le temps de vérifier les adresses, le calcul, la sauvegarde et l'accès. Ce n'est pas un délai garanti pour obtenir une appli prête à partager.",
+    "materiel": "Ton itinéraire, les adresses que tu as déjà vérifiées, un navigateur et un téléphone pour contrôler l'affichage. Garde les confirmations de réservation et les vrais justificatifs en dehors de cet essai."
+  },
+  "etapes": [
+    {
+      "titre": "Prépare ton itinéraire",
+      "texte": "Reprends ta note de voyage et rassemble le programme jour par jour et les adresses à afficher. Pour le cas de la vidéo, indique Lisbonne, cinq jours et quatre participants. Si une adresse manque, laisse-la à compléter plutôt que de présenter un résultat supposé comme une réservation. Garde les billets, références de réservation et autres renseignements privés dans leurs supports d'origine : pour construire l'interface, Claude a besoin du programme et des lieux, pas de tes justificatifs.",
+      "resultat": "Tu as un bloc de texte que tu peux relire d'un coup : chaque activité prévue est rattachée à un jour et chaque adresse connue figure en clair."
+    },
+    {
+      "titre": "Génère l'artefact dans Claude",
+      "texte": "Dans la conversation Claude, colle ton itinéraire et le prompt du bloc à copier dans le même message, puis envoie-le. C'est l'association des deux qui compte : l'itinéraire donne les données, le prompt donne la structure de l'appli. Claude écrit le code et l'artefact affiche le résultat à côté de l'échange, sans serveur à installer de ton côté. Une fois l'interface ouverte, compare les jours et les adresses avec ta note plutôt que de faire confiance à la carte parce qu'elle s'affiche.",
+      "resultat": "Tu vois une appli utilisable et pas seulement des instructions : le programme jour par jour, la carte des adresses, l'espace de dépenses et les phrases en portugais sont repérables."
+    },
+    {
+      "titre": "Contrôle un remboursement",
+      "texte": "Dans l'espace dépenses de l'appli, ajoute une dépense fictive payée par une seule personne et répartie à parts égales entre les quatre amis. Compare le résultat avec un calcul à la main. Le payeur a avancé la totalité mais doit aussi sa propre part ; ce sont les autres qui lui remboursent la leur. Fais ce contrôle avant de saisir les vrais tickets : une liste qui affiche correctement le total peut tout de même se tromper sur le sens des remboursements.",
+      "resultat": "La dépense apparaît et l'appli indique qui doit rembourser qui ; le payeur n'est pas invité à se rembourser lui-même."
+    },
+    {
+      "titre": "Contrôle la sauvegarde des dépenses",
+      "texte": "Demande à Claude de conserver les dépenses dans le stockage local du navigateur et de relire ce stockage à l'ouverture de l'appli. Dans la version modifiée, ajoute de nouveau une dépense fictive, puis recharge la même page dans le même navigateur. Vérifie l'entrée et le remboursement affiché, pas simplement que l'interface s'ouvre encore. Le conseil de la vidéo porte sur cette persistance locale ; il ne crée pas un registre commun dans lequel chacun peut saisir ses achats depuis son téléphone.",
+      "resultat": "Après le rechargement, la dépense et le remboursement correspondant sont encore visibles dans ce navigateur."
+    },
+    {
+      "titre": "Vérifie l'accès avant le départ",
+      "texte": "Sur Claude web, regarde si l'artefact affiche « Share » ou, pour un ancien artefact, « Publish ». Si ton offre permet d'inviter tes amis, préfère cette option. Avec « Publish », le lien est public : ne l'envoie que si le contenu peut être vu au-delà du groupe. Une carte qui dépend d'un site externe peut empêcher le partage d'un nouvel artefact. Fais ouvrir le lien sur un téléphone par un ami. Si ton compte ne permet pas de partager cet artefact, garde-le pour ton usage personnel.",
+      "resultat": "Ton ami voit le programme et les adresses sur son téléphone si l'accès est bien configuré. Les dépenses enregistrées sur ton navigateur ne s'affichent pas automatiquement chez lui."
+    }
+  ],
+  "depannage": [
+    {
+      "probleme": "Claude affiche du code ou une checklist au lieu d'une appli utilisable.",
+      "solution": "Demande un artefact interactif plutôt qu'un bloc de code. Si Claude ne le crée pas, vérifie dans les capacités des paramètres que l'exécution du code et la création de fichiers sont activées. Relance la demande : tu dois pouvoir ajouter une dépense dans l'interface sans exécuter le code toi-même."
+    },
+    {
+      "probleme": "Une adresse de la carte ne correspond pas à ton programme.",
+      "solution": "Compare l'adresse affichée avec ton itinéraire, indique exactement à Claude laquelle doit être corrigée, puis ouvre de nouveau l'appli. Si tu n'as pas encore confirmé l'adresse, ne te sers pas du repère généré pour guider le groupe."
+    },
+    {
+      "probleme": "Les dépenses disparaissent après le rechargement ou ne sont pas visibles chez un ami.",
+      "solution": "Si elles disparaissent dans le même navigateur, demande à Claude de vérifier l'enregistrement à chaque modification et la restauration au chargement, puis refais l'essai avec une dépense fictive. Si elles restent chez toi mais pas chez ton ami, le stockage local fait son travail : partager l'accès à l'appli ne met pas en commun les données de vos navigateurs."
+    }
+  ],
+  "conseil": {
+    "titre": "Sauvegarde dans le navigateur",
+    "texte": [
+      "Demande explicitement à Claude d'utiliser le stockage local du navigateur, appelé localStorage, si l'environnement de l'artefact l'autorise. Une liste qui ne vit qu'en mémoire est perdue au rechargement. Avec le stockage local, la version de l'appli qui tourne dans le navigateur peut relire les dépenses qu'elle avait enregistrées. Vérifie-le sur une saisie fictive avec la version et le lien que tu comptes utiliser, pas seulement dans l'aperçu.",
+      "Pour le voyage, décide qui tient les comptes si vous utilisez cette version locale. Si ton groupe a besoin d'un registre collectif que chacun peut modifier, traite la synchronisation comme une fonction distincte et vérifie aussi qui peut lire ou modifier ces données. Ne prends pas un lien qui s'ouvre pour une preuve que les comptes sont partagés."
+    ],
+    "chat": "Pour commander entre deux vérifications : « Um café, por favor. »",
+    "source": {
+      "nom": "Conseil de bon sens"
+    }
+  },
+  "exercice": "Prends une journée de ton itinéraire et génère l'appli avec une adresse vérifiée et quatre participants fictifs. Saisis une dépense fictive, note qui rembourse le payeur, recharge la page et compare le résultat. Si le total reste visible mais que le détail a disparu, ne considère pas la sauvegarde comme réussie.",
+  "a_retenir": [
+    "Colle ton itinéraire et le prompt dans Claude pour obtenir une appli, pas une simple liste.",
+    "Contrôle les adresses et les remboursements avant d'utiliser les données du voyage.",
+    "Un lien donne accès à l'appli ; le stockage local conserve les dépenses dans ton navigateur."
+  ],
+  "faq": [
+    {
+      "q": "Puis-je créer une appli de voyage sans savoir coder ?",
+      "r": "Oui. Claude génère le code à partir de ton itinéraire et du prompt, puis affiche l'appli en artefact. Ton travail consiste à vérifier que les bonnes informations s'affichent et que le calcul correspond aux dépenses saisies."
+    },
+    {
+      "q": "Créer et partager l'artefact Claude coûte-t-il la même chose ?",
+      "r": "Créer un artefact dans une conversation est possible avec Claude Free, dans les limites de l'offre. Sur les nouveaux artefacts, les options de partage nécessitent une offre payante compatible. Les anciens artefacts suivent d'autres règles."
+    },
+    {
+      "q": "Mes amis verront-ils mes dépenses en ouvrant le lien ?",
+      "r": "Non si l'appli conserve les dépenses uniquement dans le stockage local de ton navigateur. Les amis peuvent ouvrir la même interface si le partage le permet, mais ils ne récupèrent pas tes saisies par le lien."
+    },
+    {
+      "q": "Puis-je utiliser Gemini ou ChatGPT à la place de Claude ?",
+      "r": "Gemini Canvas peut générer une appli, et ChatGPT Canvas peut prévisualiser une interface web. Ne transpose pas directement les consignes de partage de Claude : vérifie les possibilités d'accès et le comportement de la sauvegarde dans l'outil que tu choisis."
+    }
+  ],
+  "intertitres": {
+    "probleme": "Pourquoi regrouper tes infos dans une appli de voyage ?",
+    "avant": "Ce qu'il te faut pour créer un artefact Claude",
+    "methode": "Comment créer ton appli de voyage avec l'IA en 5 étapes",
+    "prompt": "Le prompt pour générer ton programme et tes comptes",
+    "tests": "Les vérifications à faire avant de partager",
+    "depannage": "Que faire si la carte ou les comptes ne suivent pas ?",
+    "conseil": "Garder les dépenses après un rechargement",
+    "faq": "Questions fréquentes sur les artefacts et le stockage"
+  },
+  "sources": [
+    {
+      "nom": "Anthropic — Créer et utiliser des artefacts",
+      "url": "https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them"
+    },
+    {
+      "nom": "Anthropic — Partager des artefacts",
+      "url": "https://support.claude.com/en/articles/9547008-share-artifacts"
+    },
+    {
+      "nom": "Google — Créer et partager des applications avec Canvas",
+      "url": "https://support.google.com/gemini/answer/16047321?hl=fr-FR"
+    },
+    {
+      "nom": "OpenAI — Prototyper avec Canvas dans ChatGPT",
+      "url": "https://openai.com/business/learn/prototyping-with-canvas-in-chatgpt/"
+    }
+  ],
+  "ecrit_par": "Cerbère",
+  "prompt": "Crée une appli web : programme jour par jour, carte des adresses, dépenses partagées entre nous 4, phrases utiles en portugais.",
+  "tests": {
+    "date": "2026-12-11",
+    "cas": "Suite de la conversation du week-end à Lisbonne (prompt tel quel)",
+    "resume": "Les trois fabriquent l'appli avec les 4 parties (programme, carte, dépenses partagées à 4, phrases en portugais) : ChatGPT (appli à ouvrir ou fichier HTML), Claude (artefact avec onglets Programme, Carte, Dépenses, Phrases), Gemini (code d'un fichier HTML à enregistrer ; 1re réponse vide, bonne au 2e essai).",
+    "resultats": [
+      {
+        "outil": "ChatGPT",
+        "verdict": "ok",
+        "note": ""
+      },
+      {
+        "outil": "Gemini",
+        "verdict": "ok",
+        "note": "1re réponse vide, il a fallu « Réessayer » ; rend le code à copier dans un fichier plutôt qu'un aperçu."
+      },
+      {
+        "outil": "Claude",
+        "verdict": "ok",
+        "note": ""
+      }
+    ]
+  },
+  "suivant": 75
+}
