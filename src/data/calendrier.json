@@ -38,11 +38,12 @@
       "id": 72,
       "s": "ia",
       "date": "2026-12-11",
-      "titre": "Organiser un voyage avec l'IA",
-      "mot": "ORGANISER",
+      "titre": "Comment organiser un week-end avec l'IA en un seul message ?",
+      "mot": "COMMENT",
       "min": 5,
       "niveau": 1,
-      "type": "Tuto"
+      "type": "Tuto",
+      "slug": "organiser-week-end-avec-ia"
     },
     {
       "id": 73,
