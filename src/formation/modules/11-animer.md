@@ -1,3 +1,5 @@
+<div data-schema="animer"></div>
+
 Tu as l'aisance, la caméra, la scène. C'est un atout, et un piège : un bon showman peut faire passer une excellente journée à des gens qui n'ont rien appris. Mesure-toi à ce qu'**ils** savent faire à 17 h.
 
 ## Les dix premières minutes

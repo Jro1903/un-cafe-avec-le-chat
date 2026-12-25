@@ -31,7 +31,7 @@ const heures = MODULES.reduce((n, m) => n + parseInt(m.duree), 0);
 <header class="haut">
   <a class="marque" href="#accueil">Formation IA</a>
   <nav aria-label="Rubriques">
-    <a href="#revisions">Réviser</a><a href="#preuve">Entretien</a><a href="#kit">Modèles</a><a href="#sources">Sources</a>
+    <a href="#interro">Interro</a><a href="#oral">Oral</a><a href="#revisions">Réviser</a><a href="#kit">Modèles</a><a href="#sources">Sources</a>
   </nav>
   <button class="ouvre-menu" type="button" aria-haspopup="dialog">Sommaire</button>
 </header>
@@ -49,6 +49,8 @@ const heures = MODULES.reduce((n, m) => n + parseInt(m.duree), 0);
     </ol></div>
   ))}
   <div><p>À portée de main</p><ol>
+    <li><a href="#interro" data-lien="interro">Interro surprise</a></li>
+    <li><a href="#oral" data-lien="oral">Entraînement oral</a></li>
     <li><a href="#revisions" data-lien="revisions">Cartes de révision</a></li>
     <li><a href="#kit" data-lien="kit">Modèles à copier</a></li>
     <li><a href="#sources" data-lien="sources">Sources et mise à jour</a></li>
@@ -62,10 +64,11 @@ const heures = MODULES.reduce((n, m) => n + parseInt(m.duree), 0);
         <h1>Comprendre, construire et transmettre l'IA</h1>
         <p>{MODULES.length} modules ouverts sur {total}, soit {heures} heures de travail. Tu pars des bases, tu construis pour un client, tu finis avec des preuves à montrer.</p>
         <p class="actions"><a class="bouton" href="#modele" data-reprendre>Commencer le module 1</a><a href="#parcours">Voir les deux parcours</a></p>
+        <p class="alerte-interro" data-interro-prete hidden><strong>Interro surprise.</strong> <span data-interro-nombre></span> <a href="#interro">Y répondre</a></p>
       </div>
       <figure class="frontiere">
         <svg viewBox="0 0 640 640" role="img" aria-label="Ta frontière de compétences : un axe par module"></svg>
-        <figcaption>Ta frontière. Elle avance quand tu lis, réussis un quiz ou rends un cas pratique.</figcaption>
+        <figcaption>Ta frontière. Elle avance quand tu lis, réussis un quiz ou valides un cas pratique.</figcaption>
       </figure>
     </section>
 
@@ -73,7 +76,7 @@ const heures = MODULES.reduce((n, m) => n + parseInt(m.duree), 0);
       <h2>Ce que cette formation exige de toi</h2>
       <div class="trois">
         <div><h3>Produire</h3><p>Chaque module se termine par un livrable. Lire sans produire ne compte pas : la frontière n'avance qu'à moitié.</p></div>
-        <div><h3>Prouver</h3><p>Un quiz se valide à 4 sur 5. Un cas pratique a un critère de réussite, souvent jugé par quelqu'un d'autre que toi.</p></div>
+        <div><h3>Prouver</h3><p>Un quiz se valide à 4 sur 5, puis une interro surprise revient quelques jours après. Un cas pratique demande 14 sur 20 au correcteur.</p></div>
         <div><h3>Pratiquer devant des gens</h3><p>Aucun site ne fait de toi un expert. Un atelier réel, même avec une seule personne pour commencer, t'apprendra plus que trois modules.</p></div>
       </div>
     </section>
@@ -135,13 +138,23 @@ const heures = MODULES.reduce((n, m) => n + parseInt(m.duree), 0);
         <footer class="fin">
           <div class="coches">
             <label><input type="checkbox" data-coche="lu" data-id={m.id}> J'ai lu et compris le module</label>
-            <label><input type="checkbox" data-coche="cas" data-id={m.id}> J'ai produit le livrable du cas pratique</label>
+            <label><input type="checkbox" data-coche="cas" data-id={m.id}> Mon cas pratique a eu au moins 14 sur 20</label>
           </div>
           <div class="pas">{avant ? <a href={`#${avant.id}`}>Précédent : {avant.court}</a> : <a href="#accueil">Accueil</a>}{suivant ? <a class="bouton" href={`#${suivant.id}`}>Suivant : {suivant.court}</a> : <a class="bouton" href="#revisions">Réviser</a>}</div>
         </footer>
       </article>
     );
   })}
+
+  <article class="vue" id="interro">
+    <header class="tete"><h1>Interro surprise</h1><p class="objectif">Dix questions au plus, sur les modules que tu as déjà passés. Certaines sont nouvelles. Trois jours d'attente au minimum : retenir après avoir commencé à oublier, c'est ça qui fixe.</p></header>
+    <div class="texte"><div data-interro></div></div>
+  </article>
+
+  <article class="vue" id="oral">
+    <header class="tete"><h1>Entraînement oral</h1><p class="objectif">Une question, un chrono, ta voix. Réécoute-toi, puis note-toi. L'enregistrement reste dans cet onglet : il n'est envoyé nulle part et disparaît quand tu changes de question.</p></header>
+    <div class="texte"><div data-oral></div></div>
+  </article>
 
   <article class="vue" id="revisions">
     <header class="tete"><h1>Cartes de révision</h1><p class="objectif">Réponds à voix haute avant de retourner la carte. Une carte réussie revient de plus en plus tard, une carte ratée revient tout de suite.</p></header>

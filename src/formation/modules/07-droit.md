@@ -1,3 +1,5 @@
+<div data-schema="droit"></div>
+
 Tu n'es pas juriste, et tu dois le dire. Mais tu dois savoir poser les bonnes questions, donner les bonnes dates et orienter vers le DPO. Beaucoup de supports en circulation sont faux depuis l'été 2026.
 
 ## AI Act : le calendrier à jour

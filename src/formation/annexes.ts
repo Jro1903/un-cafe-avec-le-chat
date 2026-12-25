@@ -46,6 +46,15 @@ export const GLOSSAIRE: [string, string][] = [
   ['Qualiopi', 'Certification du processus qualité des organismes de formation. 7 critères, 33 indicateurs depuis novembre 2026, le 33e étant réservé aux CFA.'],
   ['OPCO', 'Opérateur de compétences : organisme de branche qui peut financer la formation.'],
   ['Positionnement', 'Questionnaire ou échange qui situe le niveau et les besoins avant la formation.'],
+  ['Diffusion', 'Méthode de génération d\'images qui part du bruit et l\'enlève peu à peu, guidée par ta demande.'],
+  ['Hypertrucage', 'Image, son ou vidéo généré ou manipulé, qui passerait à tort pour authentique. À signaler.'],
+  ['Médiane', 'Valeur du milieu quand tout est rangé. Un cas extrême la déplace à peine.'],
+  ['Effectif (n)', 'Nombre de cas mesurés. Un pourcentage sans lui ne vaut rien.'],
+  ['Valeur aberrante', 'Cas très éloigné des autres. On cherche sa cause avant de décider quoi en faire.'],
+  ['Corrélation', 'Deux choses qui varient ensemble, sans que l\'une cause forcément l\'autre.'],
+  ['Quantification', 'Compression d\'un modèle : ses nombres sont stockés avec moins de précision pour gagner de la mémoire.'],
+  ['Modèle à poids ouverts', 'Modèle téléchargeable, utilisable sur ta machine selon les conditions de sa licence.'],
+  ['VPS', 'Serveur loué, allumé en permanence, avec une adresse publique. À protéger et à entretenir.'],
   ['SPIN', 'Situation, Problème, Implication, Bénéfice. Ordre des questions en découverte client.'],
 ];
 
@@ -233,10 +242,10 @@ export const SPRINT: [string, string, string[]][] = [
 export const COMPLET: [string, string, string[]][] = [
   ['Semaine 1', 'Les bases, et un poste de travail prêt', ['modele', 'limites', 'demander', 'poste']],
   ['Semaine 2', 'Les outils, les documents, et GitHub', ['outils', 'contexte', 'github']],
-  ['Semaine 3', 'Le droit et le cadrage. À venir : coder avec Claude', ['droit', 'cadrer']],
-  ['Semaine 4', 'Concevoir et animer. À venir : le site et l\'application', ['concevoir', 'animer']],
-  ['Semaine 5', 'Agents et évaluation. À venir : automatisations, sécurité', ['agents', 'deployer']],
-  ['Semaine 6', 'Conseil et portfolio. À venir : images, données, IA locale', ['conseiller', 'preuve']],
+  ['Semaine 3', 'Images, données et droit', ['images', 'donnees', 'droit']],
+  ['Semaine 4', 'Agents, IA locale et cadrage', ['agents', 'locale', 'cadrer']],
+  ['Semaine 5', 'Déployer, concevoir, animer', ['deployer', 'concevoir', 'animer']],
+  ['Semaine 6', 'Conseiller, prouver, compléter ton portfolio', ['conseiller', 'preuve']],
 ];
 
 export const SOURCES: [string, [string, string][]][] = [
@@ -261,6 +270,15 @@ export const SOURCES: [string, [string, string][]][] = [
     ['Anthropic : Cowork et chat réunis', 'https://support.claude.com/en/articles/16761823-claude-cowork-and-chat-are-one-claude'],
     ['Microsoft : nouveautés de Copilot Cowork', 'https://learn.microsoft.com/en-us/copilot/cowork/whats-new'],
     ['n8n : choisir sa version', 'https://docs.n8n.io/choose-how-to-use-n8n'],
+  ]],
+  ['Images, voix et IA locale', [
+    ['Commission européenne : icônes pour signaler un contenu généré', 'https://digital-strategy.ec.europa.eu/fr/policies/eu-icons-labelling-ai-generated-content'],
+    ['Commission européenne : code de bonnes pratiques sur la transparence', 'https://digital-strategy.ec.europa.eu/en/faqs/code-practice-transparency-ai-generated-content'],
+    ['CNIL : hypertrucages, se protéger et signaler', 'https://cnil.fr/fr/hypertrucage-deepfake'],
+    ['Axios : OpenAI annonce la fin de Sora', 'https://www.axios.com/2026/03/24/openai-discontinue-sora-video-app'],
+    ['Google : Gemma 4 passe sous licence Apache 2.0', 'https://opensource.googleblog.com/2026/03/gemma-4-expanding-the-gemmaverse-with-apache-20.html'],
+    ['Ollama : site officiel', 'https://ollama.com'],
+    ['Rapid7 : serveurs d\'IA exposés sans authentification, novembre 2026', 'https://rapid7.com/blog/post/tr-self-hosted-ai-renting-compute-exposed-servers'],
   ]],
   ['Études et affaires', [
     ['Dell\'Acqua et al., la frontière irrégulière, Organization Science', 'https://pubsonline.informs.org/doi/full/10.1287/orsc.2025.21838'],

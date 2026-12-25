@@ -1,3 +1,5 @@
+<div data-schema="modele"></div>
+
 Un formateur IA se fait démasquer sur une question simple : « Mais concrètement, il fait quoi, ton ChatGPT ? » Si ta réponse contient « il comprend », « il cherche dans sa base » ou « c'est magique », la salle le sent. Ce module te donne une explication juste, tenable en deux minutes.
 
 ## L'explication en quatre phrases

@@ -1,3 +1,5 @@
+<div data-schema="conseiller"></div>
+
 Le poste ne s'arrête pas à la salle. On attend que tu comprennes un client avant la formation, que tu aides les commerciaux et que tu fasses grandir d'autres formateurs.
 
 ## L'entretien de découverte

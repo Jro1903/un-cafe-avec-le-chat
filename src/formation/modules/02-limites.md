@@ -1,3 +1,5 @@
+<div data-schema="limites"></div>
+
 Ta crédibilité ne vient pas de ce que tu sais faire avec l'IA. Elle vient de ta capacité à dire où elle casse, avant que le client ne le découvre.
 
 ## Pourquoi une IA invente

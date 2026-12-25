@@ -6,27 +6,11 @@ import {$, $$, el, insec, calme, nombre, melange} from './dom';
 import {SCHEMAS} from './schemas';
 import {terminal} from './terminal';
 import {git} from './git';
-
-type Etat = {lu: Record<string, boolean>; cas: Record<string, boolean>; quiz: Record<string, number>; cartes: Record<string, {n: number; d: number}>; champs: Record<string, string>; notes: number[]; dernier?: string};
-const CLE = 'cafe.formation';
-const vide = (): Etat => ({lu: {}, cas: {}, quiz: {}, cartes: {}, champs: {}, notes: []});
-let etat = vide();
-try { etat = {...vide(), ...JSON.parse(localStorage.getItem(CLE) || '{}')}; } catch { /* stockage indisponible */ }
-const garder = () => { try { localStorage.setItem(CLE, JSON.stringify(etat)); } catch { /* idem */ } };
-
-let minuterie = 0;
-function annoncer(t: string) { const a = $('.annonce'); a.textContent = t; a.classList.add('vu'); clearTimeout(minuterie); minuterie = window.setTimeout(() => a.classList.remove('vu'), 2600); }
-async function copier(t: string) {
-  try { await navigator.clipboard.writeText(t); annoncer('Copié.'); }
-  catch { annoncer('Copie refusée par le navigateur : sélectionne le texte à la main.'); }
-}
-/* Un champ dont la valeur est gardée d'une visite à l'autre. */
-function champ(id: string, defaut: string, props: Record<string, any> = {}, tag: 'input' | 'textarea' = 'input') {
-  const n = el(tag, {id: 'f-' + id, ...props}) as HTMLInputElement;
-  n.value = etat.champs[id] ?? defaut;
-  n.addEventListener('input', () => { etat.champs[id] = n.value; garder(); });
-  return n;
-}
+import {SCENES} from './scenes';
+import {cadrage, nettoyage, memoire} from './labos';
+import {etat, garder, remplacer, annoncer, copier, champ, etiquette} from './etat';
+import {correcteurs, interro, dus, fiche} from './correcteur';
+import {oral} from './oral';
 
 /* ---------- Progression et frontière ---------- */
 const score = (id: string) => (etat.lu[id] ? .3 : 0) + (etat.quiz[id] ?? 0) / 5 * .3 + (etat.cas[id] ? .4 : 0);
@@ -79,6 +63,9 @@ function actualiser() {
   const prochain = MODULES.find(m => m.id === etat.dernier && !fait(m.id)) || MODULES.find(m => !fait(m.id));
   const r = $<HTMLAnchorElement>('[data-reprendre]');
   if (prochain) { r.href = '#' + prochain.id; r.textContent = (total ? 'Reprendre le module ' : 'Commencer le module ') + prochain.n; } else { r.href = '#revisions'; r.textContent = 'Réviser'; }
+  const n = dus().length;
+  $$('[data-interro-prete]').forEach(a => { a.hidden = !n; });
+  $$('[data-interro-nombre]').forEach(a => { a.textContent = n > 1 ? `${n} modules à vérifier.` : 'Un module à vérifier.'; });
   relancer();
 }
 $$<HTMLInputElement>('[data-coche]').forEach(c => c.addEventListener('change', () => { etat[c.dataset.coche as 'lu' | 'cas'][c.dataset.id!] = c.checked; garder(); actualiser(); }));
@@ -132,7 +119,7 @@ $('[data-importer]').addEventListener('click', () => {
   try {
     const recu = JSON.parse(decodeURIComponent(escape(atob($<HTMLInputElement>('#code-progression').value.trim()))));
     if (!recu || typeof recu.lu !== 'object' || typeof recu.quiz !== 'object') throw 0;
-    etat = {...vide(), ...recu}; garder(); actualiser(); dit.textContent = 'Progression restaurée.';
+    remplacer(recu); location.reload(); dit.textContent = 'Progression restaurée.';
   } catch { dit.textContent = 'Ce code n\'est pas valide. Vérifie qu\'il est complet.'; }
 });
 
@@ -150,7 +137,7 @@ $$('[data-quiz]').forEach(zone => {
           if (!c.ok) b.classList.add('mauvais'); else bons++;
           dit.textContent = insec((c.ok ? 'Exact. ' : 'Non. ') + q.e);
           if (++repondu === m.quiz.length) {
-            etat.quiz[m.id] = Math.max(etat.quiz[m.id] ?? 0, bons); garder(); actualiser();
+            etat.quiz[m.id] = Math.max(etat.quiz[m.id] ?? 0, bons); etat.quizLe[m.id] ??= Date.now(); garder(); actualiser();
             bilan.replaceChildren(el('p', {className: 'grand'}, `${bons} sur ${m.quiz.length}`), el('p', {}, bons >= 4 ? 'Quiz validé.' : 'Pas validé. Relis les explications, puis recommence demain : l\'écart entre deux essais aide à retenir.'), el('button', {type: 'button', onclick: lancer}, 'Recommencer'));
           }
         }}, c.t);
@@ -183,7 +170,6 @@ $$('[data-quiz]').forEach(zone => {
 
 /* ---------- Ateliers ---------- */
 const barre = (nom: string, part: number, valeur: string) => el('div', {className: 'barre'}, el('span', {}, nom), el('i', {style: `width:${Math.max(0, Math.min(100, part * 100))}%`}), el('b', {}, valeur));
-const etiquette = (t: string, n: HTMLElement, aide = '') => el('label', {htmlFor: n.id}, t, aide && el('small', {}, aide), n);
 
 const ATELIERS: Record<string, (z: HTMLElement) => void> = {
   temperature(z) {
@@ -424,9 +410,12 @@ const ATELIERS: Record<string, (z: HTMLElement) => void> = {
   },
 };
 ATELIERS.terminal = terminal;
-ATELIERS.git = git;
-$$('[data-schema]').forEach(z => SCHEMAS[z.dataset.schema!]?.(z));
+Object.assign(ATELIERS, {git, cadrage, nettoyage, memoire, fiche});
+$$('[data-schema]').forEach(z => ({...SCHEMAS, ...SCENES})[z.dataset.schema!]?.(z));
 $$('[data-labo]').forEach(z => { z.classList.add('labo'); ATELIERS[z.dataset.labo!]?.(z); });
+correcteurs(actualiser);
+interro(actualiser);
+oral();
 
 montrer();
 actualiser();

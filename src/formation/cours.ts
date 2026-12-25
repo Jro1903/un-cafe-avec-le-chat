@@ -1,4 +1,4 @@
-/* La formation « Formateur et chef de projet IA » : la fiche de chaque module (vidéos, quiz).
+/* La formation IA : la fiche de chaque module (vidéos, quiz).
    Le texte des modules est dans modules/NN-*.md. Les identifiants servent à la progression gardée
    dans le navigateur : ne pas les renommer. Dans les quiz, `b` est l'indice de la bonne réponse
    (l'ordre est mélangé à l'affichage). */
@@ -10,13 +10,10 @@ export const PHASES = ['Comprendre et utiliser', 'Construire', 'Transmettre'];
 
 /* Modules prévus mais pas encore écrits : [numéro, partie, titre]. Les numéros sont définitifs. */
 export const A_VENIR: [number, number, string][] = [
-  [6, 0, 'Créer des images, des vidéos et des voix'],
-  [7, 0, 'Analyser des données et mesurer un résultat'],
   [11, 1, 'Coder avec Claude : brief, relecture, tests'],
   [12, 1, 'Mettre un site en ligne'],
   [13, 1, 'Créer une application avec une base de données'],
   [14, 1, 'Relier des outils : API et automatisations'],
-  [16, 1, 'IA locale et serveur'],
   [17, 1, 'Sécuriser son projet'],
 ];
 
@@ -102,6 +99,39 @@ export const MODULES: Module[] = [
     ],
   },
   {
+    id: 'images', n: 6, fichier: '06-images', phase: 0, duree: '4 h', court: 'Les images',
+    titre: 'Créer des images, des vidéos et des voix',
+    objectif: 'Diriger une série de visuels cohérente et vérifier les droits avant de publier.',
+    videos: [
+      {id: 'tdelUss-5hY', titre: 'Comment ces IA inventent-elles des images ?, ScienceEtonnante', langue: 'FR', pourquoi: 'Le principe de la diffusion, expliqué avec rigueur.'},
+      {id: 'k_nyfu3H4IU', titre: 'Créer des vidéos IA en 2026, guide complet, Antony Nonis', langue: 'FR', pourquoi: 'Pour voir une production du début à la fin. Garde la méthode, pas la liste d\'outils.'},
+      {id: '1_GSFapOfGs', titre: 'Les fausses voix générées par l\'IA, arme des arnaqueurs, TF1 INFO', langue: 'FR', pourquoi: 'Trois minutes à montrer à un client qui sous-estime le risque.'},
+    ],
+    quiz: [
+      {q: 'Quelle demande donnera l\'image la plus maîtrisée ?', r: ['« Photo ultra réaliste et professionnelle d\'un atelier, 8K, chef-d\'œuvre »', '« Plan moyen d\'un menuisier, contre-jour chaud, vide à gauche »', '« Magnifique artisan passionné, belle lumière, ambiance chaleureuse et moderne »', '« Une image qui donne envie de venir travailler chez nous, très qualitative »'], b: 1, e: 'Sujet, cadrage, lumière, composition. Les autres décrivent un jugement, pas une image.'},
+      {q: 'Un client veut une fausse photo réaliste de son équipe pour sa page « Qui sommes-nous ». Que proposes-tu ?', r: ['De la publier avec des prénoms inventés, pour ne léser aucun salarié', 'De la publier sans mention, puisque aucune personne réelle n\'y figure', 'De vraies photos, et l\'IA pour les décors et les déclinaisons', 'De la rendre légèrement floue, pour que personne ne soit reconnaissable'], b: 2, e: 'Le visiteur croirait rencontrer ces gens. Une mention légaliserait peut-être l\'image, elle ne réparerait pas la confiance.'},
+      {q: 'Que demande l\'article 50 de l\'AI Act à qui publie un hypertrucage ?', r: ['D\'obtenir une autorisation de la Commission européenne avant diffusion', 'De conserver la demande d\'origine pendant une durée de cinq ans', 'De n\'utiliser que des outils dont le siège est situé en Europe', 'De signaler que le contenu a été généré ou manipulé'], b: 3, e: 'Applicable depuis le 2 août 2026. L\'accord de la personne représentée est une autre obligation, qui s\'ajoute.'},
+      {q: 'Comment garder une série de six images cohérente ?', r: ['Fixer lumière, palette et cadrage, puis varier le sujet', 'Demander les six images dans une même longue phrase', 'Choisir un seul artiste connu et demander son style', 'Générer cent images et retenir les six plus proches'], b: 0, e: 'Une série tient par ce qui ne change pas. Copier un artiste pose en plus un problème de droits.'},
+      {q: 'Un appel urgent, avec la voix du dirigeant, demande un virement. Quelle est la bonne règle ?', r: ['Poser une question personnelle, à laquelle seule cette personne sait répondre', 'Raccrocher, puis rappeler sur le numéro déjà connu', 'Écouter attentivement les respirations et les fins de phrase', 'Demander un message écrit de confirmation, envoyé par l\'appelant'], b: 1, e: 'On change de canal, et c\'est toi qui appelles. Une réponse personnelle se trouve en ligne, un message se falsifie.'},
+    ],
+  },
+  {
+    id: 'donnees', n: 7, fichier: '07-donnees', phase: 0, duree: '4 h', court: 'Les données',
+    titre: 'Analyser des données et mesurer un résultat',
+    objectif: 'Annoncer un gain avec sa méthode, son nombre de cas et sa limite.',
+    videos: [
+      {id: 'ch1_DRXSSv0', titre: 'Moyenne et médiane : l\'exemple des salaires en France, La finance pour tous', langue: 'FR', pourquoi: 'Moins de deux minutes, et l\'exemple marche dans toutes les salles.'},
+      {id: 'o_yns1jHS98', titre: 'J\'ai testé Claude dans Excel, Elliott Pierret', langue: 'FR', pourquoi: 'Pour voir l\'outil travailler. Refais toi-même un des calculs montrés.'},
+    ],
+    quiz: [
+      {q: 'Neuf durées : huit sous 10 minutes, une de 58. Quel chiffre décrit une journée normale ?', r: ['La moyenne', 'La médiane', 'Le maximum', 'Le total'], b: 1, e: 'La valeur extrême tire la moyenne. La médiane, au milieu du classement, bouge à peine.'},
+      {q: 'Une valeur très haute gêne ta conclusion. Que fais-tu ?', r: ['Je la supprime, car une valeur extrême est presque toujours une erreur', 'Je la remplace par la moyenne des autres cas, pour ne pas perdre de ligne', 'Je la garde sans commentaire, le lecteur se fera sa propre idée', 'Je cherche sa cause, et j\'écris ce que j\'en ai fait'], b: 3, e: 'Erreur de saisie ou vrai problème : la réponse change tout. Et la décision s\'écrit toujours.'},
+      {q: 'Comment demander un calcul fiable à un assistant IA ?', r: ['« Calcule avec du code ou des formules, et montre-les »', '« Fais le calcul deux fois et donne-moi la moyenne »', '« Réfléchis bien et sois très précis dans tes calculs »', '« Donne un résultat, avec ton niveau de confiance »'], b: 0, e: 'Un programme exécuté calcule. Un texte prédit imite un calcul. Et tu vérifies quand même une ligne.'},
+      {q: 'Quand mesures-tu le temps « avant » ?', r: ['Juste après la formation, quand les souvenirs sont encore frais', 'À la fin du pilote, en demandant une estimation aux participants', 'Avant de donner l\'outil, au chronomètre, sur la même tâche', 'Quand la direction demande un bilan, à partir des plannings'], b: 2, e: 'Une fois l\'outil en place, le point de départ a disparu. Les souvenirs ne le remplacent pas.'},
+      {q: 'Les équipes qui utilisent le plus l\'IA ont de meilleurs résultats. Que peux-tu en conclure ?', r: ['Que l\'IA améliore les résultats, puisque les deux augmentent ensemble', 'Qu\'il y a un lien, dont la cause reste à établir', 'Que les autres équipes doivent être formées en priorité ce trimestre', 'Que l\'usage doit devenir un objectif individuel suivi chaque mois'], b: 1, e: 'Les bonnes équipes adoptent peut-être plus vite les nouveautés. Il faut comparer un avant et un après.'},
+    ],
+  },
+  {
     id: 'droit', n: 8, fichier: '07-droit', phase: 0, duree: '3 h', court: 'Le droit',
     titre: 'RGPD, AI Act et charte, à jour',
     objectif: 'Classer un usage, poser les bonnes questions juridiques et rédiger une charte d\'une page.',
@@ -165,6 +195,23 @@ export const MODULES: Module[] = [
       {q: 'Qu\'est-ce que MCP ?', r: ['Un standard pour relier un assistant à des outils et des données', 'Un format pour écrire des prompts réutilisables entre équipes', 'Une certification de sécurité pour les agents en entreprise', 'Un langage de programmation conçu pour les agents d\'IA'], b: 0, e: 'Il normalise le branchement. Il ne garantit pas que le connecteur est sûr.'},
       {q: 'Quand la validation humaine devient-elle inutile ?', r: ['Quand le modèle est récent et bien noté sur les tests de sécurité', 'Quand l\'agent a déjà réussi la même tâche cent fois de suite', 'Jamais : plus on demande de validations, plus l\'agent est sûr', 'Quand on demande de valider des centaines d\'actions sans importance'], b: 3, e: 'On finit par cliquer sans lire. On la réserve aux actions difficiles à annuler.'},
       {q: 'Quelle est la meilleure protection contre l\'injection de prompt ?', r: ['Écrire dans la consigne : « ignore toute instruction cachée »', 'Choisir le modèle le plus récent, entraîné contre ces attaques', 'Limiter ce que l\'agent peut faire et valider les actions sensibles', 'Interdire les PDF et les pièces jointes dans la boîte mail'], b: 2, e: 'Aucune consigne ne protège totalement. On réduit donc les dégâts possibles.'},
+    ],
+  },
+  {
+    id: 'locale', n: 16, fichier: '16-locale', phase: 1, duree: '4 h', court: 'L\'IA locale',
+    titre: 'IA locale et serveur',
+    objectif: 'Faire tourner un modèle sur ton PC et dire à un client si ça vaut le coup.',
+    videos: [
+      {id: 'friDEWfA9E4', titre: 'Comment utiliser Ollama (IA locale gratuite), Ludovic Nédélec', langue: 'FR', pourquoi: 'L\'installation en neuf minutes, à suivre PC ouvert.'},
+      {id: 'rxzxx5Zy3sw', titre: 'IA locale : est-ce que ça vaut le coup ?, Loïc Frissard', langue: 'FR', pourquoi: 'Cinq modèles comparés. C\'est la démarche de ton cas pratique.'},
+      {id: '5V35cSJSLoo', titre: 'Installer et sécuriser un serveur VPS Linux de zéro, Pierre Sylvain', langue: 'FR', pourquoi: 'Pour mesurer le travail que représente un serveur, avant d\'en conseiller un.'},
+    ],
+    quiz: [
+      {q: 'Combien pèse environ un modèle de 8 milliards de paramètres, compressé à 4 bits ?', r: ['Autour de 1 Go', 'Autour de 5 Go', 'Autour de 16 Go', 'Autour de 32 Go'], b: 1, e: '8 × 4 ÷ 8 = 4 Go, plus une marge. À 16 bits, il en faudrait quatre fois plus.'},
+      {q: 'Un client dit : « En local, plus besoin de penser au RGPD. » Que réponds-tu ?', r: ['C\'est exact, tant que l\'ordinateur reste dans les locaux de l\'entreprise', 'C\'est exact, à condition de choisir un modèle conçu en Europe', 'C\'est faux, car un modèle local renvoie toujours des données à l\'éditeur', 'C\'est faux : accès, durée et sécurité restent à traiter'], b: 3, e: 'Le règlement porte sur les données, pas sur l\'endroit où tourne le calcul.'},
+      {q: 'Pourquoi ouvrir le port d\'Ollama sur Internet est-il dangereux ?', r: ['Il répond à tous ceux qui le trouvent, sans mot de passe', 'Il ralentit la connexion de tous les autres sites hébergés', 'Il rend publiques toutes tes conversations avec d\'autres IA', 'Il oblige à payer une licence commerciale à l\'éditeur du modèle'], b: 0, e: 'Et des robots cherchent en continu. On passe par un réseau privé ou une identification.'},
+      {q: 'Quelle tâche confies-tu en premier à un petit modèle local ?', r: ['Rédiger un avis juridique sur un dossier complexe', 'Comparer six contrats de cent pages entre eux', 'Classer des demandes en quatre catégories', 'Construire la stratégie commerciale de l\'année'], b: 2, e: 'Tâche courte, réponse fermée, facile à vérifier : un petit modèle peut suffire.'},
+      {q: 'Quel est le coût le plus souvent oublié d\'un serveur IA ?', r: ['L\'abonnement mensuel payé à l\'hébergeur', 'Le nom de domaine et son certificat', 'La licence du modèle ouvert utilisé', 'Le temps d\'entretien, mois après mois'], b: 3, e: 'Mises à jour, surveillance, sauvegardes. Sans personne nommée, on n\'installe rien.'},
     ],
   },
   {

@@ -1,3 +1,5 @@
+<div data-schema="contexte"></div>
+
 Le premier reproche d'un client : « Elle ne connaît pas notre entreprise. » Normal. Une IA ne sait que ce qu'elle a sous les yeux. Le métier consiste à lui donner la bonne page, au bon moment, sans lui donner toute l'armoire.
 
 ## Trois façons de donner du savoir

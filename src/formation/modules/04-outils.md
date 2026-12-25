@@ -1,3 +1,5 @@
+<div data-schema="outils"></div>
+
 Ce module se périme vite. Il est daté du **25 décembre 2026**. Apprends surtout la méthode : elle reste, les noms de produits changent.
 
 ## Ce qui vient de changer, et que beaucoup de formateurs ignorent

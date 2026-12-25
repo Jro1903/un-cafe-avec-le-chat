@@ -2,16 +2,16 @@
 import {el, calme} from './dom';
 
 const NS = 'http://www.w3.org/2000/svg';
-const s = (tag: string, a: Record<string, string | number> = {}, texte = '') => {
+export const s = (tag: string, a: Record<string, string | number> = {}, texte = '') => {
   const n = document.createElementNS(NS, tag);
   for (const [k, v] of Object.entries(a)) n.setAttribute(k, String(v));
   if (texte) n.textContent = texte;
   return n as SVGElement;
 };
-interface Etape { t: string; x: string; montre: (scene: Record<string, SVGElement>, anime: boolean) => void }
+export interface Etape { t: string; x: string; montre: (scene: Record<string, SVGElement>, anime: boolean) => void }
 
 /* Le lecteur : étapes à la main, ou lecture automatique. */
-function lecteur(z: HTMLElement, titre: string, scene: SVGSVGElement, noms: Record<string, SVGElement>, etapes: Etape[]) {
+export function lecteur(z: HTMLElement, titre: string, scene: SVGSVGElement, noms: Record<string, SVGElement>, etapes: Etape[]) {
   let i = 0, horloge = 0;
   const h = el('p', {className: 'sch-titre'}), x = el('p', {}), compte = el('span', {className: 'sch-compte'});
   const avant = el('button', {type: 'button', onclick: () => { stop(); aller(i - 1); }}, 'Précédent');

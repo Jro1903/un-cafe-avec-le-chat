@@ -1,3 +1,5 @@
+<div data-schema="agents"></div>
+
 « Agent » est le mot le plus vendu et le moins expliqué du moment. Ta valeur : savoir dire quand un agent est inutile.
 
 ## Automatisation, assistant, agent

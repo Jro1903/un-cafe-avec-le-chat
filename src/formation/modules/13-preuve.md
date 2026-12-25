@@ -1,4 +1,6 @@
-Avoir lu douze modules ne te rend pas légitime. Avoir **livré, mesuré et corrigé** te rend légitime. Ce dernier module transforme ce que tu as appris en preuves, puis en entretien.
+<div data-schema="preuve"></div>
+
+Avoir lu tous les modules ne te rend pas légitime. Avoir **livré, mesuré et corrigé** te rend légitime. Ce dernier module transforme ce que tu as appris en preuves, puis en entretien.
 
 ## Ce qu'un site ne peut pas te donner
 
@@ -16,6 +18,10 @@ Soyons clairs : personne ne devient expert en lisant. L'expertise vient d'heures
 | Jeu d'évaluation de 20 cas | 19 | Seuil fixé avant les résultats |
 
 La pièce qui pèse le plus lourd est l'**atelier réel**. Association, ancien collègue, commerçant, proche entrepreneur : gratuit, deux heures, une tâche. Personne de disponible ? Commence avec **une seule personne, 30 minutes en visio**, sur une tâche qui l'agace. Tu chronomètres avant et après. Ça ne remplace pas un groupe, mais tu auras déjà un résultat à raconter.
+
+Chaque livrable validé par le correcteur devient une **fiche** dans ton portfolio. Un recruteur la lit en trente secondes : problème, rôle exact, résultat, limite.
+
+<div data-labo="fiche"></div>
 
 ## Étude de cas blanche
 
@@ -69,7 +75,7 @@ Erreur éliminatoire : proposer un catalogue de formations sans avoir parlé de 
 
 ## Simulateur d'entretien
 
-Une question au hasard, deux minutes, à voix haute. Note-toi ensuite sans indulgence.
+Une question au hasard, deux minutes, à voix haute. Note-toi ensuite sans indulgence. Pour t'enregistrer et te réécouter, passe par l'[entraînement oral](#oral).
 
 <div data-labo="entretien"></div>
 

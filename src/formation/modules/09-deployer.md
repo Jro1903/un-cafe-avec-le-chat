@@ -1,3 +1,5 @@
+<div data-schema="deployer"></div>
+
 Entre la démo qui épate et l'outil utilisé trois mois plus tard, il y a un métier. C'est celui-là qu'on te paiera.
 
 ## Trois phases, trois questions

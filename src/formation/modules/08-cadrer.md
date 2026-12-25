@@ -1,3 +1,5 @@
+<div data-schema="cadrer"></div>
+
 Un projet IA rate rarement à cause de l'IA. Il rate parce que personne n'a écrit le problème, le propriétaire et la mesure du succès. Ce module est celui qui te fait passer de « bon utilisateur » à « chef de projet ».
 
 ## Partir du travail, pas de l'outil

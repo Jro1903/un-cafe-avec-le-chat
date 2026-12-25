@@ -1,3 +1,5 @@
+<div data-schema="demander"></div>
+
 Oublie les listes de « 100 prompts magiques ». Un prompt est un **brief**. Et un brief, un créatif sait ce que c'est : la qualité de la sortie dépend de la clarté de la commande.
 
 ## Les six ingrédients

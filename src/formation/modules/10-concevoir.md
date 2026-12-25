@@ -1,3 +1,5 @@
+<div data-schema="concevoir"></div>
+
 Avoir donné des cours ne suffit pas. Un organisme de formation attend une conception **traçable** : un besoin, des objectifs, des activités, une évaluation, et des preuves.
 
 ## Commencer par la fin
