@@ -10,10 +10,20 @@ export interface Etat {
 }
 const CLE = 'cafe.formation';
 const vide = (): Etat => ({lu: {}, cas: {}, notesCas: {}, quiz: {}, quizLe: {}, interro: {}, rates: {}, cartes: {}, champs: {}, notes: [], oral: []});
-export const etat: Etat = vide();
-try { Object.assign(etat, JSON.parse(localStorage.getItem(CLE) || '{}')); } catch { /* stockage indisponible */ }
+/* On ne garde que les rubriques connues, et seulement si elles ont la forme attendue :
+   une sauvegarde abîmée ou étrangère ne doit pas casser la page. */
+function lire(brut: unknown): Etat {
+  const recu = new Map(Object.entries(brut && typeof brut === 'object' ? brut : {})), dernier = recu.get('dernier');
+  const rubriques = Object.entries(vide()).map(([nom, defaut]) => {
+    const v = recu.get(nom);
+    return [nom, v && typeof v === 'object' && Array.isArray(v) === Array.isArray(defaut) ? v : defaut];
+  });
+  return {...Object.fromEntries(rubriques), ...(typeof dernier === 'string' && {dernier})} as Etat;
+}
+function charger(): Etat { try { return lire(JSON.parse(localStorage.getItem(CLE) || '{}')); } catch { return vide(); } }
+export let etat: Etat = charger();
 export const garder = () => { try { localStorage.setItem(CLE, JSON.stringify(etat)); } catch { /* idem */ } };
-export function remplacer(recu: Partial<Etat>) { delete etat.dernier; Object.assign(etat, vide(), recu); garder(); }
+export function remplacer(recu: unknown) { etat = lire(recu); garder(); }
 
 let minuterie = 0;
 export function annoncer(t: string) { const a = $('.annonce'); a.textContent = t; a.classList.add('vu'); clearTimeout(minuterie); minuterie = window.setTimeout(() => a.classList.remove('vu'), 2600); }
