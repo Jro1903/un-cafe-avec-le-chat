@@ -77,6 +77,23 @@ export const ENTRETIEN: [string, string][] = [
 ];
 
 export const MODELES: {id: string; titre: string; usage: string; texte: string}[] = [
+  {id: 'decouverte', titre: 'Questionnaire de découverte client', usage: 'À envoyer avant un premier échange de 30 minutes. Ici pour un cabinet comptable, à adapter au métier', texte: `QUESTIONNAIRE DE DÉCOUVERTE (5 minutes)
+
+Merci de ne citer aucun client et de ne joindre aucun document.
+
+1. Combien êtes-vous au cabinet, et dans quels rôles ?
+2. Quelles sont les trois tâches les plus répétitives de votre semaine ?
+3. Pour la pire des trois : combien de fois par semaine, et combien de minutes à chaque fois ?
+4. Que réclamez-vous le plus souvent à vos clients, et par quel moyen (mail, téléphone, portail) ?
+5. Racontez la dernière fois qu'un dossier a pris du retard. Qu'est-ce qui a bloqué ?
+6. Quels logiciels utilisez-vous chaque jour ?
+7. L'équipe utilise-t-elle déjà l'IA ? Laquelle, pour quoi, avec quel compte ?
+8. Qu'est-ce que vous ne confieriez jamais à une IA ?
+9. Si un seul problème disparaissait lundi, lequel choisiriez-vous ?
+
+ENSUITE, 30 MINUTES EN VISIO
+« Montrez-moi la dernière fois que vous avez fait cette tâche. »
+Chronométrer, noter les étapes, ne rien proposer pendant l'échange.`},
   {id: 'positionnement', titre: 'Questionnaire de positionnement', usage: 'À envoyer 10 jours avant une formation', texte: `QUESTIONNAIRE AVANT FORMATION (4 minutes)
 
 1. Votre métier et votre équipe :
@@ -209,17 +226,17 @@ export const SPRINT: [string, string, string[]][] = [
   ['Jour 5', 'Animer : vidéo de 10 minutes, trois prises', ['animer']],
   ['Jour 6', 'Droit : charte d\'une page', ['droit']],
   ['Jour 7', 'Cadrer : note et RACI', ['cadrer']],
-  ['Jour 8', 'Atelier réel de deux heures avec cinq personnes', []],
+  ['Jour 8', 'Atelier réel : une personne d\'abord, un groupe dès que possible', []],
   ['Jour 9', 'Découverte client, jeu de rôle', ['conseiller']],
   ['Jour 10', 'Étude de cas blanche et simulateur', ['preuve']],
 ];
 export const COMPLET: [string, string, string[]][] = [
-  ['Semaine 1', 'Expliquer juste, tester les limites, briefer', ['modele', 'limites', 'demander']],
-  ['Semaine 2', 'Outils et contexte : une skill, un assistant documentaire', ['outils', 'contexte']],
-  ['Semaine 3', 'Une automatisation qui tourne, et une charte', ['agents', 'droit']],
-  ['Semaine 4', 'Cadrage, évaluation, adoption', ['cadrer', 'deployer']],
-  ['Semaine 5', 'Déroulé, animation, premier atelier réel', ['concevoir', 'animer']],
-  ['Semaine 6', 'Conseil, étude de cas, second atelier', ['conseiller', 'preuve']],
+  ['Semaine 1', 'Les bases, et un poste de travail prêt', ['modele', 'limites', 'demander', 'poste']],
+  ['Semaine 2', 'Les outils, les documents, et GitHub', ['outils', 'contexte', 'github']],
+  ['Semaine 3', 'Le droit et le cadrage. À venir : coder avec Claude', ['droit', 'cadrer']],
+  ['Semaine 4', 'Concevoir et animer. À venir : le site et l\'application', ['concevoir', 'animer']],
+  ['Semaine 5', 'Agents et évaluation. À venir : automatisations, sécurité', ['agents', 'deployer']],
+  ['Semaine 6', 'Conseil et portfolio. À venir : images, données, IA locale', ['conseiller', 'preuve']],
 ];
 
 export const SOURCES: [string, [string, string][]][] = [
@@ -230,6 +247,12 @@ export const SOURCES: [string, [string, string][]][] = [
     ['CMS Francis Lefebvre : quand le CSE stoppe le déploiement de l\'IA', 'https://cms.law/fr/fra/a-la-une/quand-le-cse-stoppe-le-deploiement-de-l-ia'],
     ['Certiforma : arrêté du 28 octobre 2026 et guide de lecture V10', 'https://certiforma.fr/guide-v10-arrete-28-octobre-2026-qualiopi/'],
     ['Légifrance : décret 2026-728, référentiel Qualiopi', 'https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000054608509'],
+  ]],
+  ['Construire', [
+    ['Git : le livre officiel, en français', 'https://git-scm.com/book/fr/v2'],
+    ['GitHub : documentation en français', 'https://docs.github.com/fr/get-started'],
+    ['MDN : apprendre le développement web, en français', 'https://developer.mozilla.org/fr/docs/Learn_web_development'],
+    ['Claude Code : installation sous Windows', 'https://code.claude.com/docs/en/setup'],
   ]],
   ['Outils', [
     ['OpenAI : fin des GPTs personnalisés et migration', 'https://help.openai.com/en/articles/20001519-custom-gpt-retirement-and-migration-faq'],

@@ -8,14 +8,14 @@ Soyons clairs : personne ne devient expert en lisant. L'expertise vient d'heures
 
 | Pièce | Vient du module | Minimum acceptable |
 |---|---|---|
-| Déroulé d'une journée de 7 heures | 10 | Animable par un autre que toi |
-| Vidéo de 10 minutes en situation | 11 | 15 sur 20 à la grille |
-| Atelier réel de 2 heures avec au moins 5 personnes | 10 et 11 | Résultats avant et après, retours écrits |
-| Note de cadrage et RACI | 8 | Une page, avec critère d'arrêt |
-| Automatisation qui tourne | 6 | 20 tests, une erreur expliquée |
-| Jeu d'évaluation de 20 cas | 9 | Seuil fixé avant les résultats |
+| Déroulé d'une journée de 7 heures | 20 | Animable par un autre que toi |
+| Vidéo de 10 minutes en situation | 21 | 15 sur 20 à la grille |
+| Atelier réel de 2 heures avec au moins 5 personnes | 20 et 21 | Résultats avant et après, retours écrits |
+| Note de cadrage et RACI | 18 | Une page, avec critère d'arrêt |
+| Automatisation qui tourne | 15 | 20 tests, une erreur expliquée |
+| Jeu d'évaluation de 20 cas | 19 | Seuil fixé avant les résultats |
 
-La pièce qui pèse le plus lourd est l'**atelier réel**. Association, ancien collègue, commerçant, proche entrepreneur : gratuit, deux heures, une tâche. Fais-le vite, même imparfait.
+La pièce qui pèse le plus lourd est l'**atelier réel**. Association, ancien collègue, commerçant, proche entrepreneur : gratuit, deux heures, une tâche. Personne de disponible ? Commence avec **une seule personne, 30 minutes en visio**, sur une tâche qui l'agace. Tu chronomètres avant et après. Ça ne remplace pas un groupe, mais tu auras déjà un résultat à raconter.
 
 ## Étude de cas blanche
 
@@ -47,7 +47,7 @@ Tessandier est une entreprise fictive du BTP : 320 salariés, dont 210 sur chant
 | Pourquoi la conférence n'a rien donné : la question est posée | 1 |
 | Un critère d'arrêt et un responsable métier nommé par sa fonction | 2 |
 
-**14 sur 20** : présentable. **17 et plus** : tu es au niveau. En dessous de 10, reprends les modules 7, 8 et 9.
+**14 sur 20** : présentable. **17 et plus** : tu es au niveau. En dessous de 10, reprends les modules 8, 18 et 19.
 
 Erreur éliminatoire : proposer un catalogue de formations sans avoir parlé de la DRH.
 

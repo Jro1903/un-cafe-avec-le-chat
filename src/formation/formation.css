@@ -101,3 +101,30 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.55 ui-monospace,"Cas
   .barre{grid-template-columns:minmax(80px,112px) minmax(0,1fr) 60px}}
 @media(max-width:640px){body{font-size:17px}thead{display:none}tr{display:block;padding:12px 0;border-bottom:1px solid var(--trait)}td{display:block;border:0;padding:3px 0}td[data-l]:not([data-l=""])::before{content:attr(data-l) ". ";font-weight:700}td:first-child{font-size:18px}td:first-child::before{content:none!important}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* Schémas animés : tableau noir, à regarder avant de lire. */
+.schema{background:light-dark(#17150F,#2b281f);color:#fff;padding:clamp(20px,3.5vw,34px)}
+.schema h2{font-size:25px}.sch-corps{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px;align-items:center;margin-top:16px}
+.schema svg{width:100%;display:block;overflow:visible}.schema text{font:650 19px "Atkinson Hyperlegible Next Variable",sans-serif;fill:#fff}
+.sch-texte{display:grid;gap:14px;align-content:center;min-height:250px}.sch-titre{font:750 26px/1.15 "Gabarito Variable",sans-serif;color:var(--postit);margin-bottom:8px}
+.sch-compte{font-variant-numeric:tabular-nums}.schema button:hover:not(:disabled){background:#fff;color:#17150F;border-color:#fff}.schema button.fort{background:var(--postit);color:#17150F;border-color:var(--postit)}.schema button:disabled{opacity:.4;cursor:default}
+.schema :focus-visible{outline-color:var(--postit)}
+.sch-route{stroke:#7d786a;stroke-width:3;stroke-dasharray:4 7;fill:none}
+.sch-lieu rect{fill:#17150F;stroke:#7d786a;stroke-width:3;transition:stroke .3s}.sch-lieu .sch-version{font-size:18px;font-weight:500;fill:var(--postit)}.sch-lieu.vide .sch-version{fill:#a9a494}
+.sch-lieu.actif rect{stroke:var(--postit)}.sch-paquet{opacity:0}.sch-paquet rect{fill:var(--rouge)}.sch-paquet text{font-size:17px}
+.sch-lien{stroke:#fff;stroke-width:5;fill:none}.sch-lien.b{stroke:var(--postit)}.sch-lien.pointille{stroke-dasharray:7 7}
+.sch-commit circle{fill:#fff}.sch-commit text{fill:#17150F}.sch-commit.b circle{fill:var(--postit)}.sch-commit.casse circle{fill:var(--rouge)}.sch-commit.casse text{fill:#fff}
+.sch-mot.b{fill:var(--postit)}.sch-mot.rouge{fill:#ff8a74}
+.sch-lien,.sch-commit,.sch-mot{opacity:0;transition:opacity .45s}.sch-lien.vu,.sch-commit.vu,.sch-mot.vu{opacity:1}
+
+/* Consoles d'entraînement */
+.cons{background:#17150F;color:#fff}.cons-sortie{height:220px;overflow:auto;padding:14px 16px;overscroll-behavior:contain}.cons-sortie pre+pre{margin-top:4px}.cons-sortie .cmd{color:var(--postit);margin-top:12px!important}
+.cons-ligne{display:grid;grid-template-columns:auto minmax(90px,1fr) auto;align-items:center;gap:10px;border-top:1px solid #5b574b;padding:8px 10px 8px 16px}.cons-ligne span{font:15px ui-monospace,monospace;color:var(--postit);overflow-wrap:anywhere}
+.labo .cons-ligne input{background:#17150F;color:#fff;border-color:#7d786a;font:16px ui-monospace,monospace}
+.missions{display:grid;gap:2px;padding-left:26px;margin-top:8px}.missions li{opacity:.7}.missions .courante{opacity:1;font-weight:700}.missions .faite{opacity:1;text-decoration:line-through;text-decoration-color:var(--postit);text-decoration-thickness:2px}
+.missions details{font-weight:400}.missions code{background:#17150F;padding:3px 8px;overflow-wrap:anywhere}
+.graphe{background:#fff;color:#17150F;overflow-x:auto}.graphe text{font-family:"Atkinson Hyperlegible Next Variable",sans-serif;fill:#17150F}.labo #git-editeur{font:16px/1.5 ui-monospace,monospace}
+.texte code{font:.92em ui-monospace,"Cascadia Code",Menlo,monospace;overflow-wrap:anywhere}.texte :not(pre)>code{background:light-dark(#efede6,#2f2c23);padding:1px 5px;border-radius:3px}.cas :not(pre)>code{background:rgb(255 255 255/.55)}.labo :not(pre)>code{background:#17150F}
+.texte>pre,.cas pre{background:#17150F!important;color:#fff!important;padding:16px 18px;border-radius:0}.texte>pre span,.cas pre span{color:#fff!important}
+.venir{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:8px;padding:12px 8px;border-bottom:1px solid var(--trait);color:var(--doux);align-items:baseline}.phase .venir b{color:inherit}
+@media(max-width:760px){.sch-corps{grid-template-columns:minmax(0,1fr);gap:18px}.sch-texte{min-height:235px;align-content:start}.cons-ligne{grid-template-columns:minmax(0,1fr) auto}.cons-ligne span{grid-column:1/-1}}

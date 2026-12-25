@@ -4,13 +4,25 @@
    (l'ordre est mélangé à l'affichage). */
 export interface Video { id: string; titre: string; langue: 'FR' | 'EN'; pourquoi: string }
 export interface Question { q: string; r: string[]; b: number; e: string }
-export interface Module { id: string; fichier: string; titre: string; court: string; phase: number; duree: string; objectif: string; videos: Video[]; quiz: Question[] }
+export interface Module { id: string; n: number; fichier: string; titre: string; court: string; phase: number; duree: string; objectif: string; videos: Video[]; quiz: Question[] }
 
-export const PHASES = ['Comprendre', 'Maîtriser', 'Piloter', 'Transmettre', 'Prouver'];
+export const PHASES = ['Comprendre et utiliser', 'Construire', 'Transmettre'];
+
+/* Modules prévus mais pas encore écrits : [numéro, partie, titre]. Les numéros sont définitifs. */
+export const A_VENIR: [number, number, string][] = [
+  [6, 0, 'Créer des images, des vidéos et des voix'],
+  [7, 0, 'Analyser des données et mesurer un résultat'],
+  [11, 1, 'Coder avec Claude : brief, relecture, tests'],
+  [12, 1, 'Mettre un site en ligne'],
+  [13, 1, 'Créer une application avec une base de données'],
+  [14, 1, 'Relier des outils : API et automatisations'],
+  [16, 1, 'IA locale et serveur'],
+  [17, 1, 'Sécuriser son projet'],
+];
 
 export const MODULES: Module[] = [
   {
-    id: 'modele', fichier: '01-modele', phase: 0, duree: '2 h', court: 'Le modèle',
+    id: 'modele', n: 1, fichier: '01-modele', phase: 0, duree: '2 h', court: 'Le modèle',
     titre: 'Ce que fait vraiment une IA générative',
     objectif: 'Expliquer un LLM en deux minutes à une personne non technique, sans dire une seule chose fausse.',
     videos: [
@@ -27,7 +39,7 @@ export const MODULES: Module[] = [
     ],
   },
   {
-    id: 'limites', fichier: '02-limites', phase: 0, duree: '2 h', court: 'Les limites',
+    id: 'limites', n: 2, fichier: '02-limites', phase: 0, duree: '2 h', court: 'Les limites',
     titre: 'Savoir où ça casse',
     objectif: 'Repérer une erreur d\'IA et fixer une règle de vérification proportionnée au risque.',
     videos: [
@@ -43,7 +55,7 @@ export const MODULES: Module[] = [
     ],
   },
   {
-    id: 'demander', fichier: '03-demander', phase: 1, duree: '3 h', court: 'Le brief',
+    id: 'demander', n: 3, fichier: '03-demander', phase: 0, duree: '3 h', court: 'Le brief',
     titre: 'Écrire une demande comme un brief',
     objectif: 'Obtenir un résultat exploitable, puis expliquer à un débutant pourquoi il est meilleur.',
     videos: [
@@ -58,7 +70,7 @@ export const MODULES: Module[] = [
     ],
   },
   {
-    id: 'outils', fichier: '04-outils', phase: 1, duree: '3 h', court: 'Les outils',
+    id: 'outils', n: 4, fichier: '04-outils', phase: 0, duree: '3 h', court: 'Les outils',
     titre: 'Se repérer dans les outils de fin 2026',
     objectif: 'Recommander un outil à un client avec une méthode, et créer une skill réutilisable.',
     videos: [
@@ -74,7 +86,7 @@ export const MODULES: Module[] = [
     ],
   },
   {
-    id: 'contexte', fichier: '05-contexte', phase: 1, duree: '3 h', court: 'Le contexte',
+    id: 'contexte', n: 5, fichier: '05-contexte', phase: 0, duree: '3 h', court: 'Le contexte',
     titre: 'Donner à l\'IA le savoir de l\'entreprise',
     objectif: 'Choisir entre document joint, projet et RAG, et diagnostiquer un assistant qui répond mal.',
     videos: [
@@ -90,7 +102,56 @@ export const MODULES: Module[] = [
     ],
   },
   {
-    id: 'agents', fichier: '06-agents', phase: 1, duree: '5 h', court: 'Les agents',
+    id: 'droit', n: 8, fichier: '07-droit', phase: 0, duree: '3 h', court: 'Le droit',
+    titre: 'RGPD, AI Act et charte, à jour',
+    objectif: 'Classer un usage, poser les bonnes questions juridiques et rédiger une charte d\'une page.',
+    videos: [
+      {id: 'oPeeW0P8gI0', titre: 'Déployer l\'IA en entreprise sans risque, RGPD, AI Act', langue: 'FR', pourquoi: 'Panorama appliqué à l\'entreprise.'},
+      {id: 'IeL54zQm2ro', titre: 'AI Act : les étapes clés de mise en conformité selon le Club DPO', langue: 'FR', pourquoi: 'La logique de conformité. Les dates citées peuvent être antérieures à la réforme de juillet 2026.'},
+    ],
+    quiz: [
+      {q: 'Que dit l\'article 4 de l\'AI Act dans sa version modifiée en juillet 2026 ?', r: ['Toute entreprise doit certifier ses salariés avant fin 2026, sous peine d\'une amende proportionnelle', 'L\'obligation est supprimée, et chaque État membre décide seul de former ou non les salariés', 'Fournisseurs et déployeurs prennent des mesures pour favoriser la maîtrise de l\'IA, sans garantir un niveau individuel', 'Seules les entreprises de plus de 250 salariés doivent former leurs équipes et le prouver'], b: 2, e: 'C\'est un argument honnête pour former, pas une obligation d\'achat.'},
+      {q: 'À quelle date s\'appliquent les règles des systèmes à haut risque de l\'annexe III ?', r: ['2 août 2026', '2 décembre 2026', '2 décembre 2027', '2 août 2030'], b: 2, e: 'La date initiale était le 2 août 2026. Elle a été reportée par le règlement 2026/1744.'},
+      {q: 'Un outil trie des CV et propose un classement. C\'est :', r: ['un risque minimal', 'un système à haut risque', 'une pratique interdite', 'hors du champ du règlement'], b: 1, e: 'Le recrutement figure à l\'annexe III.'},
+      {q: 'Remplacer les noms par des initiales rend-il les données anonymes ?', r: ['Oui, car aucun nom ne permet plus d\'identifier la personne', 'Non, la personne peut souvent être retrouvée par le contexte', 'Oui, à condition que le tableau de correspondance soit chiffré', 'Oui, si le fichier reste à l\'intérieur de l\'entreprise'], b: 1, e: 'C\'est de la pseudonymisation. Le RGPD continue de s\'appliquer.'},
+      {q: 'Le client dit : « C\'est un simple pilote, pas besoin de parler au CSE. » Ta réaction ?', r: ['Faire vérifier ce point : un juge a déjà suspendu un déploiement présenté comme un pilote', 'Accepter : un pilote de moins de trois mois ne demande aucune consultation', 'Contacter moi-même les élus du CSE pour les informer avant le démarrage', 'Limiter le pilote à des volontaires, ce qui supprime toute obligation'], b: 0, e: 'Nanterre, 14 février 2025. Des décisions ultérieures sont plus nuancées, d\'où la vérification au cas par cas.'},
+    ],
+  },
+  {
+    id: 'poste', n: 9, fichier: '09-poste', phase: 1, duree: '4 h', court: 'Ton PC et le web',
+    titre: 'Ton PC, le terminal et le trajet d\'un site',
+    objectif: 'Raconter le chemin d\'une page, de ton dossier au navigateur d\'un visiteur, et te déplacer dans un terminal.',
+    videos: [
+      {id: 'gT0Lh1eYk78', titre: 'HTML, CSS, JavaScript expliqués en 4 minutes, Danielle Thé', langue: 'FR', pourquoi: 'Quatre minutes pour distinguer les trois langages.'},
+      {id: 'pu-u_hGfPW0', titre: 'Terminal, CMD, PowerShell, Bash : comprendre enfin la différence', langue: 'FR', pourquoi: 'Pour ne plus confondre les fenêtres noires.'},
+      {id: 'Y5GYkDAOw5w', titre: 'PowerShell pour débutants, formation complète', langue: 'FR', pourquoi: 'Neuf minutes, à regarder PowerShell ouvert à côté.'},
+    ],
+    quiz: [
+      {q: 'Tu corriges une faute dans le fichier sur ton PC. Pourquoi est-elle encore en ligne ?', r: ['Le navigateur des visiteurs garde toujours l\'ancienne page', 'La correction n\'a pas encore fait le trajet jusqu\'à l\'hébergeur', 'Le nom de domaine met une journée à se mettre à jour', 'Il faut d\'abord vider la corbeille et redémarrer le PC'], b: 1, e: 'Trois lieux, trois copies. Le cache existe aussi, mais on vérifie le trajet en premier.'},
+      {q: 'Un collègue cache un mot de passe dans le JavaScript d\'une page. Quel est le problème ?', r: ['Aucun, le code JavaScript est masqué aux visiteurs', 'La page sera plus lente à charger pour les visiteurs', 'Le navigateur bloquera la page pour raison de sécurité', 'N\'importe quel visiteur peut le lire dans son navigateur'], b: 3, e: 'Tout ce qui arrive dans le navigateur est lisible. Un secret reste côté serveur.'},
+      {q: 'Que fais-tu juste avant de lancer un `rm` ?', r: ['Je tape `pwd` pour savoir dans quel dossier je suis', 'Je tape `cd ..` pour remonter d\'un niveau par sécurité', 'J\'ouvre la corbeille pour vérifier qu\'elle est vide', 'Je relance PowerShell en mode administrateur'], b: 0, e: 'Le `rm` du terminal ne passe pas par la corbeille. Et le mode administrateur aggrave une erreur.'},
+      {q: 'L\'IA te propose une commande que tu ne comprends pas. Quelle est ta réaction ?', r: ['Je la lance, puis je lis ce qui s\'affiche pour comprendre', 'Je la remplace par une autre trouvée sur un forum connu', 'Je lui demande de l\'expliquer morceau par morceau avant de la lancer', 'Je la lance dans un autre dossier, ce qui la rend sans danger'], b: 2, e: 'Une commande peut agir hors du dossier où tu te trouves. On comprend, puis on lance.'},
+      {q: 'Tu éteins ton PC. Que devient ton site hébergé ?', r: ['Il s\'arrête, car les fichiers viennent de ton dossier', 'Il reste en ligne, mais sans les images ni les couleurs', 'Il reste en ligne : l\'hébergeur a sa propre copie', 'Il s\'arrête dès que GitHub ne reçoit plus de signal'], b: 2, e: 'L\'hébergeur distribue sa copie. Ton PC n\'intervient plus.'},
+    ],
+  },
+  {
+    id: 'github', n: 10, fichier: '10-github', phase: 1, duree: '6 h', court: 'GitHub',
+    titre: 'GitHub et les dépôts : casser, puis réparer',
+    objectif: 'Travailler sur une branche, relire une modification et revenir en arrière sans rien perdre.',
+    videos: [
+      {id: 'gGKZLfPYORs', titre: 'Comprendre Git en 5 minutes, Bande de Codeurs', langue: 'FR', pourquoi: 'Le concept seul, avant les commandes.'},
+      {id: 'm3QeXlytsjw', titre: 'Apprendre Git et GitHub en 13 minutes, tutoriel débutant 2026', langue: 'FR', pourquoi: 'Les gestes réels, à suivre avec ton propre dossier.'},
+    ],
+    quiz: [
+      {q: 'Quelle différence y a-t-il entre Git et GitHub ?', r: ['Git est la version gratuite, GitHub la version payante', 'Git garde l\'historique sur ton PC, GitHub en héberge une copie', 'Git sert aux développeurs, GitHub aux chefs de projet', 'Git stocke le code, GitHub stocke les images et documents'], b: 1, e: 'Git fonctionne sans GitHub. GitHub ajoute l\'hébergement et le travail à plusieurs.'},
+      {q: 'Le dernier commit a cassé le site, déjà en ligne. Quel est le geste le plus sûr ?', r: ['Effacer le dépôt et renvoyer une ancienne copie du dossier', 'Lancer `git reset --hard`, puis forcer l\'envoi sur GitHub', 'Demander à l\'IA de réécrire la page à partir de zéro', 'Lancer `git revert` sur ce commit, puis envoyer'], b: 3, e: 'Le revert ajoute un commit qui annule. L\'historique reste entier, rien n\'est perdu.'},
+      {q: 'Tu as envoyé une clé d\'API dans un dépôt public. Que fais-tu en premier ?', r: ['Je révoque la clé chez le fournisseur et j\'en crée une autre', 'Je supprime la ligne et je fais un nouveau commit très vite', 'Je passe le dépôt en privé, ce qui règle le problème', 'J\'ajoute le fichier à `.gitignore` pour qu\'il disparaisse'], b: 0, e: 'Des robots lisent les dépôts publics en continu. L\'ancienne photo contient toujours la clé.'},
+      {q: 'À quoi sert une pull request ?', r: ['À télécharger la dernière version du projet sur ton PC', 'À demander à GitHub une sauvegarde complète du projet', 'À faire relire une modification avant de la fusionner', 'À signaler un problème sans proposer de modification'], b: 2, e: 'Le nom trompe : c\'est une page de relecture. Récupérer une version, c\'est `git pull`.'},
+      {q: 'Quel message de commit est le plus utile ?', r: ['« Corrige le numéro de téléphone en page d\'accueil »', '« Dernières modifications avant la réunion de lundi »', '« Version finale, tout fonctionne, ne plus toucher »', '« Corrections diverses et ajout de la page contact »'], b: 0, e: 'Il dit ce que fait le commit, et n\'en fait qu\'une chose. On peut l\'annuler seul.'},
+    ],
+  },
+  {
+    id: 'agents', n: 15, fichier: '06-agents', phase: 1, duree: '5 h', court: 'Les agents',
     titre: 'Agents, automatisations et sécurité',
     objectif: 'Construire une automatisation simple et bloquer une attaque par injection.',
     videos: [
@@ -107,23 +168,7 @@ export const MODULES: Module[] = [
     ],
   },
   {
-    id: 'droit', fichier: '07-droit', phase: 2, duree: '3 h', court: 'Le droit',
-    titre: 'RGPD, AI Act et charte, à jour',
-    objectif: 'Classer un usage, poser les bonnes questions juridiques et rédiger une charte d\'une page.',
-    videos: [
-      {id: 'oPeeW0P8gI0', titre: 'Déployer l\'IA en entreprise sans risque, RGPD, AI Act', langue: 'FR', pourquoi: 'Panorama appliqué à l\'entreprise.'},
-      {id: 'IeL54zQm2ro', titre: 'AI Act : les étapes clés de mise en conformité selon le Club DPO', langue: 'FR', pourquoi: 'La logique de conformité. Les dates citées peuvent être antérieures à la réforme de juillet 2026.'},
-    ],
-    quiz: [
-      {q: 'Que dit l\'article 4 de l\'AI Act dans sa version modifiée en juillet 2026 ?', r: ['Toute entreprise doit certifier ses salariés avant fin 2026, sous peine d\'une amende proportionnelle', 'L\'obligation est supprimée, et chaque État membre décide seul de former ou non les salariés', 'Fournisseurs et déployeurs prennent des mesures pour favoriser la maîtrise de l\'IA, sans garantir un niveau individuel', 'Seules les entreprises de plus de 250 salariés doivent former leurs équipes et le prouver'], b: 2, e: 'C\'est un argument honnête pour former, pas une obligation d\'achat.'},
-      {q: 'À quelle date s\'appliquent les règles des systèmes à haut risque de l\'annexe III ?', r: ['2 août 2026', '2 décembre 2026', '2 décembre 2027', '2 août 2030'], b: 2, e: 'La date initiale était le 2 août 2026. Elle a été reportée par le règlement 2026/1744.'},
-      {q: 'Un outil trie des CV et propose un classement. C\'est :', r: ['un risque minimal', 'un système à haut risque', 'une pratique interdite', 'hors du champ du règlement'], b: 1, e: 'Le recrutement figure à l\'annexe III.'},
-      {q: 'Remplacer les noms par des initiales rend-il les données anonymes ?', r: ['Oui, car aucun nom ne permet plus d\'identifier la personne', 'Non, la personne peut souvent être retrouvée par le contexte', 'Oui, à condition que le tableau de correspondance soit chiffré', 'Oui, si le fichier reste à l\'intérieur de l\'entreprise'], b: 1, e: 'C\'est de la pseudonymisation. Le RGPD continue de s\'appliquer.'},
-      {q: 'Le client dit : « C\'est un simple pilote, pas besoin de parler au CSE. » Ta réaction ?', r: ['Faire vérifier ce point : un juge a déjà suspendu un déploiement présenté comme un pilote', 'Accepter : un pilote de moins de trois mois ne demande aucune consultation', 'Contacter moi-même les élus du CSE pour les informer avant le démarrage', 'Limiter le pilote à des volontaires, ce qui supprime toute obligation'], b: 0, e: 'Nanterre, 14 février 2025. Des décisions ultérieures sont plus nuancées, d\'où la vérification au cas par cas.'},
-    ],
-  },
-  {
-    id: 'cadrer', fichier: '08-cadrer', phase: 2, duree: '4 h', court: 'Le cadrage',
+    id: 'cadrer', n: 18, fichier: '08-cadrer', phase: 2, duree: '4 h', court: 'Le cadrage',
     titre: 'Cadrer et prioriser un projet IA',
     objectif: 'Transformer une envie de client en note de cadrage d\'une page, chiffrée.',
     videos: [
@@ -139,7 +184,7 @@ export const MODULES: Module[] = [
     ],
   },
   {
-    id: 'deployer', fichier: '09-deployer', phase: 2, duree: '4 h', court: 'Le déploiement',
+    id: 'deployer', n: 19, fichier: '09-deployer', phase: 2, duree: '4 h', court: 'Le déploiement',
     titre: 'Évaluer, déployer, faire adopter',
     objectif: 'Mesurer la qualité d\'un outil IA et relancer un pilote qui s\'essouffle.',
     videos: [
@@ -155,7 +200,7 @@ export const MODULES: Module[] = [
     ],
   },
   {
-    id: 'concevoir', fichier: '10-concevoir', phase: 3, duree: '5 h', court: 'La conception',
+    id: 'concevoir', n: 20, fichier: '10-concevoir', phase: 2, duree: '5 h', court: 'La conception',
     titre: 'Concevoir une formation qui transforme',
     objectif: 'Écrire un déroulé d\'une journée qu\'un autre formateur peut animer.',
     videos: [
@@ -172,7 +217,7 @@ export const MODULES: Module[] = [
     ],
   },
   {
-    id: 'animer', fichier: '11-animer', phase: 3, duree: '4 h', court: 'L\'animation',
+    id: 'animer', n: 21, fichier: '11-animer', phase: 2, duree: '4 h', court: 'L\'animation',
     titre: 'Animer sans perdre personne',
     objectif: 'Tenir un groupe hétérogène, une démo qui rate et une question piège.',
     videos: [
@@ -188,7 +233,7 @@ export const MODULES: Module[] = [
     ],
   },
   {
-    id: 'conseiller', fichier: '12-conseiller', phase: 3, duree: '3 h', court: 'Le conseil',
+    id: 'conseiller', n: 22, fichier: '12-conseiller', phase: 2, duree: '3 h', court: 'Le conseil',
     titre: 'Conseiller un client, aider à vendre, former des formateurs',
     objectif: 'Mener une découverte client et repérer le vrai besoin derrière la demande.',
     videos: [
@@ -204,7 +249,7 @@ export const MODULES: Module[] = [
     ],
   },
   {
-    id: 'preuve', fichier: '13-preuve', phase: 4, duree: '10 h', court: 'La preuve',
+    id: 'preuve', n: 23, fichier: '13-preuve', phase: 2, duree: '10 h', court: 'La preuve',
     titre: 'Étude de cas, preuves et entretien',
     objectif: 'Arriver en entretien avec six preuves et une étude de cas réussie en temps limité.',
     videos: [],
@@ -213,7 +258,7 @@ export const MODULES: Module[] = [
       {q: 'Tu as installé et configuré un agent existant. Que dis-tu ?', r: ['J\'ai créé un agent IA, de la conception à la mise en service', 'J\'ai développé une solution propriétaire, adaptée à mon besoin', 'J\'ai testé un agent, mais ce n\'est pas vraiment mon travail', 'J\'ai déployé et configuré un agent, voici le résultat mesuré'], b: 3, e: 'La version exacte résiste à la question technique suivante.'},
       {q: 'Quelle preuve pèse le plus pour un poste de formateur ?', r: ['Une liste de quinze outils maîtrisés, avec le niveau', 'Un certificat obtenu à la fin d\'un cours en ligne', 'Une audience importante sur un réseau professionnel', 'Un atelier réel avec un avant et un après mesurés'], b: 3, e: 'C\'est le métier lui-même, en petit.'},
       {q: 'Le jury demande un échec. Que réponds-tu ?', r: ['Un défaut qui est aussi une qualité, comme le perfectionnisme ou l\'exigence', 'Un échec dû au client, en montrant que ma méthode était pourtant la bonne', 'Une situation réelle, ce que j\'ai compris, ce que j\'ai changé depuis', 'Un petit incident sans conséquence, pour ne pas inquiéter le jury inutilement'], b: 2, e: 'On évalue ta capacité à apprendre, pas ton palmarès.'},
-      {q: 'Quand faut-il postuler ?', r: ['Une fois les 13 modules terminés, pour répondre à toutes les questions', 'Dès que le CV et une première preuve sont prêts, puis continuer à apprendre', 'Après une certification reconnue, qui prouve le niveau au recruteur', 'Quand toutes les compétences demandées dans l\'annonce sont acquises'], b: 1, e: 'Une offre se ferme. La préparation continue entre chaque étape du recrutement.'},
+      {q: 'Quand faut-il postuler ?', r: ['Une fois toute la formation terminée, pour répondre à toutes les questions', 'Dès que le CV et une première preuve sont prêts, puis continuer à apprendre', 'Après une certification reconnue, qui prouve le niveau au recruteur', 'Quand toutes les compétences demandées dans l\'annonce sont acquises'], b: 1, e: 'Une offre se ferme. La préparation continue entre chaque étape du recrutement.'},
     ],
   },
 ];

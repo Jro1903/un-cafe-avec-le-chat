@@ -2,6 +2,10 @@
    Rien ne part du navigateur : tout est gardé dans localStorage sous « cafe.formation ». */
 import {MODULES} from './cours';
 import {GLOSSAIRE, ENTRETIEN} from './annexes';
+import {$, $$, el, insec, calme, nombre, melange} from './dom';
+import {SCHEMAS} from './schemas';
+import {terminal} from './terminal';
+import {git} from './git';
 
 type Etat = {lu: Record<string, boolean>; cas: Record<string, boolean>; quiz: Record<string, number>; cartes: Record<string, {n: number; d: number}>; champs: Record<string, string>; notes: number[]; dernier?: string};
 const CLE = 'cafe.formation';
@@ -9,25 +13,6 @@ const vide = (): Etat => ({lu: {}, cas: {}, quiz: {}, cartes: {}, champs: {}, no
 let etat = vide();
 try { etat = {...vide(), ...JSON.parse(localStorage.getItem(CLE) || '{}')}; } catch { /* stockage indisponible */ }
 const garder = () => { try { localStorage.setItem(CLE, JSON.stringify(etat)); } catch { /* idem */ } };
-
-const $ = <T extends Element = HTMLElement>(s: string, r: ParentNode = document) => r.querySelector<T>(s)!;
-const $$ = <T extends Element = HTMLElement>(s: string, r: ParentNode = document) => [...r.querySelectorAll<T>(s)];
-/* Typographie française : jamais de « ? » ou de « : » seul en début de ligne. */
-const insec = (t: string) => t.replace(/ ([?!:;»%€])/g, '\u00a0$1').replace(/« /g, '«\u00a0');
-type Enfant = Node | string | null | false;
-function el<K extends keyof HTMLElementTagNameMap>(tag: K, props: Record<string, any> = {}, ...enfants: Enfant[]): HTMLElementTagNameMap[K] {
-  const n = document.createElement(tag);
-  for (const [k, v] of Object.entries(props)) {
-    if (k.startsWith('on')) n.addEventListener(k.slice(2), v);
-    else if (k in n && k !== 'list') (n as any)[k] = v;
-    else n.setAttribute(k, v);
-  }
-  n.append(...(enfants.filter(Boolean) as (Node | string)[]).map(x => typeof x === 'string' && tag !== 'pre' ? insec(x) : x));
-  return n;
-}
-const calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const nombre = (x: number, d = 0) => x.toLocaleString('fr-FR', {maximumFractionDigits: d, minimumFractionDigits: d});
-const melange = <T,>(t: T[]) => { const a = [...t]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
 let minuterie = 0;
 function annoncer(t: string) { const a = $('.annonce'); a.textContent = t; a.classList.add('vu'); clearTimeout(minuterie); minuterie = window.setTimeout(() => a.classList.remove('vu'), 2600); }
@@ -66,10 +51,10 @@ const plein = document.createElementNS(NS, 'path'); plein.setAttribute('fill', '
 const pourcent = document.createElementNS(NS, 'text'); pourcent.setAttribute('x', String(C)); pourcent.setAttribute('y', String(C + 13)); pourcent.setAttribute('text-anchor', 'middle'); pourcent.setAttribute('style', 'fill:#fff;font-size:36px;font-weight:800'); svg.append(pourcent);
 MODULES.forEach((m, i) => {
   const a = i / MODULES.length * Math.PI * 2 - Math.PI / 2, c = Math.cos(a), s = Math.sin(a);
-  const lien = document.createElementNS(NS, 'a'); lien.setAttribute('href', '#' + m.id); lien.setAttribute('aria-label', `Module ${i + 1}, ${m.titre}`);
+  const lien = document.createElementNS(NS, 'a'); lien.setAttribute('href', '#' + m.id); lien.setAttribute('aria-label', `Module ${m.n}, ${m.titre}`);
   const t = document.createElementNS(NS, 'text'); t.setAttribute('x', String(C + c * 274)); t.setAttribute('y', String(C + s * 284 + 6)); t.setAttribute('text-anchor', Math.abs(c) < .3 ? 'middle' : c > 0 ? 'start' : 'end');
   if (Math.abs(c) >= .3) t.setAttribute('x', String(C + c * 262));
-  t.textContent = innerWidth < 760 ? String(i + 1) : m.court.replace(/^(Le|La|Les) |^L'/, '').replace(/^./, x => x.toUpperCase());
+  t.textContent = innerWidth < 760 ? String(m.n) : m.court.replace(/^(Le|La|Les) |^L'|^Ton /, '').replace(' et le web', '').replace(/^./, x => x.toUpperCase());
   lien.append(t); svg.append(lien);
 });
 function dessiner(t: number) {
@@ -93,7 +78,7 @@ function actualiser() {
   $$<HTMLInputElement>('[data-coche]').forEach(c => { c.checked = !!etat[c.dataset.coche as 'lu' | 'cas'][c.dataset.id!]; });
   const prochain = MODULES.find(m => m.id === etat.dernier && !fait(m.id)) || MODULES.find(m => !fait(m.id));
   const r = $<HTMLAnchorElement>('[data-reprendre]');
-  if (prochain) { r.href = '#' + prochain.id; r.textContent = (total ? 'Reprendre le module ' : 'Commencer le module ') + (MODULES.indexOf(prochain) + 1); } else { r.href = '#revisions'; r.textContent = 'Réviser'; }
+  if (prochain) { r.href = '#' + prochain.id; r.textContent = (total ? 'Reprendre le module ' : 'Commencer le module ') + prochain.n; } else { r.href = '#revisions'; r.textContent = 'Réviser'; }
   relancer();
 }
 $$<HTMLInputElement>('[data-coche]').forEach(c => c.addEventListener('change', () => { etat[c.dataset.coche as 'lu' | 'cas'][c.dataset.id!] = c.checked; garder(); actualiser(); }));
@@ -108,7 +93,7 @@ let premiere = true;
 function montrer() {
   const id = decodeURIComponent(location.hash.slice(1)) || 'accueil';
   const cible = document.getElementById(id);
-  const vue = cible?.closest<HTMLElement>('.vue') || $('#accueil');
+  const vue = cible?.closest<HTMLElement>('.vue') || $<HTMLElement>('#accueil');
   const change = !vue.classList.contains('active');
   $$('.vue').forEach(v => v.classList.toggle('active', v === vue));
   $$('[data-lien]').forEach(a => a.dataset.lien === vue.id ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
@@ -130,7 +115,7 @@ $$('table').forEach(t => { const titres = $$('th', t).map(x => x.textContent!); 
 
 {
   const mots = document.createTreeWalker($('main'), NodeFilter.SHOW_TEXT);
-  while (mots.nextNode()) { const n = mots.currentNode as Text; if (n.parentElement!.tagName !== 'PRE') { const t = insec(n.data); if (t !== n.data) n.data = t; } }
+  while (mots.nextNode()) { const n = mots.currentNode as Text; if (!n.parentElement!.closest('pre')) { const t = insec(n.data); if (t !== n.data) n.data = t; } }
 }
 
 /* Vidéos : rien n'est chargé chez YouTube avant le clic. */
@@ -438,6 +423,9 @@ const ATELIERS: Record<string, (z: HTMLElement) => void> = {
     z.append(zone);
   },
 };
+ATELIERS.terminal = terminal;
+ATELIERS.git = git;
+$$('[data-schema]').forEach(z => SCHEMAS[z.dataset.schema!]?.(z));
 $$('[data-labo]').forEach(z => { z.classList.add('labo'); ATELIERS[z.dataset.labo!]?.(z); });
 
 montrer();

@@ -42,7 +42,7 @@ Phrase à garder : **un RAG ne répare pas une documentation en désordre, il l'
 - Un propriétaire par document, avec une date de révision.
 - Une seule version en vigueur. Les anciennes sortent de la base.
 - Des titres explicites et des textes sélectionnables.
-- Une liste de 20 vraies questions d'utilisateurs, avec la réponse attendue. C'est ton jeu de test, tu le réutilises au module 9.
+- Une liste de 20 vraies questions d'utilisateurs, avec la réponse attendue. C'est ton jeu de test, tu le réutilises au module 19.
 
 <section class="cas">
 

@@ -1,16 +1,17 @@
 ---
-/* La formation « Formateur et chef de projet IA » : une seule page, une vue par module (#modele, #limites…).
+/* La formation « Comprendre, construire et transmettre l'IA » : une seule page, une vue par module (#modele, #limites…).
    Sans rapport avec le café : sa propre mise en page, pas de barre ni de pied du site.
    Page non indexée et absente du plan du site. Contenu : src/formation/. */
 import '@fontsource-variable/gabarito/index.css';
 import '@fontsource-variable/atkinson-hyperlegible-next/index.css';
 import '../../formation/formation.css';
-import {MODULES, PHASES} from '../../formation/cours';
+import {MODULES, PHASES, A_VENIR} from '../../formation/cours';
 import {MODELES, SOURCES, SPRINT, COMPLET} from '../../formation/annexes';
 
 const fichiers = import.meta.glob('../../formation/modules/*.md', {eager: true}) as Record<string, {Content: any}>;
 const contenu = (f: string) => fichiers[`../../formation/modules/${f}.md`].Content;
-const titre = 'Formateur et chef de projet IA';
+const titre = 'Comprendre, construire et transmettre l\'IA';
+const total = MODULES.length + A_VENIR.length;
 const nom = (id: string) => MODULES.find(m => m.id === id)!;
 const heures = MODULES.reduce((n, m) => n + parseInt(m.duree), 0);
 ---
@@ -20,7 +21,7 @@ const heures = MODULES.reduce((n, m) => n + parseInt(m.duree), 0);
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{titre}</title>
-  <meta name="description" content="Formation complète en 13 modules : comprendre l'IA générative, piloter un projet, concevoir et animer une formation. Ateliers interactifs, quiz, cas pratiques et simulateur d'entretien.">
+  <meta name="description" content="Formation IA en trois parties : comprendre et utiliser, construire, transmettre. Ateliers interactifs, quiz, cas pratiques et simulateur d'entretien.">
   <meta name="robots" content="noindex">
   <meta name="theme-color" content="#FFD426">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -28,7 +29,7 @@ const heures = MODULES.reduce((n, m) => n + parseInt(m.duree), 0);
 <body>
 <a class="saut" href="#contenu">Aller au contenu</a>
 <header class="haut">
-  <a class="marque" href="#accueil">{titre}</a>
+  <a class="marque" href="#accueil">Formation IA</a>
   <nav aria-label="Rubriques">
     <a href="#revisions">Réviser</a><a href="#preuve">Entretien</a><a href="#kit">Modèles</a><a href="#sources">Sources</a>
   </nav>
@@ -44,7 +45,7 @@ const heures = MODULES.reduce((n, m) => n + parseInt(m.duree), 0);
 <nav class="rail" aria-label="Modules" data-sommaire>
   {PHASES.map((p, i) => (
     <div><p>{p}</p><ol>
-      {MODULES.map((m, n) => m.phase === i && <li><a href={`#${m.id}`} data-lien={m.id}><span>{n + 1}</span>{m.court}</a></li>)}
+      {MODULES.map(m => m.phase === i && <li><a href={`#${m.id}`} data-lien={m.id}><span>{m.n}</span>{m.court}</a></li>)}
     </ol></div>
   ))}
   <div><p>À portée de main</p><ol>
@@ -58,12 +59,12 @@ const heures = MODULES.reduce((n, m) => n + parseInt(m.duree), 0);
   <article class="vue accueil" id="accueil">
     <section class="une">
       <div class="une-texte">
-        <h1>Formateur et chef de projet IA</h1>
-        <p>13 modules, {heures} heures de travail. Tu pars des bases, tu finis avec six preuves à montrer et une étude de cas réussie.</p>
+        <h1>Comprendre, construire et transmettre l'IA</h1>
+        <p>{MODULES.length} modules ouverts sur {total}, soit {heures} heures de travail. Tu pars des bases, tu construis pour un client, tu finis avec des preuves à montrer.</p>
         <p class="actions"><a class="bouton" href="#modele" data-reprendre>Commencer le module 1</a><a href="#parcours">Voir les deux parcours</a></p>
       </div>
       <figure class="frontiere">
-        <svg viewBox="0 0 640 640" role="img" aria-label="Ta frontière de compétences : 13 axes, un par module"></svg>
+        <svg viewBox="0 0 640 640" role="img" aria-label="Ta frontière de compétences : un axe par module"></svg>
         <figcaption>Ta frontière. Elle avance quand tu lis, réussis un quiz ou rends un cas pratique.</figcaption>
       </figure>
     </section>
@@ -73,7 +74,7 @@ const heures = MODULES.reduce((n, m) => n + parseInt(m.duree), 0);
       <div class="trois">
         <div><h3>Produire</h3><p>Chaque module se termine par un livrable. Lire sans produire ne compte pas : la frontière n'avance qu'à moitié.</p></div>
         <div><h3>Prouver</h3><p>Un quiz se valide à 4 sur 5. Un cas pratique a un critère de réussite, souvent jugé par quelqu'un d'autre que toi.</p></div>
-        <div><h3>Pratiquer devant des gens</h3><p>Aucun site ne fait de toi un expert. Un atelier réel avec cinq personnes t'apprendra plus que trois modules.</p></div>
+        <div><h3>Pratiquer devant des gens</h3><p>Aucun site ne fait de toi un expert. Un atelier réel, même avec une seule personne pour commencer, t'apprendra plus que trois modules.</p></div>
       </div>
     </section>
 
@@ -89,10 +90,12 @@ const heures = MODULES.reduce((n, m) => n + parseInt(m.duree), 0);
     </section>
 
     <section class="bloc">
-      <h2>Les 13 modules</h2>
+      <h2>Le programme</h2>
       {PHASES.map((p, i) => (
         <div class="phase"><h3>{p}</h3><ol>
-          {MODULES.map((m, n) => m.phase === i && <li data-carte={m.id}><a href={`#${m.id}`}><b>{n + 1}</b><span><strong>{m.titre}</strong><small>{m.objectif}</small></span><em>{m.duree}</em></a></li>)}
+          {[...MODULES.filter(m => m.phase === i).map(m => ({n: m.n, m, t: m.titre})), ...A_VENIR.filter(a => a[1] === i).map(a => ({n: a[0], m: null, t: a[2]}))].sort((a, b) => a.n - b.n).map(({n, m, t}) => m
+            ? <li data-carte={m.id}><a href={`#${m.id}`}><b>{n}</b><span><strong>{t}</strong><small>{m.objectif}</small></span><em>{m.duree}</em></a></li>
+            : <li class="venir"><b>{n}</b><strong>{t}</strong><em>À venir</em></li>)}
         </ol></div>
       ))}
     </section>
@@ -113,7 +116,7 @@ const heures = MODULES.reduce((n, m) => n + parseInt(m.duree), 0);
     return (
       <article class="vue module" id={m.id} data-module={m.id}>
         <header class="tete">
-          <p>Module {n + 1} sur 13, {PHASES[m.phase].toLowerCase()}. Environ {m.duree}, pratique comprise.</p>
+          <p>Module {m.n} sur {total}, partie « {PHASES[m.phase]} ». Environ {m.duree}, pratique comprise.</p>
           <h1>{m.titre}</h1>
           <p class="objectif">{m.objectif}</p>
         </header>
@@ -146,14 +149,14 @@ const heures = MODULES.reduce((n, m) => n + parseInt(m.duree), 0);
   </article>
 
   <article class="vue" id="kit">
-    <header class="tete"><h1>Modèles à copier</h1><p class="objectif">Sept documents de travail. Adapte-les : un modèle recopié sans réflexion se voit.</p></header>
+    <header class="tete"><h1>Modèles à copier</h1><p class="objectif">Huit documents de travail. Adapte-les : un modèle recopié sans réflexion se voit.</p></header>
     <div class="texte">{MODELES.map(m => (
       <section class="modele"><h2>{m.titre}</h2><p>{m.usage}</p><button type="button" data-copier={`m-${m.id}`}>Copier</button><pre id={`m-${m.id}`} tabindex="0">{m.texte}</pre></section>
     ))}</div>
   </article>
 
   <article class="vue" id="sources">
-    <header class="tete"><h1>Sources et mise à jour</h1><p class="objectif">Contenu arrêté au 25 décembre 2026. Les modules 4 et 7 se périment le plus vite.</p></header>
+    <header class="tete"><h1>Sources et mise à jour</h1><p class="objectif">Contenu arrêté au 25 décembre 2026. Les modules 4 et 8 se périment le plus vite.</p></header>
     <div class="texte">
       <h2>Ta routine de veille</h2>
       <ol><li>Chaque lundi, 20 minutes : les notes de version officielles des outils de tes clients.</li><li>Chaque mois : CNIL, Commission européenne, Légifrance.</li><li>Une règle : rien n'entre dans un support sans source primaire ou test personnel.</li><li>Un journal : date, nouveauté, support modifié. C'est ta preuve de veille.</li></ol>
