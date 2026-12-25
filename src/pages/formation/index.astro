@@ -1,0 +1,171 @@
+---
+/* La formation « Formateur et chef de projet IA » : une seule page, une vue par module (#modele, #limites…).
+   Sans rapport avec le café : sa propre mise en page, pas de barre ni de pied du site.
+   Page non indexée et absente du plan du site. Contenu : src/formation/. */
+import '@fontsource-variable/gabarito/index.css';
+import '@fontsource-variable/atkinson-hyperlegible-next/index.css';
+import '../../formation/formation.css';
+import {MODULES, PHASES} from '../../formation/cours';
+import {MODELES, SOURCES, SPRINT, COMPLET} from '../../formation/annexes';
+
+const fichiers = import.meta.glob('../../formation/modules/*.md', {eager: true}) as Record<string, {Content: any}>;
+const contenu = (f: string) => fichiers[`../../formation/modules/${f}.md`].Content;
+const titre = 'Formateur et chef de projet IA';
+const nom = (id: string) => MODULES.find(m => m.id === id)!;
+const heures = MODULES.reduce((n, m) => n + parseInt(m.duree), 0);
+---
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{titre}</title>
+  <meta name="description" content="Formation complète en 13 modules : comprendre l'IA générative, piloter un projet, concevoir et animer une formation. Ateliers interactifs, quiz, cas pratiques et simulateur d'entretien.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#FFD426">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="saut" href="#contenu">Aller au contenu</a>
+<header class="haut">
+  <a class="marque" href="#accueil">{titre}</a>
+  <nav aria-label="Rubriques">
+    <a href="#revisions">Réviser</a><a href="#preuve">Entretien</a><a href="#kit">Modèles</a><a href="#sources">Sources</a>
+  </nav>
+  <button class="ouvre-menu" type="button" aria-haspopup="dialog">Sommaire</button>
+</header>
+
+<dialog class="menu" aria-label="Sommaire">
+  <form method="dialog"><button class="ferme">Fermer</button></form>
+  <div data-sommaire-copie></div>
+</dialog>
+
+<div class="cadre">
+<nav class="rail" aria-label="Modules" data-sommaire>
+  {PHASES.map((p, i) => (
+    <div><p>{p}</p><ol>
+      {MODULES.map((m, n) => m.phase === i && <li><a href={`#${m.id}`} data-lien={m.id}><span>{n + 1}</span>{m.court}</a></li>)}
+    </ol></div>
+  ))}
+  <div><p>À portée de main</p><ol>
+    <li><a href="#revisions" data-lien="revisions">Cartes de révision</a></li>
+    <li><a href="#kit" data-lien="kit">Modèles à copier</a></li>
+    <li><a href="#sources" data-lien="sources">Sources et mise à jour</a></li>
+  </ol></div>
+</nav>
+
+<main id="contenu" tabindex="-1">
+  <article class="vue accueil" id="accueil">
+    <section class="une">
+      <div class="une-texte">
+        <h1>Formateur et chef de projet IA</h1>
+        <p>13 modules, {heures} heures de travail. Tu pars des bases, tu finis avec six preuves à montrer et une étude de cas réussie.</p>
+        <p class="actions"><a class="bouton" href="#modele" data-reprendre>Commencer le module 1</a><a href="#parcours">Voir les deux parcours</a></p>
+      </div>
+      <figure class="frontiere">
+        <svg viewBox="0 0 640 640" role="img" aria-label="Ta frontière de compétences : 13 axes, un par module"></svg>
+        <figcaption>Ta frontière. Elle avance quand tu lis, réussis un quiz ou rends un cas pratique.</figcaption>
+      </figure>
+    </section>
+
+    <section class="bloc contrat">
+      <h2>Ce que cette formation exige de toi</h2>
+      <div class="trois">
+        <div><h3>Produire</h3><p>Chaque module se termine par un livrable. Lire sans produire ne compte pas : la frontière n'avance qu'à moitié.</p></div>
+        <div><h3>Prouver</h3><p>Un quiz se valide à 4 sur 5. Un cas pratique a un critère de réussite, souvent jugé par quelqu'un d'autre que toi.</p></div>
+        <div><h3>Pratiquer devant des gens</h3><p>Aucun site ne fait de toi un expert. Un atelier réel avec cinq personnes t'apprendra plus que trois modules.</p></div>
+      </div>
+    </section>
+
+    <section class="bloc" id="parcours">
+      <h2>Deux parcours</h2>
+      <p>Une offre est ouverte ? Postule d'abord, puis suis le sprint entre la candidature et l'entretien. Sinon, prends les six semaines.</p>
+      <div class="choix" role="group" aria-label="Choisir un parcours"><button type="button" data-parcours="sprint" aria-pressed="true">Sprint, 10 jours</button><button type="button" data-parcours="complet" aria-pressed="false">Complet, 6 semaines</button></div>
+      {[['sprint', SPRINT], ['complet', COMPLET]].map(([cle, liste]: any) => (
+        <ol class="parcours" data-liste={cle} hidden={cle !== 'sprint'}>
+          {liste.map(([quand, quoi, ids]: any) => <li><strong>{quand}</strong><span>{quoi}</span><span class="liens">{ids.map((id: string) => <a href={`#${id}`}>{nom(id).court}</a>)}</span></li>)}
+        </ol>
+      ))}
+    </section>
+
+    <section class="bloc">
+      <h2>Les 13 modules</h2>
+      {PHASES.map((p, i) => (
+        <div class="phase"><h3>{p}</h3><ol>
+          {MODULES.map((m, n) => m.phase === i && <li data-carte={m.id}><a href={`#${m.id}`}><b>{n + 1}</b><span><strong>{m.titre}</strong><small>{m.objectif}</small></span><em>{m.duree}</em></a></li>)}
+        </ol></div>
+      ))}
+    </section>
+
+    <section class="bloc transfert">
+      <h2>Changer d'appareil</h2>
+      <p>Ta progression reste dans ce navigateur. Pour continuer ailleurs, copie ce code et colle-le sur l'autre appareil.</p>
+      <p class="actions"><button type="button" class="bouton" data-exporter>Copier mon code</button></p>
+      <label for="code-progression">Coller un code reçu</label>
+      <div class="ligne"><input id="code-progression" autocomplete="off"><button type="button" data-importer>Restaurer</button></div>
+      <p role="status" data-transfert-etat></p>
+    </section>
+  </article>
+
+  {MODULES.map((m, n) => {
+    const Texte = contenu(m.fichier);
+    const suivant = MODULES[n + 1], avant = MODULES[n - 1];
+    return (
+      <article class="vue module" id={m.id} data-module={m.id}>
+        <header class="tete">
+          <p>Module {n + 1} sur 13, {PHASES[m.phase].toLowerCase()}. Environ {m.duree}, pratique comprise.</p>
+          <h1>{m.titre}</h1>
+          <p class="objectif">{m.objectif}</p>
+        </header>
+        <div class="texte"><Texte /></div>
+        {m.videos.length > 0 && (
+          <section class="videos"><h2>En vidéo</h2>
+            <ul>{m.videos.map(v => (
+              <li>
+                <button type="button" class="lire" data-video={v.id} data-titre={v.titre}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span class="cache">Lire la vidéo : {v.titre}</span></button>
+                <div><p><strong>{v.titre}</strong></p><p>{v.langue === 'EN' ? 'En anglais. ' : 'En français. '}{v.pourquoi}</p><p><a href={`https://www.youtube.com/watch?v=${v.id}`} target="_blank" rel="noopener noreferrer">Ouvrir sur YouTube</a></p></div>
+              </li>))}
+            </ul>
+          </section>
+        )}
+        <section class="quiz" data-quiz={m.id}><h2>Quiz</h2><p>Cinq questions, 4 bonnes réponses pour valider.</p><div></div></section>
+        <footer class="fin">
+          <div class="coches">
+            <label><input type="checkbox" data-coche="lu" data-id={m.id}> J'ai lu et compris le module</label>
+            <label><input type="checkbox" data-coche="cas" data-id={m.id}> J'ai produit le livrable du cas pratique</label>
+          </div>
+          <div class="pas">{avant ? <a href={`#${avant.id}`}>Précédent : {avant.court}</a> : <a href="#accueil">Accueil</a>}{suivant ? <a class="bouton" href={`#${suivant.id}`}>Suivant : {suivant.court}</a> : <a class="bouton" href="#revisions">Réviser</a>}</div>
+        </footer>
+      </article>
+    );
+  })}
+
+  <article class="vue" id="revisions">
+    <header class="tete"><h1>Cartes de révision</h1><p class="objectif">Réponds à voix haute avant de retourner la carte. Une carte réussie revient de plus en plus tard, une carte ratée revient tout de suite.</p></header>
+    <div class="texte"><div data-cartes></div></div>
+  </article>
+
+  <article class="vue" id="kit">
+    <header class="tete"><h1>Modèles à copier</h1><p class="objectif">Sept documents de travail. Adapte-les : un modèle recopié sans réflexion se voit.</p></header>
+    <div class="texte">{MODELES.map(m => (
+      <section class="modele"><h2>{m.titre}</h2><p>{m.usage}</p><button type="button" data-copier={`m-${m.id}`}>Copier</button><pre id={`m-${m.id}`} tabindex="0">{m.texte}</pre></section>
+    ))}</div>
+  </article>
+
+  <article class="vue" id="sources">
+    <header class="tete"><h1>Sources et mise à jour</h1><p class="objectif">Contenu arrêté au 25 décembre 2026. Les modules 4 et 7 se périment le plus vite.</p></header>
+    <div class="texte">
+      <h2>Ta routine de veille</h2>
+      <ol><li>Chaque lundi, 20 minutes : les notes de version officielles des outils de tes clients.</li><li>Chaque mois : CNIL, Commission européenne, Légifrance.</li><li>Une règle : rien n'entre dans un support sans source primaire ou test personnel.</li><li>Un journal : date, nouveauté, support modifié. C'est ta preuve de veille.</li></ol>
+      {SOURCES.map(([t, l]) => <><h2>{t}</h2><ul>{l.map(([a, u]) => <li><a href={u} target="_blank" rel="noopener noreferrer">{a}</a></li>)}</ul></>)}
+      <h2>Limites de ces sources</h2>
+      <p>Les faits ont été recoupés par recherche en ligne, souvent à partir d'extraits et non de la lecture complète des pages. Avant de citer une date ou un article de loi devant un client, ouvre la source. Les vidéos ont été choisies sur leur titre, leur auteur et leur description : elles appartiennent à leurs auteurs et certaines sont antérieures aux changements de fin 2026.</p>
+      <p>Les entreprises Arvenne et Tessandier sont fictives. Les contenus juridiques sont pédagogiques et ne remplacent pas un avis professionnel.</p>
+    </div>
+  </article>
+</main>
+</div>
+<p class="annonce" role="status" aria-live="polite"></p>
+<script>import '../../formation/formation';</script>
+</body>
+</html>
