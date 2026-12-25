@@ -102,7 +102,13 @@ export const LEXIQUE: Mot[] = [
 
 /* Les mots du lexique présents dans un texte (pour les liens depuis les articles). */
 export function motsDans(texte: string): Mot[] {
-  const t = ' ' + texte.toLowerCase().normalize('NFC') + ' ';
-  const echappe = (s: string) => s.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  return LEXIQUE.filter(m => (m.cherche || [m.mot, ...(m.autres || [])]).some(f => new RegExp(`(^|[^\\p{L}])${echappe(f)}([^\\p{L}]|$)`, 'u').test(t)));
+  const t = texte.toLowerCase().normalize('NFC');
+  /* Vrai si le mot apparaît entier : ni lettre juste avant, ni lettre juste après. */
+  const lettre = (c: string | undefined) => c !== undefined && /\p{L}/u.test(c);
+  const present = (mot: string) => {
+    const f = mot.toLowerCase();
+    for (let i = t.indexOf(f); i !== -1; i = t.indexOf(f, i + 1)) if (!lettre(t[i - 1]) && !lettre(t[i + f.length])) return true;
+    return false;
+  };
+  return LEXIQUE.filter(m => (m.cherche || [m.mot, ...(m.autres || [])]).some(present));
 }
